@@ -1,0 +1,65 @@
+[
+  {
+    "source": "data/samples/sample_cert.pem",
+    "type": "X.509 Certificate",
+    "subject": "CN=test.cryptoradar.local,O=CryptoRadar Test,C=JO",
+    "issuer": "CN=test.cryptoradar.local,O=CryptoRadar Test,C=JO",
+    "not_valid_before": "2026-10-21 19:33:27+00:00",
+    "not_valid_after": "2027-10-21 19:33:27+00:00",
+    "signature_algorithm": "sha256WithRSAEncryption",
+    "is_rsa": true,
+    "algorithm": "RSA",
+    "key_size": 2048,
+    "public_exponent_e": 65537,
+    "modulus_n_digits": 617,
+    "modulus_n_preview": "24573728090711058826876970486772648540118794482100...",
+    "usage_type": "غير محدد (لا يوجد Key Usage extension)",
+    "asset_id": "ASSET-001"
+  },
+  {
+    "source": "data/samples/sample_ssh_key.pub",
+    "type": "SSH Public Key",
+    "key_type_declared": "ssh-rsa",
+    "comment": "لا يوجد",
+    "is_rsa": true,
+    "usage_type": "مصادقة (Authentication)",
+    "algorithm": "RSA",
+    "key_size": 2048,
+    "public_exponent_e": 65537,
+    "modulus_n_digits": 617,
+    "modulus_n_preview": "24573728090711058826876970486772648540118794482100...",
+    "asset_id": "ASSET-002"
+  },
+  {
+    "source": "data/samples/sample_token.jwt",
+    "type": "JWT Token",
+    "header": {
+      "alg": "RS256",
+      "typ": "JWT"
+    },
+    "payload_keys": [
+      "user_id",
+      "role"
+    ],
+    "algorithm_declared": "RS256",
+    "is_rsa_based": true,
+    "usage_type": "مصادقة / تفويض (Authentication/Authorization)",
+    "algorithm": "RSA",
+    "signature_scheme": "RS256",
+    "asset_id": "ASSET-003"
+  },
+  {
+    "source": "data/samples/sample_app_code.py",
+    "type": "Python Source Code",
+    "rsa_usages_found": 1,
+    "findings": [
+      {
+        "line": 5,
+        "call": "rsa.generate_private_key",
+        "key_size_found": 2048
+      }
+    ],
+    "usage_type": "توليد مفاتيح (Key Generation)",
+    "asset_id": "ASSET-004"
+  }
+]
