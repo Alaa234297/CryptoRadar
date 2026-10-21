@@ -1,0 +1,90 @@
+[
+  {
+    "usage_type": "غير محدد (لا يوجد Key Usage extension)",
+    "X_secrecy_lifetime": 7,
+    "Y_migration_time": 0.5,
+    "scenarios": {
+      "متفائل (10 سنوات)": {
+        "exposed": false,
+        "security_margin_years": 2.5
+      },
+      "معتدل (15 سنة)": {
+        "exposed": false,
+        "security_margin_years": 7.5
+      },
+      "متحفظ (20 سنة)": {
+        "exposed": false,
+        "security_margin_years": 12.5
+      }
+    },
+    "overall_severity": "غير محدد",
+    "asset_id": "ASSET-001",
+    "asset_type": "X.509 Certificate"
+  },
+  {
+    "usage_type": "مصادقة (Authentication)",
+    "X_secrecy_lifetime": 7,
+    "Y_migration_time": 0.5,
+    "scenarios": {
+      "متفائل (10 سنوات)": {
+        "exposed": false,
+        "security_margin_years": 2.5
+      },
+      "معتدل (15 سنة)": {
+        "exposed": false,
+        "security_margin_years": 7.5
+      },
+      "متحفظ (20 سنة)": {
+        "exposed": false,
+        "security_margin_years": 12.5
+      }
+    },
+    "overall_severity": "خطر متوسط إلى منخفض",
+    "asset_id": "ASSET-002",
+    "asset_type": "SSH Public Key"
+  },
+  {
+    "usage_type": "مصادقة / تفويض (Authentication/Authorization)",
+    "X_secrecy_lifetime": 7,
+    "Y_migration_time": 0.5,
+    "scenarios": {
+      "متفائل (10 سنوات)": {
+        "exposed": false,
+        "security_margin_years": 2.5
+      },
+      "معتدل (15 سنة)": {
+        "exposed": false,
+        "security_margin_years": 7.5
+      },
+      "متحفظ (20 سنة)": {
+        "exposed": false,
+        "security_margin_years": 12.5
+      }
+    },
+    "overall_severity": "خطر متوسط إلى منخفض",
+    "asset_id": "ASSET-003",
+    "asset_type": "JWT Token"
+  },
+  {
+    "usage_type": "توليد مفاتيح (Key Generation)",
+    "X_secrecy_lifetime": 7,
+    "Y_migration_time": 0.5,
+    "scenarios": {
+      "متفائل (10 سنوات)": {
+        "exposed": false,
+        "security_margin_years": 2.5
+      },
+      "معتدل (15 سنة)": {
+        "exposed": false,
+        "security_margin_years": 7.5
+      },
+      "متحفظ (20 سنة)": {
+        "exposed": false,
+        "security_margin_years": 12.5
+      }
+    },
+    "overall_severity": "غير محدد",
+    "asset_id": "ASSET-004",
+    "asset_type": "Python Source Code"
+  }
+]
