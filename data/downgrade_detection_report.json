@@ -1,0 +1,38 @@
+{
+  "migration_id": "MIG-001-KeyExchange",
+  "target_class": "MigratedKeyExchangeServer",
+  "scan_time_seconds": 0.000173,
+  "dual_path_analysis": {
+    "has_pqc_path": true,
+    "has_legacy_path": true,
+    "dual_path_detected": true
+  },
+  "findings_count": 4,
+  "findings": [
+    {
+      "finding_type": "legacy_attribute_retained",
+      "attribute": "legacy_rsa_key",
+      "description": "الكائن يحتفظ بخاصية 'legacy_rsa_key' قد تشير لمسار كلاسيكي غير محذوف"
+    },
+    {
+      "finding_type": "legacy_method_exposed",
+      "method": "accepts_legacy_rsa",
+      "description": "الكائن يعرّض دالة 'accepts_legacy_rsa' قد تسمح باستخدام مسار كلاسيكي"
+    },
+    {
+      "finding_type": "legacy_method_exposed",
+      "method": "establish_session_legacy",
+      "description": "الكائن يعرّض دالة 'establish_session_legacy' قد تسمح باستخدام مسار كلاسيكي"
+    },
+    {
+      "finding_type": "legacy_method_exposed",
+      "method": "legacy_rsa_key",
+      "description": "الكائن يعرّض دالة 'legacy_rsa_key' قد تسمح باستخدام مسار كلاسيكي"
+    }
+  ],
+  "functional_pass": null,
+  "security_pass": false,
+  "defect_type": "Downgrade Risk",
+  "severity": "حرجة",
+  "remediation": "احذف كل الخصائص والدوال المرتبطة بالتشفير الكلاسيكي بعد التأكد من اكتمال الهجرة"
+}
