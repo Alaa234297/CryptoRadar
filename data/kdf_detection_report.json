@@ -1,0 +1,21 @@
+{
+  "migration_id": "MIG-002-KeyExchange",
+  "source_file": "m4_migration/migration_app.py",
+  "scan_time_seconds": 0.000578,
+  "kdf_function_found": false,
+  "direct_usage_count": 2,
+  "direct_usage_lines": [
+    {
+      "line_number": 35,
+      "line_content": "shared_secret = self.legacy_rsa_key.decrypt("
+    },
+    {
+      "line_number": 43,
+      "line_content": "return shared_secret"
+    }
+  ],
+  "security_pass": false,
+  "defect_type": "Missing KDF",
+  "severity": "عالية",
+  "remediation": "مرّر السر المشترك عبر دالة اشتقاق مفاتيح معتمدة مثل HKDF-SHA256 قبل استخدامه كمفتاح تشفير"
+}
