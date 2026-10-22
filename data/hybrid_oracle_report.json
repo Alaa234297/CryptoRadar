@@ -1,0 +1,26 @@
+{
+  "correct_implementation": {
+    "migration_id": "MIG-003-Correct",
+    "test_type": "Hybrid Correctness Oracle",
+    "scan_time_seconds": 3e-05,
+    "classical_secret_contributes": true,
+    "pqc_secret_contributes": true,
+    "is_properly_hybrid": true,
+    "security_pass": true,
+    "defect_type": null,
+    "severity": "لا يوجد",
+    "remediation": "لا إجراء مطلوب"
+  },
+  "broken_implementation": {
+    "migration_id": "MIG-003-Broken",
+    "test_type": "Hybrid Correctness Oracle",
+    "scan_time_seconds": 3.1e-05,
+    "classical_secret_contributes": true,
+    "pqc_secret_contributes": false,
+    "is_properly_hybrid": false,
+    "security_pass": false,
+    "defect_type": "PQC secret ignored - no post-quantum protection despite appearing hybrid",
+    "severity": "حرجة",
+    "remediation": "تأكد من أن دالة الدمج تستخدم كلا السرّين (الكلاسيكي والكمي) عبر KDF موحّد"
+  }
+}

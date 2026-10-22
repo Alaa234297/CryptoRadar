@@ -1,0 +1,80 @@
+{
+  "asset_radar": [
+    {
+      "asset_id": "ASSET-002",
+      "asset_type": "SSH Public Key",
+      "source": "data/samples/sample_ssh_key.pub",
+      "algorithm": "RSA",
+      "usage_type": "مصادقة (Authentication)",
+      "severity": "متوسطة إلى منخفضة",
+      "reason": "RSA لمصادقة، خطر كمي محدود حاليًا",
+      "recommended_action": "مراقبة وتخطيط هجرة تدريجي",
+      "priority_score": 30
+    },
+    {
+      "asset_id": "ASSET-003",
+      "asset_type": "JWT Token",
+      "source": "data/samples/sample_token.jwt",
+      "algorithm": "RSA",
+      "usage_type": "مصادقة / تفويض (Authentication/Authorization)",
+      "severity": "متوسطة إلى منخفضة",
+      "reason": "RSA لمصادقة، خطر كمي محدود حاليًا",
+      "recommended_action": "مراقبة وتخطيط هجرة تدريجي",
+      "priority_score": 30
+    },
+    {
+      "asset_id": "ASSET-001",
+      "asset_type": "X.509 Certificate",
+      "source": "data/samples/sample_cert.pem",
+      "algorithm": "RSA",
+      "usage_type": "غير محدد (لا يوجد Key Usage extension)",
+      "severity": "منخفضة",
+      "reason": "لم يتم تصنيف الخطر بدقة",
+      "recommended_action": "مراجعة يدوية",
+      "priority_score": 20
+    },
+    {
+      "asset_id": "ASSET-004",
+      "asset_type": "Python Source Code",
+      "source": "data/samples/sample_app_code.py",
+      "algorithm": "N/A",
+      "usage_type": "توليد مفاتيح (Key Generation)",
+      "severity": "منخفضة",
+      "reason": "لا يوجد RSA بهذا الأصل",
+      "recommended_action": "مراقبة دورية",
+      "priority_score": 10
+    }
+  ],
+  "migration_radar": [
+    {
+      "migration_id": "MIG-001-KeyExchange",
+      "source_report": "data/downgrade_detection_report.json",
+      "defect_type": "Downgrade Risk",
+      "severity": "حرجة",
+      "functional_pass": null,
+      "security_pass": false,
+      "recommended_action": "احذف كل الخصائص والدوال المرتبطة بالتشفير الكلاسيكي بعد التأكد من اكتمال الهجرة",
+      "priority_score": 100
+    },
+    {
+      "migration_id": "MIG-003-Broken",
+      "source_report": "data/hybrid_oracle_report.json",
+      "defect_type": "PQC secret ignored - no post-quantum protection despite appearing hybrid",
+      "severity": "حرجة",
+      "functional_pass": "N/A",
+      "security_pass": false,
+      "recommended_action": "تأكد من أن دالة الدمج تستخدم كلا السرّين (الكلاسيكي والكمي) عبر KDF موحّد",
+      "priority_score": 100
+    },
+    {
+      "migration_id": "MIG-002-KeyExchange",
+      "source_report": "data/kdf_detection_report.json",
+      "defect_type": "Missing KDF",
+      "severity": "عالية",
+      "functional_pass": "N/A",
+      "security_pass": false,
+      "recommended_action": "مرّر السر المشترك عبر دالة اشتقاق مفاتيح معتمدة مثل HKDF-SHA256 قبل استخدامه كمفتاح تشفير",
+      "priority_score": 80
+    }
+  ]
+}
