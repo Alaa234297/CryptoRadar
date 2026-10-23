@@ -6,3 +6,5 @@
 2026-10-23 22:48:36 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
 2026-10-23 22:49:01 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/does_not_exist.pem
 2026-10-23 22:49:01 | M1.cert_parser | ERROR | الملف غير موجود: data/samples/does_not_exist.pem
+2026-10-23 22:50:00 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: data/samples/sample_ssh_key.pub
+2026-10-23 22:50:00 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: data/samples/sample_ssh_key.pub (حجم المفتاح: 2048 بت)
