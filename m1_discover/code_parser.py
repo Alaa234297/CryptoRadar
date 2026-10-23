@@ -1,9 +1,16 @@
 """
 M1 - وحدة الاكتشاف
-Parser لكود Python: يكتشف استخدام RSA عن طريق تحليل الشجرة النحوية (AST)
+Parser لكود Python - نسخة محسّنة بـ logging وerror handling
 """
 
 import ast
+import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from utils import get_logger, ParsingError
+
+logger = get_logger("M1.code_parser")
 
 
 class RSAUsageDetector(ast.NodeVisitor):
@@ -39,10 +46,25 @@ class RSAUsageDetector(ast.NodeVisitor):
 
 
 def parse_code_file(file_path: str) -> dict:
-    with open(file_path, "r", encoding="utf-8") as f:
-        source_code = f.read()
+    logger.debug(f"بدء تحليل كود Python: {file_path}")
 
-    tree = ast.parse(source_code, filename=file_path)
+    if not os.path.exists(file_path):
+        logger.error(f"الملف غير موجود: {file_path}")
+        raise ParsingError(f"الملف غير موجود: {file_path}")
+
+    try:
+        with open(file_path, "r", encoding="utf-8") as f:
+            source_code = f.read()
+    except (IOError, OSError) as e:
+        logger.error(f"فشل قراءة الملف {file_path}: {e}")
+        raise ParsingError(f"تعذّر قراءة الملف {file_path}: {e}") from e
+
+    try:
+        tree = ast.parse(source_code, filename=file_path)
+    except SyntaxError as e:
+        logger.error(f"خطأ صياغي بكود Python بـ {file_path}: {e}")
+        raise ParsingError(f"الملف {file_path} يحتوي خطأ صياغي ولا يمكن تحليله: {e}") from e
+
     detector = RSAUsageDetector()
     detector.visit(tree)
 
@@ -53,6 +75,8 @@ def parse_code_file(file_path: str) -> dict:
         "findings": detector.findings,
         "usage_type": "توليد مفاتيح (Key Generation)" if detector.findings else "لا يوجد",
     }
+
+    logger.info(f"تم تحليل {file_path}: {len(detector.findings)} استخدام RSA مكتشف")
     return result
 
 
@@ -69,5 +93,9 @@ def print_report(code_info: dict):
 
 
 if __name__ == "__main__":
-    code_info = parse_code_file("data/samples/sample_app_code.py")
-    print_report(code_info)
+    try:
+        code_info = parse_code_file("data/samples/sample_app_code.py")
+        print_report(code_info)
+    except ParsingError as e:
+        logger.error(f"فشل التحليل: {e}")
+        print(f"خطأ: {e}")
