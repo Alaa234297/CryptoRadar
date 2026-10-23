@@ -27,3 +27,5 @@
 2026-10-23 22:56:06 | M2.wiener_attack | INFO | هجمة Wiener فشلت بعد فحص 12 مقاربة خلال 5.8e-05 ثانية
 2026-10-23 22:57:46 | M2.timing_attack | INFO | مفتاح الاختبار: d له 24 بت، منهم 7 بت '1'
 2026-10-23 22:57:46 | M2.timing_attack | INFO | مفتاح الاختبار: d له 22 بت، منهم 11 بت '1'
+2026-10-23 23:00:24 | M5.pdf_report | INFO | بدء توليد التقرير النهائي PDF
+2026-10-23 23:00:24 | M5.pdf_report | INFO | تم توليد التقرير بنجاح: /home/yafa/CryptoRadar/data/CryptoRadar_Final_Report.pdf
