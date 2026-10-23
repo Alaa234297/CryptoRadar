@@ -12,3 +12,16 @@
 2026-10-23 22:50:51 | M1.jwt_parser | INFO | تم تحليل JWT بنجاح: data/samples/sample_token.jwt (الخوارزمية: RS256)
 2026-10-23 22:51:45 | M1.code_parser | DEBUG | بدء تحليل كود Python: data/samples/sample_app_code.py
 2026-10-23 22:51:45 | M1.code_parser | INFO | تم تحليل data/samples/sample_app_code.py: 1 استخدام RSA مكتشف
+2026-10-23 22:52:15 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/sample_cert.pem
+2026-10-23 22:52:15 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: data/samples/sample_cert.pem
+2026-10-23 22:52:15 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
+2026-10-23 22:52:15 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: data/samples/sample_ssh_key.pub
+2026-10-23 22:52:15 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: data/samples/sample_ssh_key.pub (حجم المفتاح: 2048 بت)
+2026-10-23 22:52:15 | M1.jwt_parser | DEBUG | بدء تحليل JWT: data/samples/sample_token.jwt
+2026-10-23 22:52:15 | M1.jwt_parser | INFO | تم تحليل JWT بنجاح: data/samples/sample_token.jwt (الخوارزمية: RS256)
+2026-10-23 22:52:15 | M1.code_parser | DEBUG | بدء تحليل كود Python: data/samples/sample_app_code.py
+2026-10-23 22:52:15 | M1.code_parser | INFO | تم تحليل data/samples/sample_app_code.py: 1 استخدام RSA مكتشف
+2026-10-23 22:56:06 | M2.wiener_attack | DEBUG | بدء هجمة Wiener على n=146719471730420839658541910835..., e=11837877483062268272509476747776209692466014273124126784544866267922294300402331162928097982494837299004355687910917457621468204053302461811865040178884417683107437598738263647576187674106388795262121614932589319300384189646230468783607818767164923205991143975960818486049553103954388444131131459987688274743
+2026-10-23 22:56:06 | M2.wiener_attack | INFO | هجمة Wiener نجحت! d=25544488821067295650540064778138138781501276868694117701134240992984244300007 خلال 0.035244 ثانية
+2026-10-23 22:56:06 | M2.wiener_attack | DEBUG | بدء هجمة Wiener على n=138478291923660829002486651045..., e=65537
+2026-10-23 22:56:06 | M2.wiener_attack | INFO | هجمة Wiener فشلت بعد فحص 12 مقاربة خلال 5.8e-05 ثانية
