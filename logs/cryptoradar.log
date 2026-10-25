@@ -30,3 +30,5 @@
 2026-10-23 23:00:24 | M5.pdf_report | INFO | بدء توليد التقرير النهائي PDF
 2026-10-23 23:00:24 | M5.pdf_report | INFO | تم توليد التقرير بنجاح: /home/yafa/CryptoRadar/data/CryptoRadar_Final_Report.pdf
 2026-10-25 18:15:45 | M2.batch_gcd | INFO | توليد 2000 مفتاح اختبار، منهم 20 ضعيف (يتشاركون أوليات)
+2026-10-25 18:23:30 | M5.pdf_report | INFO | بدء توليد التقرير النهائي PDF (نسخة بحثية)
+2026-10-25 18:23:30 | M5.pdf_report | INFO | تم توليد التقرير بنجاح: /home/yafa/CryptoRadar/data/CryptoRadar_Final_Report.pdf
