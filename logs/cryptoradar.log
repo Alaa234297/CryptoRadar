@@ -84,3 +84,6 @@
 2026-10-25 19:57:13 | M1.cert_parser | ERROR | الملف غير موجود: data/samples/does_not_exist.pem
 2026-10-25 20:01:05 | M5.pdf_report | INFO | بدء توليد التقرير النهائي PDF (نسخة بحثية)
 2026-10-25 20:01:05 | M5.pdf_report | INFO | تم توليد التقرير بنجاح: /home/yafa/CryptoRadar/data/CryptoRadar_Final_Report.pdf
+2026-10-25 20:02:34 | M1.cyclonedx_exporter | INFO | بدء تصدير 4 أصل لصيغة CycloneDX 1.6
+2026-10-25 20:02:34 | M1.cyclonedx_exporter | INFO | تم تصدير CycloneDX CBOM بنجاح: /home/yafa/CryptoRadar/data/cbom_cyclonedx.json
+2026-10-25 20:02:34 | M1.cyclonedx_exporter | INFO | التحقق من بنية CycloneDX: ناجح ✅

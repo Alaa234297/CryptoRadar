@@ -1,0 +1,89 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:99c55b88-2bfe-4f37-bc86-9c2cf95aaee5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-10-25T18:02:34.044740+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "CryptoRadar",
+          "version": "1.0.0"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "CryptoRadar Sample Scan",
+      "bom-ref": "cryptoradar-scan-target"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ASSET-001",
+      "name": "X.509 Certificate",
+      "description": "مصدر: data/samples/sample_cert.pem | استخدام: غير محدد (لا يوجد Key Usage extension)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "RSA-2048",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "keygen",
+            "encrypt",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ASSET-002",
+      "name": "SSH Public Key",
+      "description": "مصدر: data/samples/sample_ssh_key.pub | استخدام: مصادقة (Authentication)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "RSA-2048",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "cryptoFunctions": [
+            "keygen",
+            "encrypt",
+            "decrypt",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ASSET-003",
+      "name": "JWT Token",
+      "description": "مصدر: data/samples/sample_token.jwt | استخدام: مصادقة / تفويض (Authentication/Authorization)",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "ASSET-004",
+      "name": "Python Source Code",
+      "description": "مصدر: data/samples/sample_app_code.py | استخدام: توليد مفاتيح (Key Generation)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material"
+      }
+    }
+  ]
+}
