@@ -87,3 +87,5 @@
 2026-10-25 20:02:34 | M1.cyclonedx_exporter | INFO | بدء تصدير 4 أصل لصيغة CycloneDX 1.6
 2026-10-25 20:02:34 | M1.cyclonedx_exporter | INFO | تم تصدير CycloneDX CBOM بنجاح: /home/yafa/CryptoRadar/data/cbom_cyclonedx.json
 2026-10-25 20:02:34 | M1.cyclonedx_exporter | INFO | التحقق من بنية CycloneDX: ناجح ✅
+2026-10-25 20:07:16 | M2.hastad_attack | DEBUG | بدء هجمة Håstad على 3 مستلم، e=3
+2026-10-25 20:07:16 | M2.hastad_attack | INFO | هجمة Håstad نجحت! الرسالة المسترجعة خلال 0.00033 ثانية
