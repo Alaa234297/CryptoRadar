@@ -34,3 +34,27 @@
 2026-10-25 18:23:30 | M5.pdf_report | INFO | تم توليد التقرير بنجاح: /home/yafa/CryptoRadar/data/CryptoRadar_Final_Report.pdf
 2026-10-25 19:54:10 | M5.pdf_report | INFO | بدء توليد التقرير النهائي PDF (نسخة بحثية)
 2026-10-25 19:54:10 | M5.pdf_report | INFO | تم توليد التقرير بنجاح: /home/yafa/CryptoRadar/data/CryptoRadar_Final_Report.pdf
+2026-10-25 19:55:31 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/sample_cert.pem
+2026-10-25 19:55:31 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: data/samples/sample_cert.pem
+2026-10-25 19:55:31 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
+2026-10-25 19:55:31 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: data/samples/sample_ssh_key.pub
+2026-10-25 19:55:31 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: data/samples/sample_ssh_key.pub (حجم المفتاح: 2048 بت)
+2026-10-25 19:55:31 | M1.jwt_parser | DEBUG | بدء تحليل JWT: data/samples/sample_token.jwt
+2026-10-25 19:55:31 | M1.jwt_parser | INFO | تم تحليل JWT بنجاح: data/samples/sample_token.jwt (الخوارزمية: RS256)
+2026-10-25 19:55:31 | M1.code_parser | DEBUG | بدء تحليل كود Python: data/samples/sample_app_code.py
+2026-10-25 19:55:31 | M1.code_parser | INFO | تم تحليل data/samples/sample_app_code.py: 1 استخدام RSA مكتشف
+2026-10-25 19:55:31 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/sample_cert.pem
+2026-10-25 19:55:31 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: data/samples/sample_cert.pem
+2026-10-25 19:55:31 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
+2026-10-25 19:55:31 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: data/samples/sample_ssh_key.pub
+2026-10-25 19:55:31 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: data/samples/sample_ssh_key.pub (حجم المفتاح: 2048 بت)
+2026-10-25 19:55:31 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/sample_cert.pem
+2026-10-25 19:55:31 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: data/samples/sample_cert.pem
+2026-10-25 19:55:31 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
+2026-10-25 19:55:31 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: data/samples/sample_ssh_key.pub
+2026-10-25 19:55:31 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: data/samples/sample_ssh_key.pub (حجم المفتاح: 2048 بت)
+2026-10-25 19:55:31 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/sample_cert.pem
+2026-10-25 19:55:31 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: data/samples/sample_cert.pem
+2026-10-25 19:55:31 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
+2026-10-25 19:55:31 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/does_not_exist.pem
+2026-10-25 19:55:31 | M1.cert_parser | ERROR | الملف غير موجود: data/samples/does_not_exist.pem
