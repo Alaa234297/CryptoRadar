@@ -82,3 +82,5 @@
 2026-10-25 19:57:13 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
 2026-10-25 19:57:13 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/does_not_exist.pem
 2026-10-25 19:57:13 | M1.cert_parser | ERROR | الملف غير موجود: data/samples/does_not_exist.pem
+2026-10-25 20:01:05 | M5.pdf_report | INFO | بدء توليد التقرير النهائي PDF (نسخة بحثية)
+2026-10-25 20:01:05 | M5.pdf_report | INFO | تم توليد التقرير بنجاح: /home/yafa/CryptoRadar/data/CryptoRadar_Final_Report.pdf
