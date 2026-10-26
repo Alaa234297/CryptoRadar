@@ -97,3 +97,5 @@
 2026-10-26 09:42:02 | M2.roca_detector | INFO | لا توجد بصمة ROCA - المفتاح لا يُظهر نمط Infineon المعيب
 2026-10-26 09:43:24 | M2.roca_detector | DEBUG | فحص بصمة ROCA (BSGS) على N (166 رقم)
 2026-10-26 09:53:46 | M2.roca_detector | INFO | لا توجد بصمة ROCA (فحص BSGS كامل)
+2026-10-26 10:10:40 | M2.padding_oracle | DEBUG | بدء محاكاة هجمة Padding Oracle
+2026-10-26 10:10:40 | M2.padding_oracle | INFO | تأكيد تسريب معلومات عبر Oracle: True
