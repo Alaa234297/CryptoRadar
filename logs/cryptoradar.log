@@ -101,3 +101,27 @@
 2026-10-26 10:10:40 | M2.padding_oracle | INFO | تأكيد تسريب معلومات عبر Oracle: True
 2026-10-27 10:24:55 | M5.pdf_report | INFO | بدء توليد التقرير النهائي الشامل PDF
 2026-10-27 10:24:55 | M5.pdf_report | INFO | تم توليد التقرير الشامل بنجاح: /home/yafa/CryptoRadar/data/CryptoRadar_Final_Report.pdf
+2026-10-27 10:32:37 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:37 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-1.0)
+2026-10-27 10:32:37 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (154 رقم)
+2026-10-27 10:32:37 | M2.bit_density_detector | WARNING | كثافة بتات غير طبيعية! z-score=-12.64
+2026-10-27 10:32:37 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:37 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=1.938)
+2026-10-27 10:32:37 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:37 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.625)
+2026-10-27 10:32:37 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:37 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-0.062)
+2026-10-27 10:32:37 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:37 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.875)
+2026-10-27 10:32:38 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:38 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.812)
+2026-10-27 10:32:38 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:38 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-1.312)
+2026-10-27 10:32:38 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:38 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-0.375)
+2026-10-27 10:32:38 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:38 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=1.062)
+2026-10-27 10:32:38 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:38 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.562)
+2026-10-27 10:32:38 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:32:38 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-1.188)
