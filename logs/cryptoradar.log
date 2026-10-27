@@ -125,3 +125,55 @@
 2026-10-27 10:32:38 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.562)
 2026-10-27 10:32:38 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
 2026-10-27 10:32:38 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-1.188)
+2026-10-27 10:33:34 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:33:34 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.75)
+2026-10-27 10:33:34 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (302 رقم)
+2026-10-27 10:33:34 | M2.bit_density_detector | WARNING | كثافة بتات غير طبيعية! z-score=-25.254
+2026-10-27 10:33:34 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:33:34 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-3.25)
+2026-10-27 10:33:34 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:33:34 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.375)
+2026-10-27 10:33:34 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:33:34 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.438)
+2026-10-27 10:33:34 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:33:34 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-0.125)
+2026-10-27 10:33:34 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:33:34 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=1.5)
+2026-10-27 10:35:25 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:35:25 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.5)
+2026-10-27 10:35:25 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (302 رقم)
+2026-10-27 10:35:25 | M2.bit_density_detector | WARNING | كثافة بتات غير طبيعية! z-score=-25.254
+2026-10-27 10:35:25 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:35:25 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=0.938)
+2026-10-27 10:35:25 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:35:25 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-1.625)
+2026-10-27 10:35:25 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:35:25 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-0.25)
+2026-10-27 10:35:25 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:35:25 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-0.062)
+2026-10-27 10:35:25 | M2.bit_density_detector | DEBUG | فحص كثافة البتات على N (309 رقم)
+2026-10-27 10:35:25 | M2.bit_density_detector | INFO | كثافة البتات طبيعية إحصائيًا (z-score=-0.25)
+2026-10-27 10:35:25 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/sample_cert.pem
+2026-10-27 10:35:25 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: data/samples/sample_cert.pem
+2026-10-27 10:35:25 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
+2026-10-27 10:35:25 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: data/samples/sample_ssh_key.pub
+2026-10-27 10:35:25 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: data/samples/sample_ssh_key.pub (حجم المفتاح: 2048 بت)
+2026-10-27 10:35:25 | M1.jwt_parser | DEBUG | بدء تحليل JWT: data/samples/sample_token.jwt
+2026-10-27 10:35:25 | M1.jwt_parser | INFO | تم تحليل JWT بنجاح: data/samples/sample_token.jwt (الخوارزمية: RS256)
+2026-10-27 10:35:25 | M1.code_parser | DEBUG | بدء تحليل كود Python: data/samples/sample_app_code.py
+2026-10-27 10:35:25 | M1.code_parser | INFO | تم تحليل data/samples/sample_app_code.py: 1 استخدام RSA مكتشف
+2026-10-27 10:35:25 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/sample_cert.pem
+2026-10-27 10:35:25 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: data/samples/sample_cert.pem
+2026-10-27 10:35:25 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
+2026-10-27 10:35:25 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: data/samples/sample_ssh_key.pub
+2026-10-27 10:35:25 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: data/samples/sample_ssh_key.pub (حجم المفتاح: 2048 بت)
+2026-10-27 10:35:25 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/sample_cert.pem
+2026-10-27 10:35:25 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: data/samples/sample_cert.pem
+2026-10-27 10:35:25 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
+2026-10-27 10:35:25 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: data/samples/sample_ssh_key.pub
+2026-10-27 10:35:25 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: data/samples/sample_ssh_key.pub (حجم المفتاح: 2048 بت)
+2026-10-27 10:35:25 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/sample_cert.pem
+2026-10-27 10:35:25 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: data/samples/sample_cert.pem
+2026-10-27 10:35:25 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: data/samples/sample_cert.pem (حجم المفتاح: 2048 بت)
+2026-10-27 10:35:25 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/does_not_exist.pem
+2026-10-27 10:35:25 | M1.cert_parser | ERROR | الملف غير موجود: data/samples/does_not_exist.pem
