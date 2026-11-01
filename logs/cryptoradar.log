@@ -178,3 +178,5 @@
 2026-10-27 10:35:25 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: data/samples/does_not_exist.pem
 2026-10-27 10:35:25 | M1.cert_parser | ERROR | الملف غير موجود: data/samples/does_not_exist.pem
 2026-11-01 10:51:29 | M2.jwt_confusion | WARNING | هجمة Algorithm Confusion نجحت! تم رفع الصلاحيات دون معرفة المفتاح الخاص
+2026-11-01 10:52:46 | M2.replay_attack | DEBUG | بدء محاكاة إعادة التشغيل (محمي=False)
+2026-11-01 10:52:47 | M2.replay_attack | DEBUG | بدء محاكاة إعادة التشغيل (محمي=True)
