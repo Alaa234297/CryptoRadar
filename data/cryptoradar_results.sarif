@@ -1,0 +1,133 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "CryptoRadar",
+          "version": "1.0.0",
+          "informationUri": "https://github.com/your-repo/CryptoRadar",
+          "rules": [
+            {
+              "id": "Downgrade-Risk",
+              "name": "Downgrade Risk",
+              "shortDescription": {
+                "text": "Downgrade Risk"
+              },
+              "fullDescription": {
+                "text": "احذف كل الخصائص والدوال المرتبطة بالتشفير الكلاسيكي بعد التأكد من اكتمال الهجرة"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.0"
+              }
+            },
+            {
+              "id": "PQC-secret-ignored---no-post-quantum-protection-despite-appearing-hybrid",
+              "name": "PQC secret ignored - no post-quantum protection despite appearing hybrid",
+              "shortDescription": {
+                "text": "PQC secret ignored - no post-quantum protection despite appearing hybrid"
+              },
+              "fullDescription": {
+                "text": "تأكد من أن دالة الدمج تستخدم كلا السرّين (الكلاسيكي والكمي) عبر KDF موحّد"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "9.0"
+              }
+            },
+            {
+              "id": "Missing-KDF",
+              "name": "Missing KDF",
+              "shortDescription": {
+                "text": "Missing KDF"
+              },
+              "fullDescription": {
+                "text": "مرّر السر المشترك عبر دالة اشتقاق مفاتيح معتمدة مثل HKDF-SHA256 قبل استخدامه كمفتاح تشفير"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "security-severity": "7.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "Downgrade-Risk",
+          "level": "error",
+          "message": {
+            "text": "Downgrade Risk: احذف كل الخصائص والدوال المرتبطة بالتشفير الكلاسيكي بعد التأكد من اكتمال الهجرة"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/downgrade_detection_report.json"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "migration_id": "MIG-001-KeyExchange",
+            "security_pass": false
+          }
+        },
+        {
+          "ruleId": "PQC-secret-ignored---no-post-quantum-protection-despite-appearing-hybrid",
+          "level": "error",
+          "message": {
+            "text": "PQC secret ignored - no post-quantum protection despite appearing hybrid: تأكد من أن دالة الدمج تستخدم كلا السرّين (الكلاسيكي والكمي) عبر KDF موحّد"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/hybrid_oracle_report.json"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "migration_id": "MIG-003-Broken",
+            "security_pass": false
+          }
+        },
+        {
+          "ruleId": "Missing-KDF",
+          "level": "error",
+          "message": {
+            "text": "Missing KDF: مرّر السر المشترك عبر دالة اشتقاق مفاتيح معتمدة مثل HKDF-SHA256 قبل استخدامه كمفتاح تشفير"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "data/kdf_detection_report.json"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "migration_id": "MIG-002-KeyExchange",
+            "security_pass": false
+          }
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "endTimeUtc": "2026-11-02T06:45:12.201716+00:00"
+        }
+      ]
+    }
+  ]
+}
