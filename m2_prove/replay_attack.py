@@ -1,7 +1,7 @@
 """
-M2 - هجمة إعادة التشغيل (Replay Attack)
-تثبت إمكانية إعادة استخدام توقيع JWT صالح وشرعي عدة مرات،
-عندما يفتقد الخادم لفحص انتهاء الصلاحية (exp) أو معرف فريد لمنع التكرار (jti)
+M2 - هجمة إعادة التشغيل (Replay Attack) - نسخة محسّنة
+تثبت إمكانية إعادة استخدام توقيع JWT صالح، عبر فحصين مستقلين:
+jti (معرف فريد) و exp (انتهاء الصلاحية الزمنية)، مع قياس الضرر المالي الفعلي
 """
 
 import sys
@@ -30,13 +30,17 @@ def b64url_decode(data: str) -> bytes:
 
 
 class TokenServer:
-    """خادم يصدر ويتحقق من توكنات موقّعة RS256، بوضعين: مع/بدون حماية من الإعادة"""
+    """
+    خادم يصدر ويتحقق من توكنات RS256، بثلاثة أوضاع حماية مستقلة:
+    بلا حماية / فحص jti فقط / فحص jti + exp معًا (الوضع الموصى به)
+    """
 
-    def __init__(self, protect_against_replay: bool = False):
+    def __init__(self, check_jti: bool = False, check_exp: bool = False):
         self.private_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         self.public_key = self.private_key.public_key()
-        self.protect_against_replay = protect_against_replay
-        self.used_jti_set = set()  # سجل المعرفات المستخدمة (يُفعّل فقط عند الحماية)
+        self.check_jti = check_jti
+        self.check_exp = check_exp
+        self.used_jti_set = set()
 
     def issue_token(self, payload: dict) -> str:
         header = {"alg": "RS256", "typ": "JWT"}
@@ -48,12 +52,7 @@ class TokenServer:
         sig_b64 = b64url_encode(signature)
         return f"{header_b64}.{payload_b64}.{sig_b64}"
 
-    def process_transaction(self, token: str) -> dict:
-        """
-        يعالج 'عملية حساسة' (مثل تحويل أموال) بناءً على توكن صالح
-        في الوضع المحمي: يرفض أي jti استُخدم من قبل (حتى لو التوقيع صحيح رياضيًا)
-        في الوضع غير المحمي: يقبل أي توقيع صالح، بغض النظر عن التكرار
-        """
+    def process_transaction(self, token: str, current_time: float) -> dict:
         try:
             header_b64, payload_b64, sig_b64 = token.split(".")
             payload = json.loads(b64url_decode(payload_b64))
@@ -62,12 +61,17 @@ class TokenServer:
 
             self.public_key.verify(signature, signing_input, asym_padding.PKCS1v15(), hashes.SHA256())
 
-            if self.protect_against_replay:
+            if self.check_exp:
+                exp = payload.get("exp")
+                if exp is None or current_time > exp:
+                    return {"success": False, "reason": "التوكن منتهي الصلاحية (exp)"}
+
+            if self.check_jti:
                 jti = payload.get("jti")
                 if jti is None:
-                    return {"success": False, "reason": "لا يوجد jti - مرفوض بالوضع المحمي"}
+                    return {"success": False, "reason": "لا يوجد jti - مرفوض"}
                 if jti in self.used_jti_set:
-                    return {"success": False, "reason": "تم استخدام هذا التوكن من قبل (jti مكرر)"}
+                    return {"success": False, "reason": "jti مستخدم من قبل (إعادة تشغيل مرفوضة)"}
                 self.used_jti_set.add(jti)
 
             return {"success": True, "payload": payload}
@@ -78,57 +82,112 @@ class TokenServer:
             return {"success": False, "reason": str(e)}
 
 
-def run_replay_attack(protected: bool) -> dict:
-    """يحاكي مهاجمًا يعترض توكنًا شرعيًا ويعيد استخدامه عدة مرات"""
-    server = TokenServer(protect_against_replay=protected)
+def run_replay_scenario(check_jti: bool, check_exp: bool, amount_per_transaction: float = 1000.0) -> dict:
+    """يحاكي 3 محاولات إعادة تشغيل، ضمن فترة صلاحية التوكن (مهاجم سريع وواقعي)"""
+    server = TokenServer(check_jti=check_jti, check_exp=check_exp)
 
-    transaction_payload = {"action": "transfer_funds", "amount": 1000, "to": "attacker_account", "jti": "tx-001"}
+    issue_time = time.time()
+    expiry_time = issue_time + 300  # صلاحية 5 دقائق (واقعي لتوكن معاملات مالية)
+
+    transaction_payload = {
+        "action": "transfer_funds", "amount": amount_per_transaction,
+        "to": "attacker_account", "jti": "tx-001", "exp": expiry_time,
+    }
     legit_token = server.issue_token(transaction_payload)
 
-    logger.debug(f"بدء محاكاة إعادة التشغيل (محمي={protected})")
-
     results = []
-    for attempt in range(1, 4):  # نحاول إعادة إرسال نفس التوكن 3 مرات
-        result = server.process_transaction(legit_token)
+    for attempt in range(1, 4):
+        # نحاكي المهاجم يعيد الإرسال بسرعة (بعد ثوانٍ قليلة، لا يزال ضمن الصلاحية)
+        current_time = issue_time + (attempt * 2)
+        result = server.process_transaction(legit_token, current_time)
         results.append({"attempt": attempt, **result})
 
-    successful_replays = sum(1 for r in results if r.get("success"))
+    successful = [r for r in results if r.get("success")]
+    total_financial_damage = len(successful) * amount_per_transaction
+    legitimate_damage = amount_per_transaction  # المعاملة الأولى شرعية دائمًا
+    unauthorized_damage = total_financial_damage - legitimate_damage
 
     return {
-        "protected_mode": protected,
+        "check_jti": check_jti,
+        "check_exp": check_exp,
         "total_attempts": len(results),
-        "successful_executions": successful_replays,
-        "vulnerable_to_replay": successful_replays > 1,
+        "successful_executions": len(successful),
+        "total_financial_impact": total_financial_damage,
+        "unauthorized_financial_impact": unauthorized_damage,
+        "vulnerable_to_replay": len(successful) > 1,
         "results": results,
     }
 
 
 def print_report(report: dict, label: str):
     print(f"\n--- {label} ---")
-    print(f"إجمالي المحاولات: {report['total_attempts']}")
-    print(f"عدد مرات القبول الناجح: {report['successful_executions']}")
     for r in report["results"]:
         status = "✅ قُبل" if r.get("success") else f"❌ رُفض ({r.get('reason', 'N/A')})"
         print(f"  محاولة {r['attempt']}: {status}")
+    print(f"إجمالي التنفيذات الناجحة: {report['successful_executions']} من {report['total_attempts']}")
+    print(f"الأثر المالي الكلي: ${report['total_financial_impact']:.2f}")
+    print(f"منه غير مصرّح به (ضرر الهجمة): ${report['unauthorized_financial_impact']:.2f}")
     print(f"عرضة لهجمة Replay؟ {'⚠️ نعم' if report['vulnerable_to_replay'] else '✅ لا'}")
+
+
+def check_replay_protection(has_jti: bool, has_exp: bool, migration_id: str = "MIG-REPLAY-001") -> dict:
+    """
+    دالة بصيغة موحّدة مع باقي كاشفات M4 - تقيّم هل نظام توكنات معيّن محمي من الإعادة
+    بناءً على وجود الحقلين الأساسيين (jti و exp) بتصميمه
+    """
+    is_protected = has_jti and has_exp
+
+    if not has_jti and not has_exp:
+        defect = "Replay Protection Missing (both jti and exp absent)"
+        severity = "حرجة"
+    elif not has_jti and has_exp:
+        defect = "Replay Protection Incomplete (jti missing - primary replay defense absent)"
+        severity = "عالية"
+    elif has_jti and not has_exp:
+        defect = "Replay Protection Incomplete (exp missing - no time-bound fallback)"
+        severity = "متوسطة"
+    else:
+        defect = None
+        severity = "لا يوجد"
+
+    return {
+        "migration_id": migration_id,
+        "test_type": "Replay Protection Checker",
+        "has_jti": has_jti,
+        "has_exp": has_exp,
+        "security_pass": is_protected,
+        "defect_type": defect,
+        "severity": severity,
+        "remediation": (
+            "أضف حقل jti فريد لكل توكن، وسجّل المستخدم منها بعد أول استخدام، "
+            "بالإضافة لحقل exp قصير الأمد يتناسب مع حساسية العملية"
+            if not is_protected else "لا إجراء مطلوب"
+        ),
+    }
 
 
 if __name__ == "__main__":
     print("=" * 70)
-    print("هجمة إعادة التشغيل (Replay Attack)")
+    print("هجمة إعادة التشغيل (Replay Attack) - نسخة محسّنة")
+    print("سيناريو: تحويل أموال 1000$، 3 محاولات إعادة إرسال خلال فترة الصلاحية")
     print("=" * 70)
 
-    print("\nسيناريو: مهاجم يعترض توكن 'تحويل أموال' شرعيًا، ويحاول إعادة إرساله 3 مرات")
+    scenario_none = run_replay_scenario(check_jti=False, check_exp=False)
+    print_report(scenario_none, "بدون أي حماية")
 
-    unprotected_result = run_replay_attack(protected=False)
-    print_report(unprotected_result, "الخادم غير المحمي (بدون فحص jti)")
+    scenario_jti_only = run_replay_scenario(check_jti=True, check_exp=False)
+    print_report(scenario_jti_only, "فحص jti فقط")
 
-    protected_result = run_replay_attack(protected=True)
-    print_report(protected_result, "الخادم المحمي (يفحص jti لمنع التكرار)")
+    scenario_full = run_replay_scenario(check_jti=True, check_exp=True)
+    print_report(scenario_full, "فحص jti + exp معًا (موصى به)")
 
     print("\n" + "=" * 70)
-    print("💡 الخلاصة الأمنية:")
-    print("   التوقيع الصحيح رياضيًا لا يعني أن العملية آمنة من التكرار.")
-    print("   الحل: كل توكن حساس يجب أن يحمل معرّفًا فريدًا (jti) يُسجَّل بعد")
-    print("   الاستخدام الأول، بالإضافة إلى وقت انتهاء صلاحية قصير (exp).")
+    print("فحص موحّد (بصيغة كاشفات M4)")
+    print("=" * 70)
+    for has_jti, has_exp in [(False, False), (True, False), (False, True), (True, True)]:
+        check = check_replay_protection(has_jti, has_exp, migration_id=f"MIG-REPLAY-jti{has_jti}-exp{has_exp}")
+        print(f"jti={has_jti}, exp={has_exp} → {check['severity']} | {check.get('defect_type', 'آمن')}")
+
+    print("\n" + "=" * 70)
+    print("💡 الخلاصة: الحماية الكاملة تتطلب الحقلين معًا، وليس أحدهما فقط")
     print("=" * 70)
