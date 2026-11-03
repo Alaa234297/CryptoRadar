@@ -220,3 +220,81 @@
 2026-11-02 08:42:01 | M1.cert_parser | ERROR | الملف غير موجود: data/samples/does_not_exist.pem
 2026-11-02 08:43:54 | M5.sarif_exporter | INFO | تم تصدير SARIF بنجاح: /home/yafa/CryptoRadar/data/cryptoradar_results.sarif (3 نتيجة)
 2026-11-02 08:45:12 | M5.sarif_exporter | INFO | تم تصدير SARIF بنجاح: /home/yafa/CryptoRadar/data/cryptoradar_results.sarif (3 نتيجة)
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_0.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_0.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_0.pem (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_1.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_1.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_1.pem (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_2.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_2.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_2.pem (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_0.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_0.pub (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_1.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_1.pub (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_2.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_2.pub (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_0.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_0.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_1.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_1.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_2.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_2.pem
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_0.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_0.pub
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_1.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_1.pub
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_2.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_2.pub
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/rsa_code_0.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/rsa_code_0.py: 1 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/rsa_code_1.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/rsa_code_1.py: 1 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/rsa_code_2.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/rsa_code_2.py: 1 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_0.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_0.py: 0 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_1.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_1.py: 0 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_2.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_2.py: 0 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_0.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_0.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_0.pem (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_1.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_1.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_1.pem (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_2.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | لا يوجد Key Usage extension بالشهادة: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_2.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_cert_2.pem (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_0.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_0.pub (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_1.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_1.pub (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_2.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH-RSA بنجاح: /home/yafa/CryptoRadar/data/eval_samples/rsa_ssh_2.pub (حجم المفتاح: 2048 بت)
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_0.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_0.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_1.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_1.pem
+2026-11-02 08:46:28 | M1.cert_parser | DEBUG | بدء تحليل الشهادة: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_2.pem
+2026-11-02 08:46:28 | M1.cert_parser | INFO | تم تحليل شهادة غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_cert_2.pem
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_0.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_0.pub
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_1.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_1.pub
+2026-11-02 08:46:28 | M1.ssh_parser | DEBUG | بدء تحليل مفتاح SSH: /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_2.pub
+2026-11-02 08:46:28 | M1.ssh_parser | INFO | تم تحليل مفتاح SSH غير RSA (ECPublicKey): /home/yafa/CryptoRadar/data/eval_samples/ecdsa_ssh_2.pub
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/rsa_code_0.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/rsa_code_0.py: 1 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/rsa_code_1.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/rsa_code_1.py: 1 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/rsa_code_2.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/rsa_code_2.py: 1 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_0.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_0.py: 0 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_1.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_1.py: 0 استخدام RSA مكتشف
+2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_2.py
+2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_2.py: 0 استخدام RSA مكتشف
