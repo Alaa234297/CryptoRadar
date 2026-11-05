@@ -1,0 +1,11 @@
+cryptography>=42.0.0
+pycryptodome>=3.20.0
+sympy>=1.12
+gmpy2>=2.1.5
+pyjwt>=2.8.0
+liboqs-python>=0.10.0
+fastapi>=0.110.0
+uvicorn>=0.29.0
+python-multipart>=0.0.9
+reportlab>=4.1.0
+pytest>=8.0.0
