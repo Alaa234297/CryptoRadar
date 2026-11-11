@@ -81,6 +81,7 @@ NAV = """
         <a href="/cracker">🔓 فك RSA</a>
         <a href="/lab">🧪 المختبر</a>
         <a href="/remediation">🛠️ الترقيع التلقائي</a>
+        <a href="/full-analysis">📊 التحليل الشامل</a>
         
         
     </div>
@@ -373,6 +374,40 @@ def remediation_page():
     </table>
     """
     return page_wrapper("الترقيع التلقائي", content)
+
+
+@app.get("/full-analysis", response_class=HTMLResponse)
+def full_analysis_page():
+    content = """
+    <h1>📊 CryptoRadar: التحليل الشامل والعميق للمشروع (M1 - M7)</h1>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 20px;">
+        <div class="info-box">
+            <h3>🔍 M1: CBOM & AST Engine</h3>
+            <p>مسح الكود عبر شجرة AST وإنتاج ملف CycloneDX 1.6 رسمي.</p>
+        </div>
+        <div class="info-box">
+            <h3>🧪 M2: Attack Proof Lab</h3>
+            <p>10 هجمات تفاعلية رياضية (Wiener, Håstad, Fermat, Padding Oracle).</p>
+        </div>
+        <div class="info-box">
+            <h3>⚛️ M3: Quantum Risk (Mosca)</h3>
+            <p>حساب مؤشر QVI وفق معيار NSA CNSA 2.0 والجدول الزمني لـ 2035.</p>
+        </div>
+        <div class="info-box">
+            <h3>🛡️ M4: Hybrid PQC Verification</h3>
+            <p>فحص مطابقة NIST FIPS 203/204 واكتشاف ثغرات الاسقاط (Downgrade).</p>
+        </div>
+        <div class="info-box">
+            <h3>🎯 M5: Executive Radar</h3>
+            <p>مصفوفة خطورة CVSS v4.0 ودراسة حالة حادثة Binance الواقعية.</p>
+        </div>
+        <div class="info-box">
+            <h3>🛠️ M7: AST Auto-Remediation</h3>
+            <p>ترقيع الكود تلقائياً واستبدال استدعاءات RSA بـ ML-KEM wrappers.</p>
+        </div>
+    </div>
+    """
+    return page_wrapper("التحليل الشامل", content)
 
 
 @app.get("/api/cbom")
@@ -737,6 +772,40 @@ def remediation_page():
     </table>
     """
     return page_wrapper("الترقيع التلقائي", content)
+
+
+@app.get("/full-analysis", response_class=HTMLResponse)
+def full_analysis_page():
+    content = """
+    <h1>📊 CryptoRadar: التحليل الشامل والعميق للمشروع (M1 - M7)</h1>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 20px;">
+        <div class="info-box">
+            <h3>🔍 M1: CBOM & AST Engine</h3>
+            <p>مسح الكود عبر شجرة AST وإنتاج ملف CycloneDX 1.6 رسمي.</p>
+        </div>
+        <div class="info-box">
+            <h3>🧪 M2: Attack Proof Lab</h3>
+            <p>10 هجمات تفاعلية رياضية (Wiener, Håstad, Fermat, Padding Oracle).</p>
+        </div>
+        <div class="info-box">
+            <h3>⚛️ M3: Quantum Risk (Mosca)</h3>
+            <p>حساب مؤشر QVI وفق معيار NSA CNSA 2.0 والجدول الزمني لـ 2035.</p>
+        </div>
+        <div class="info-box">
+            <h3>🛡️ M4: Hybrid PQC Verification</h3>
+            <p>فحص مطابقة NIST FIPS 203/204 واكتشاف ثغرات الاسقاط (Downgrade).</p>
+        </div>
+        <div class="info-box">
+            <h3>🎯 M5: Executive Radar</h3>
+            <p>مصفوفة خطورة CVSS v4.0 ودراسة حالة حادثة Binance الواقعية.</p>
+        </div>
+        <div class="info-box">
+            <h3>🛠️ M7: AST Auto-Remediation</h3>
+            <p>ترقيع الكود تلقائياً واستبدال استدعاءات RSA بـ ML-KEM wrappers.</p>
+        </div>
+    </div>
+    """
+    return page_wrapper("التحليل الشامل", content)
 
 
 @app.get("/api/cbom")

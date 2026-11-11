@@ -1,0 +1,258 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:cryptoradar-cbom-v1",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-11T18:04:09.715463Z",
+    "tools": [
+      {
+        "vendor": "CryptoRadar",
+        "name": "CBOM Scanner Engine",
+        "version": "2.0"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/Cipher/test_pkcs1_15.py",
+      "line": 51,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/Cipher/test_pkcs1_oaep.py",
+      "line": 53,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_DSA.py",
+      "line": 79,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_DSA.py",
+      "line": 86,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_DSA.py",
+      "line": 212,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_DSA.py",
+      "line": 215,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_DSA.py",
+      "line": 247,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_DSA.py",
+      "line": 201,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_import_passphrase.py",
+      "line": 48,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_import_passphrase.py",
+      "line": 49,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_RSA.py",
+      "line": 106,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_RSA.py",
+      "line": 115,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_RSA.py",
+      "line": 123,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_RSA.py",
+      "line": 230,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_RSA.py",
+      "line": 237,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/PublicKey/test_RSA.py",
+      "line": 261,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/IO/test_PKCS8.py",
+      "line": 538,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/IO/test_PKCS8.py",
+      "line": 539,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/Signature/test_pkcs1_15.py",
+      "line": 69,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/Signature/test_pkcs1_15.py",
+      "line": 173,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/Signature/test_pkcs1_15.py",
+      "line": 23,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/Signature/test_pss.py",
+      "line": 127,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/Signature/test_pss.py",
+      "line": 190,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA-1024 Key Generation",
+      "file": "./venv/lib/python3.14/site-packages/Crypto/SelfTest/Signature/test_pss.py",
+      "line": 75,
+      "algorithm": "RSA",
+      "key_length": 1024,
+      "quantum_safe": false,
+      "oid": "1.2.840.113549.1.1.1"
+    }
+  ]
+}
