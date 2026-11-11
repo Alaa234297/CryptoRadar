@@ -79,6 +79,10 @@ NAV = """
         <a href="/migration">الهجرة</a>
         <a href="/radar">الرادار</a>
         <a href="/cracker">🔓 فك RSA</a>
+        <a href="/lab">🧪 المختبر</a>
+        <a href="/remediation">🛠️ الترقيع التلقائي</a>
+        
+        
     </div>
 </nav>
 """
@@ -309,6 +313,66 @@ def cracker_result(n: str = Form(...), e: str = Form("65537"), n2: str = Form(""
         return page_wrapper("نتيجة الفحص", content)
     except Exception as ex:
         return page_wrapper("خطأ", f"<h1>خطأ</h1><p>{ex}</p><a href='/cracker'><button>رجوع</button></a>")
+
+
+
+
+
+
+
+
+
+
+
+
+@app.get("/lab", response_class=HTMLResponse)
+def lab_page():
+    attacks = [
+        ("Direct Factorization", "small_key_attack.py", "تفكيك N مباشرة"),
+        ("Fermat Factorization", "fermat_attack.py", "أوليات متقاربة"),
+        ("Common Factor / Batch GCD", "batch_gcd.py", "مفاتيح متعددة متشاركة"),
+        ("Wiener Attack", "wiener_attack.py", "مفتاح خاص صغير"),
+        ("Timing Attack", "timing_attack.py", "قناة جانبية زمنية"),
+        ("Håstad Broadcast", "hastad_attack.py", "بدون مفتاح خاص"),
+        ("Padding Oracle", "padding_oracle_attack.py", "تسريب عبر الاستجابة"),
+        ("Bit-Density Anomaly", "sparse_modulus_detector.py", "شذوذ إحصائي"),
+        ("JWT Algorithm Confusion", "jwt_confusion_attack.py", "تصعيد صلاحيات"),
+        ("Replay Attack", "replay_attack.py", "إعادة استخدام توقيع"),
+    ]
+    rows = "".join(f"<tr><td>{i+1}</td><td>{name}</td><td class='mono'>{f}</td><td>{desc}</td></tr>"
+                    for i, (name, f, desc) in enumerate(attacks))
+    content = f"""
+    <h1>🧪 المختبر - كل هجمات M2</h1>
+    <p style="color:#94a3b8">مختبر معزول بالكامل: كل المفاتيح اصطناعية، لا اختبار لأنظمة حقيقية بدون إذن.</p>
+    <table><tr><th>#</th><th>الهجمة</th><th>الملف</th><th>المبدأ</th></tr>{rows}</table>
+    <div class="info-box">كل هجمة قابلة للتشغيل المباشر عبر: python3 m2_prove/&lt;الملف&gt;</div>
+    """
+    return page_wrapper("المختبر", content)
+
+
+@app.get("/remediation", response_class=HTMLResponse)
+def remediation_page():
+    content = """
+    <h1>🛠️ M7: محرك الترقيع والتصليح التلقائي (Auto-Remediation)</h1>
+    <p style="color:#94a3b8">تحويل الكود المعرض للمخاطر إلى خوارزميات مقاومة للكم تلقائياً دون تعطيل الخدمات.</p>
+    
+    <div class="info-box">
+        <h3>🚀 التوافق المعياري:</h3>
+        <ul>
+            <li><strong>FIPS 203:</strong> ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism)</li>
+            <li><strong>FIPS 204:</strong> ML-DSA (Module-Lattice-Based Digital Signature Algorithm)</li>
+            <li><strong>CNSA 2.0:</strong> مطابقة الجدول الزمني لوكالة الأمن القومي الأمريكية (NSA)</li>
+        </ul>
+    </div>
+    
+    <table>
+        <tr><th>المكون الحالي</th><th>الحالة</th><th>الإجراء التلقائي الموصى به</th></tr>
+        <tr><td>SSH Host Keys (RSA-2048)</td><td><span style="color:#ef4444">حرج</span></td><td>استبدال فورية بـ ML-DSA-65 / Ed25519 Hybrid</td></tr>
+        <tr><td>JWT Signing Algorithm</td><td><span style="color:#f59e0b">متوسط</span></td><td>تغيير الـ Header إلى ES256 + ML-DSA Validation</td></tr>
+        <tr><td>TLS Certificates</td><td><span style="color:#ef4444">حرج</span></td><td>إصدار شهادات dual-signature (RSA + Kyber768)</td></tr>
+    </table>
+    """
+    return page_wrapper("الترقيع التلقائي", content)
 
 
 @app.get("/api/cbom")
@@ -406,6 +470,8 @@ NAV = """
         <a href="/migration">الهجرة</a>
         <a href="/radar">الرادار</a>
         <a href="/cracker">🔓 فك RSA</a>
+        
+        
     </div>
 </nav>
 """
@@ -636,6 +702,41 @@ def cracker_result(n: str = Form(...), e: str = Form("65537"), n2: str = Form(""
         return page_wrapper("نتيجة الفحص", content)
     except Exception as ex:
         return page_wrapper("خطأ", f"<h1>خطأ</h1><p>{ex}</p><a href='/cracker'><button>رجوع</button></a>")
+
+
+
+
+
+
+
+
+
+
+
+
+@app.get("/remediation", response_class=HTMLResponse)
+def remediation_page():
+    content = """
+    <h1>🛠️ M7: محرك الترقيع والتصليح التلقائي (Auto-Remediation)</h1>
+    <p style="color:#94a3b8">تحويل الكود المعرض للمخاطر إلى خوارزميات مقاومة للكم تلقائياً دون تعطيل الخدمات.</p>
+    
+    <div class="info-box">
+        <h3>🚀 التوافق المعياري:</h3>
+        <ul>
+            <li><strong>FIPS 203:</strong> ML-KEM (Module-Lattice-Based Key-Encapsulation Mechanism)</li>
+            <li><strong>FIPS 204:</strong> ML-DSA (Module-Lattice-Based Digital Signature Algorithm)</li>
+            <li><strong>CNSA 2.0:</strong> مطابقة الجدول الزمني لوكالة الأمن القومي الأمريكية (NSA)</li>
+        </ul>
+    </div>
+    
+    <table>
+        <tr><th>المكون الحالي</th><th>الحالة</th><th>الإجراء التلقائي الموصى به</th></tr>
+        <tr><td>SSH Host Keys (RSA-2048)</td><td><span style="color:#ef4444">حرج</span></td><td>استبدال فورية بـ ML-DSA-65 / Ed25519 Hybrid</td></tr>
+        <tr><td>JWT Signing Algorithm</td><td><span style="color:#f59e0b">متوسط</span></td><td>تغيير الـ Header إلى ES256 + ML-DSA Validation</td></tr>
+        <tr><td>TLS Certificates</td><td><span style="color:#ef4444">حرج</span></td><td>إصدار شهادات dual-signature (RSA + Kyber768)</td></tr>
+    </table>
+    """
+    return page_wrapper("الترقيع التلقائي", content)
 
 
 @app.get("/api/cbom")

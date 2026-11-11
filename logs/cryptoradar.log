@@ -298,3 +298,5 @@
 2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_1.py: 0 استخدام RSA مكتشف
 2026-11-02 08:46:28 | M1.code_parser | DEBUG | بدء تحليل كود Python: /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_2.py
 2026-11-02 08:46:28 | M1.code_parser | INFO | تم تحليل /home/yafa/CryptoRadar/data/eval_samples/non_rsa_code_2.py: 0 استخدام RSA مكتشف
+2026-11-11 08:10:56 | M5.pdf_report | INFO | بدء توليد التقرير النهائي الشامل PDF
+2026-11-11 08:10:56 | M5.pdf_report | INFO | تم توليد التقرير الشامل بنجاح: /home/yafa/CryptoRadar/data/CryptoRadar_Final_Report.pdf
