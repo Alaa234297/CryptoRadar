@@ -339,6 +339,8 @@ def lab_page():
         ("Bit-Density Anomaly", "sparse_modulus_detector.py", "شذوذ إحصائي"),
         ("JWT Algorithm Confusion", "jwt_confusion_attack.py", "تصعيد صلاحيات"),
         ("Replay Attack", "replay_attack.py", "إعادة استخدام توقيع"),
+        ("Shor Statevector Simulator (IQFT)", "shor_quantum_sim.py", "محاكاة دوائر كمومية واستخراج الدورة عبر IQFT والكسور المستمرة"),
+        ("Signing Infrastructure Key Misuse", "signing_misuse_lab.py", "إساءة استخدام بنية التوقيع وتجاوز التفويض وحمايتها بـ Domain Binding"),
     ]
     rows = "".join(f"<tr><td>{i+1}</td><td>{name}</td><td class='mono'>{f}</td><td>{desc}</td></tr>"
                     for i, (name, f, desc) in enumerate(attacks))
