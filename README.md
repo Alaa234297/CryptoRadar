@@ -157,3 +157,27 @@ Bit Density Detector أداة كشف شذوذ إحصائي عام مستوحاة
 ## المؤلف
 
 مشروع تخرج CryptoRadar 2026
+
+---
+
+## ترقيات الإصدار v2.0 (Unified Cryptographic Auditing Platform)
+
+تمت ترقية **CryptoRadar** ليعمل كمنصة تدقيق تشفير موحدة متكاملة مع واجهة `FastAPI` الأساسية (`m6_ui/app.py`):
+
+### 1. الميزات الجديدة
+* **محرك الفحص الدلالي (`AST Engine`):** تحليل شجرة بناء الجملة المجردة لكود بايثون لتجنب الإنذارات الكاذبة واكتشاف `CWE-798` (Hardcoded Secrets)، `CWE-328` (MD5/SHA-1)، `CWE-326` (RSA < 2048)، `CWE-327` (AES-ECB)، `CWE-329` (Static Nonce/IV)، و `CWE-338` (Insecure PRNG).
+* **فحص مستودعات GitHub مباشرة:** فحص ملفات البايثون في أي مستودع عام عبر الرابط وتوليد تقارير موحدة.
+* **الامتثال للمعايير الصناعية (`CBOM` & `SARIF`):** تصدير قائمة مواد التشفير بصيغة **CycloneDX 1.6 JSON** وتقارير **SARIF v2.1.0** مع اقتراح الكود الآمن البديل (`Auto-Remediation`).
+* **مختبر تدقيق متانة مفاتيح RSA:** فحص تقارب الأعداد الأولية (**Fermat**)، وصغر الأس الخاص (**Wiener**)، والعوامل المشتركة (**Batch GCD**).
+* **سجل الفحوصات التاريخي (`SQLite`):** حفظ جميع الفحوصات تلقائياً في `data/scan_history.db` وعرض منحنى بياني لتطور درجة أمان المشروع.
+
+### 2. التشغيل والروابط
+* تشغيل المنصة: `python -m m6_ui.app`
+* الواجهة الرئيسية (7 صفحات): `http://localhost:8000`
+* الفاحص الدلالي (AST + GitHub + CBOM): `http://localhost:8000/v2/scanner`
+* مختبر تدقيق RSA المتقدم: `http://localhost:8000/v2/rsa-audit`
+* سجل الفحوصات والمنحنى البياني: `http://localhost:8000/v2/history`
+
+### 3. التكامل المستمر (`CI/CD` عبر GitHub Actions)
+لتشغيل الفحص وتصدير ملف `SARIF` تلقائياً عبر `.github/workflows/cryptoradar.yml`:
+`python sarif_exporter.py .`
