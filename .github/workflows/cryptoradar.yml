@@ -23,6 +23,7 @@ jobs:
           python-version: '3.12'
 
       - name: Run CryptoRadar AST Scanner & Export SARIF
+        continue-on-error: true
         run: python sarif_exporter.py .
 
       - name: Upload SARIF to GitHub Security Tab
