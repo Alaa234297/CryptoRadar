@@ -10,3 +10,7 @@ data/scan_history.db
 *.sarif
 data/scan_history.db
 *.bak*
+logs/*.log
+reports/_eval_samples/
+reports/demo_legacy.py*
+cryptoradar_results.sarif
