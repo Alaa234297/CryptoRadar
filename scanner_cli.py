@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CryptoRadar Standalone AST & SARIF v2.1.0 Quantum-Vulnerability Scanner CLI.
+CryptoRadar Standalone Symbol-Aware AST & SARIF v2.1.0 Quantum-Vulnerability Scanner CLI.
 Decoupled from FastAPI so it can run directly in CI/CD pipelines and terminals.
 """
 import argparse
@@ -45,10 +45,11 @@ RULES: Dict[str, Dict[str, str]] = {
     },
 }
 
+# Used for non-Python config/source files or syntactically invalid Python files (excludes NIST ML-DSA / SLH-DSA)
 REGEX_PATTERNS = [
     (re.compile(r"\b(RSA|rsa\.generate_private_key|RSA_WITH_|RS256|RS512|PKCS1v15)\b"), "CR-PQC-001"),
     (re.compile(r"\b(ECDSA|ECDH|secp256r1|secp384r1|prime256v1|ES256|ec\.generate_private_key)\b"), "CR-PQC-002"),
-    (re.compile(r"\b(DiffieHellman|DHParameter|DSA|dsa\.generate_private_key)\b"), "CR-PQC-003"),
+    (re.compile(r"\b(DiffieHellman|DHParameter|(?<!ML-)(?<!SLH-)DSA|dsa\.generate_private_key)\b"), "CR-PQC-003"),
     (re.compile(r"\b(hashlib\.md5|hashlib\.sha1|MD5|SHA1|sha1WithRSAEncryption)\b"), "CR-CLS-004"),
     (re.compile(r"\b(DES|3DES|TripleDES|RC4|ARC4|AES-128)\b"), "CR-CLS-005"),
 ]
@@ -62,6 +63,7 @@ class PythonCryptoASTVisitor(ast.NodeVisitor):
     def __init__(self, rel_path: str, lines: List[str]) -> None:
         self.rel_path = rel_path
         self.lines = lines
+        self.aliases: Dict[str, str] = {}
         self.findings: List[Dict[str, Any]] = []
 
     def _add(self, node: ast.AST, rule_id: str, detail: str) -> None:
@@ -77,27 +79,55 @@ class PythonCryptoASTVisitor(ast.NodeVisitor):
             "remediation": RULES[rule_id]["pqc_fix"],
         })
 
+    def visit_Import(self, node: ast.Import) -> None:
+        for alias in node.names:
+            local = alias.asname or alias.name
+            self.aliases[local] = alias.name
+        self.generic_visit(node)
+
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
+        mod = node.module or ""
+        for alias in node.names:
+            local = alias.asname or alias.name
+            self.aliases[local] = f"{mod}.{alias.name}" if mod else alias.name
+        self.generic_visit(node)
+
     def visit_Call(self, node: ast.Call) -> None:
         call_name = self._resolve_name(node.func)
         low = call_name.lower()
-        if any(k in low for k in ("rsa.generate_private_key", "rsa.generate", "pkcs1_oaep", "pkcs1_15")):
+
+        if any(k in low for k in ("rsa.generate_private_key", "rsa.generate", "pkcs1_oaep", "pkcs1_15", "pkcs1v15")):
             self._add(node, "CR-PQC-001", f"AST Call '{call_name}' invokes quantum-vulnerable RSA")
         elif any(k in low for k in ("ec.generate_private_key", "ecc.generate", "ecdsa", "ecdh")):
             self._add(node, "CR-PQC-002", f"AST Call '{call_name}' invokes quantum-vulnerable ECC")
-        elif any(k in low for k in ("dh.generate_parameters", "dsa.generate_private_key")):
+        elif any(k in low for k in ("dh.generate_parameters", "dsa.generate_private_key", "dsa.generate")):
             self._add(node, "CR-PQC-003", f"AST Call '{call_name}' invokes quantum-vulnerable DH/DSA")
-        elif low in ("hashlib.md5", "hashlib.sha1", "md5.new", "sha1.new"):
+        elif low in ("hashlib.md5", "hashlib.sha1", "md5.new", "sha1.new") or low.endswith(("hashlib.md5", "hashlib.sha1")):
             self._add(node, "CR-CLS-004", f"AST Call '{call_name}' uses weak hash algorithm")
+        elif low == "hashlib.new" or low.endswith(".hashlib.new"):
+            alg_node = node.args[0] if node.args else next((kw.value for kw in node.keywords if kw.arg == "name"), None)
+            if isinstance(alg_node, ast.Constant) and isinstance(alg_node.value, str):
+                if alg_node.value.lower().replace("-", "") in {"md5", "sha1"}:
+                    self._add(node, "CR-CLS-004", f"AST Call '{call_name}(\"{alg_node.value}\")' uses weak hash algorithm")
         elif any(k in low for k in ("des.new", "des3.new", "arc4.new")):
             self._add(node, "CR-CLS-005", f"AST Call '{call_name}' uses legacy symmetric cipher")
         self.generic_visit(node)
 
+    def _resolve_name(self, func: ast.AST) -> str:
+        raw = self._extract_dotted(func)
+        if not raw:
+            return ""
+        parts = raw.split(".")
+        if parts[0] in self.aliases:
+            parts[0] = self.aliases[parts[0]]
+        return ".".join(parts)
+
     @staticmethod
-    def _resolve_name(func: ast.AST) -> str:
+    def _extract_dotted(func: ast.AST) -> str:
         if isinstance(func, ast.Name):
             return func.id
         if isinstance(func, ast.Attribute):
-            prefix = PythonCryptoASTVisitor._resolve_name(func.value)
+            prefix = PythonCryptoASTVisitor._extract_dotted(func.value)
             return f"{prefix}.{func.attr}" if prefix else func.attr
         return ""
 
@@ -117,6 +147,7 @@ def scan_repository(target_dir: Path) -> List[Dict[str, Any]]:
                 continue
             lines = content.splitlines()
             seen_lines = set()
+            ast_parsed = False
 
             if fpath.suffix.lower() == ".py":
                 try:
@@ -126,28 +157,30 @@ def scan_repository(target_dir: Path) -> List[Dict[str, Any]]:
                     for item in visitor.findings:
                         seen_lines.add((item["line"], item["rule_id"]))
                         all_findings.append(item)
+                    ast_parsed = True
                 except SyntaxError:
-                    pass
+                    ast_parsed = False
 
-            for idx, line in enumerate(lines, start=1):
-                stripped = line.strip()
-                if not stripped or stripped.startswith("#"):
-                    continue
-                for rx, rule_id in REGEX_PATTERNS:
-                    if (idx, rule_id) in seen_lines:
+            if not ast_parsed:
+                for idx, line in enumerate(lines, start=1):
+                    stripped = line.strip()
+                    if not stripped or stripped.startswith("#"):
                         continue
-                    m = rx.search(line)
-                    if m:
-                        seen_lines.add((idx, rule_id))
-                        all_findings.append({
-                            "rule_id": rule_id,
-                            "file": rel_path,
-                            "line": idx,
-                            "engine": "lexical-pattern",
-                            "detail": f"Detected '{m.group(0)}' ({RULES[rule_id]['short']})",
-                            "snippet": stripped[:140],
-                            "remediation": RULES[rule_id]["pqc_fix"],
-                        })
+                    for rx, rule_id in REGEX_PATTERNS:
+                        if (idx, rule_id) in seen_lines:
+                            continue
+                        m = rx.search(line)
+                        if m:
+                            seen_lines.add((idx, rule_id))
+                            all_findings.append({
+                                "rule_id": rule_id,
+                                "file": rel_path,
+                                "line": idx,
+                                "engine": "lexical-pattern",
+                                "detail": f"Detected '{m.group(0)}' ({RULES[rule_id]['short']})",
+                                "snippet": stripped[:140],
+                                "remediation": RULES[rule_id]["pqc_fix"],
+                            })
     return all_findings
 
 
@@ -186,7 +219,7 @@ def to_sarif(findings: List[Dict[str, Any]]) -> Dict[str, Any]:
                 "tool": {
                     "driver": {
                         "name": "CryptoRadar-PQC-Scanner",
-                        "version": "2.1.0",
+                        "version": "2.2.0",
                         "informationUri": "https://github.com/CryptoRadar",
                         "rules": rules_list,
                     }

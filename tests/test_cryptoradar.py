@@ -60,3 +60,25 @@ def test_quantum_arena_red_and_blue_team_workflow():
         assert node["status"] == "PQC_FORTIFIED"
         assert "ML-KEM-768" in node["algorithm"]
     assert rem["state"]["employee"]["shell_unlocked"] is False
+
+
+def test_symbol_aware_ast_aliases_and_no_pqc_false_positives(tmp_path: Path):
+    (tmp_path / "aliased.py").write_text(
+        "import hashlib as h\n"
+        "from cryptography.hazmat.primitives.asymmetric import rsa as r\n"
+        "k = r.generate_private_key(65537, 2048)\n"
+        "d1 = h.md5(b'a').hexdigest()\n"
+        "d2 = h.new('sha1', b'b').hexdigest()\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "safe_pqc.py").write_text(
+        '"""Policy: legacy RSA and MD5 are forbidden."""\n'
+        "import oqs\n"
+        "sig = oqs.Signature('ML-DSA-65')\n",
+        encoding="utf-8",
+    )
+    findings = scan_repository(tmp_path)
+    flagged_files = {f["file"] for f in findings}
+    assert "aliased.py" in flagged_files
+    assert "safe_pqc.py" not in flagged_files
+    assert len([f for f in findings if f["file"] == "aliased.py"]) == 3
