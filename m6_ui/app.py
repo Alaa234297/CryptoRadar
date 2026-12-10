@@ -902,6 +902,33 @@ def api_radar():
 from m6_ui.v2_extensions import router as v2_router
 app.include_router(v2_router)
 
+from fastapi.staticfiles import StaticFiles as _StaticFiles
+from starlette.responses import Response as _StarletteResponse
+from m6_ui.quantum_arena import router as _qa_router
+
+if not any(getattr(r, "path", "") == "/static" for r in app.routes):
+    app.mount("/static", _StaticFiles(directory="m6_ui/static"), name="static")
+
+app.include_router(_qa_router)
+
+@app.middleware("http")
+async def _qa_floating_switch(request, call_next):
+    resp = await call_next(request)
+    if "text/html" in resp.headers.get("content-type", "") and not request.url.path.startswith("/v2/quantum-arena"):
+        raw = b"".join([chunk async for chunk in resp.body_iterator])
+        btn = (
+            b"<a href=\"/v2/quantum-arena\" style=\"position:fixed;bottom:18px;left:18px;z-index:9999;"
+            b"background:linear-gradient(135deg,#6d28d9,#0284c7);color:#fff;padding:10px 16px;"
+            b"border-radius:12px;font-family:sans-serif;font-weight:700;font-size:13px;"
+            b"text-decoration:none;box-shadow:0 8px 24px rgba(109,40,217,0.45);border:1px solid #a78bfa;\">"
+            b"&#9883;&#65039; &#1575;&#1604;&#1576;&#1610;&#1574;&#1577; &#1575;&#1604;&#1603;&#1605;&#1608;&#1605;&#1610;&#1577; 3D</a>"
+        )
+        raw = raw.replace(b"</body>", btn + b"</body>", 1) if b"</body>" in raw else raw + btn
+        hdrs = dict(resp.headers)
+        hdrs.pop("content-length", None)
+        return _StarletteResponse(content=raw, status_code=resp.status_code, headers=hdrs, media_type="text/html")
+    return resp
+
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run("m6_ui.app:app", host="0.0.0.0", port=8000, reload=False)

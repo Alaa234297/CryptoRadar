@@ -1,0 +1,32 @@
+{
+  "Fermat Factorization": {
+    "total": 25,
+    "success": 25,
+    "success_rate_pct": 100.0,
+    "avg_time_ms": 0.015
+  },
+  "Wiener Attack": {
+    "total": 25,
+    "success": 25,
+    "success_rate_pct": 100.0,
+    "avg_time_ms": 0.186
+  },
+  "Common Factor (GCD)": {
+    "total": 25,
+    "success": 25,
+    "success_rate_pct": 100.0,
+    "avg_time_ms": 0.008
+  },
+  "Small Exponent (e=3)": {
+    "total": 25,
+    "success": 0,
+    "success_rate_pct": 0.0,
+    "avg_time_ms": 0.015
+  },
+  "Control: Safe 2048-bit Key": {
+    "total": 5,
+    "success": 0,
+    "success_rate_pct": 0.0,
+    "avg_time_ms": 240.262
+  }
+}
