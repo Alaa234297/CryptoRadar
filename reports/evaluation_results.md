@@ -6,9 +6,9 @@
 | :--- | :---: | :---: | :---: | :---: |
 | RSA-512 (Fermat Close Primes) | 15 | 15 | 100.0% | 0.01 ms |
 | RSA-1024 (Fermat Close Primes) | 15 | 15 | 100.0% | 0.02 ms |
-| RSA-512 (Wiener Low-d) | 15 | 15 | 100.0% | 0.24 ms |
-| RSA-1024 (Wiener Low-d) | 15 | 15 | 100.0% | 0.57 ms |
-| RSA-1024 (Standard Strong Primes - Control) | 15 | 0 | 0.0% | 134.37 ms |
+| RSA-512 (Wiener Low-d) | 15 | 15 | 100.0% | 0.19 ms |
+| RSA-1024 (Wiener Low-d) | 15 | 15 | 100.0% | 0.47 ms |
+| RSA-1024 (Standard Strong Primes - Control) | 15 | 0 | 0.0% | 117.55 ms |
 
 ## 2. Extended Static AST/Lexical Detection Benchmark (M1 — 30-Sample Corpus)
 

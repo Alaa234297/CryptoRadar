@@ -34,3 +34,18 @@ def test_remediated_file_passes_scanner_with_zero_findings(tmp_path: Path):
     assert res["applied"] is True
     assert (tmp_path / "legacy_crypto.py.bak").exists()
     assert scan_repository(tmp_path) == []
+
+
+def test_ast_def_use_detects_downstream_calls():
+    from auto_remediate import analyze_downstream_calls
+
+    code = (
+        "from cryptography.hazmat.primitives.asymmetric import rsa\n"
+        "rsa_key = rsa.generate_private_key(65537, 2048)\n"
+        "pub = rsa_key.public_key()\n"
+        "pt = rsa_key.decrypt(b'ct', None)\n"
+    )
+    warnings = analyze_downstream_calls(code)
+    methods = [w["method"] for w in warnings]
+    assert "public_key" in methods
+    assert "decrypt" in methods

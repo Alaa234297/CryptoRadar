@@ -1,87 +1,41 @@
-import click
+#!/usr/bin/env python3
+"""CryptoRadar Unified Command-Line Interface (Single Entry Point)."""
+import argparse
+import subprocess
 import sys
-import os
-import webbrowser
-from pathlib import Path
-from cryptoradar.m1_discovery.python_scanner import scan_python_file
-from cryptoradar.m1_discovery.models import CycloneDXCBOM
-from cryptoradar.m2_assessment.analyzer import assess_cbom
-from cryptoradar.m3_remediation.fixer import remediate_file
-from cryptoradar.m4_dashboard.generator import generate_html_report
 
-@click.group()
-def cli():
-    """CryptoRadar: Post-Quantum Cryptography Posture Management"""
-    pass
 
-@cli.command()
-@click.argument('path', type=click.Path(exists=True))
-def scan(path):
-    all_components = _run_scan(path)
-    if all_components:
-        cbom = CycloneDXCBOM(components=all_components)
-        print(cbom.model_dump_json(by_alias=True, indent=2))
+def main():
+    parser = argparse.ArgumentParser(
+        prog="cryptoradar",
+        description="CryptoRadar — Unified PQC Discovery, Cryptanalysis, Remediation & Audit CLI",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
 
-@cli.command()
-@click.argument('path', type=click.Path(exists=True))
-def audit(path):
-    all_components = _run_scan(path)
-    if not all_components: return
-    cbom = CycloneDXCBOM(components=all_components)
-    report = assess_cbom(cbom)
-    if not report: return
-    click.secho("[!] Pipeline Blocked: Weak cryptography detected!", fg="red", bold=True)
-    sys.exit(1)
+    p_scan = sub.add_parser("scan", help="Run AST/Lexical scanner and export SARIF 2.1.0")
+    p_scan.add_argument("target", help="File or directory to scan")
+    p_scan.add_argument("--sarif", default="reports/cryptoradar.sarif", help="SARIF output path")
 
-@cli.command()
-@click.argument('path', type=click.Path(exists=True))
-def remediate(path):
-    path_obj = Path(path)
-    files_to_check = [path_obj] if path_obj.is_file() else list(path_obj.rglob('*.py'))
-    fixed_count = sum(1 for f in files_to_check if "_secured" not in f.name and remediate_file(str(f))[0])
-    click.secho(f"\n[🚀] Remediation complete. Fixed: {fixed_count} files", fg="cyan")
+    p_rem = sub.add_parser("remediate", help="Run AST-assisted PQC code patcher")
+    p_rem.add_argument("target", help="Python file or directory to remediate")
+    p_rem.add_argument("--apply", action="store_true", help="Apply patches to disk (creates .bak)")
 
-@cli.command()
-def shield():
-    pass # (الكود موجود مسبقاً، تم اختصاره هنا فقط لتنظيف الملف)
+    sub.add_parser("benchmark", help="Run M2 cryptanalysis (75 keys) + M1 static detection (30 samples)")
 
-@cli.command()
-@click.argument('path', type=click.Path(exists=True))
-def dashboard(path):
-    """Generate a visual HTML Dashboard for Cryptographic Risk."""
-    click.secho(f"[*] Generating Visual Dashboard for {path}...", fg="cyan")
-    
-    all_components = _run_scan(path)
-    if not all_components:
-        click.secho("[-] No assets found to display.", fg="yellow")
-        return
+    p_srv = sub.add_parser("serve", help="Start the CryptoRadar Web Dashboard & 3D PQC Arena")
+    p_srv.add_argument("--port", default="8000", help="Server port (default: 8000)")
 
-    cbom = CycloneDXCBOM(components=all_components)
-    report = assess_cbom(cbom)
-    
-    html_content = generate_html_report(report, len(all_components))
-    
-    output_file = Path("cryptoradar_dashboard.html")
-    output_file.write_text(html_content, encoding="utf-8")
-    
-    click.secho(f"[+] Dashboard generated successfully: {output_file.absolute()}", fg="green", bold=True)
-    
-    # محاولة فتح التقرير تلقائياً في المتصفح
-    try:
-        webbrowser.open(f"file://{output_file.absolute()}")
-    except:
-        pass
+    args = parser.parse_args()
+    if args.command == "scan":
+        raise SystemExit(subprocess.call([sys.executable, "scanner_cli.py", args.target, "--sarif", args.sarif]))
+    elif args.command == "remediate":
+        cmd = [sys.executable, "auto_remediate.py", args.target] + (["--apply"] if args.apply else [])
+        raise SystemExit(subprocess.call(cmd))
+    elif args.command == "benchmark":
+        raise SystemExit(subprocess.call([sys.executable, "benchmark_eval.py"]))
+    elif args.command == "serve":
+        raise SystemExit(subprocess.call([sys.executable, "-m", "uvicorn", "m6_ui.app:app", "--host", "0.0.0.0", "--port", args.port]))
 
-def _run_scan(path):
-    all_components = []
-    path_obj = Path(path)
-    if path_obj.is_file() and path_obj.suffix == '.py':
-        all_components.extend(scan_python_file(str(path_obj)))
-    elif path_obj.is_dir():
-        for py_file in path_obj.rglob('*.py'):
-            if "_secured" not in py_file.name:
-                all_components.extend(scan_python_file(str(py_file)))
-    return all_components
 
-if __name__ == '__main__':
-    cli()
+if __name__ == "__main__":
+    main()
