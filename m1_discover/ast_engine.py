@@ -1,0 +1,252 @@
+"""
+CryptoRadar Unified Symbol-Aware AST Engine (M1 Core).
+Zero web/FastAPI dependencies — shared across scanner_cli.py, m6_ui/v2_extensions.py,
+sarif_exporter.py, and .githooks/pre-commit.
+"""
+import ast
+import re
+from typing import Any, Dict, List
+
+
+class SemanticCryptoASTVisitor(ast.NodeVisitor):
+    def __init__(self, source_code: str, filename: str = "sample.py"):
+        self.lines = source_code.splitlines()
+        self.filename = filename
+        self.findings: List[Dict[str, Any]] = []
+        self.cbom_assets: List[Dict[str, Any]] = []
+        self.constant_vars: Dict[str, Any] = {}
+        self.aliases: Dict[str, str] = {}
+
+    def _add(self, line: int, severity: str, rule_id: str, algorithm: str, cwe: str, issue: str, fix_code: str):
+        snippet = self.lines[line - 1].strip() if 0 < line <= len(self.lines) else ""
+        self.findings.append({
+            "file": self.filename,
+            "line": line,
+            "severity": severity,
+            "rule_id": rule_id,
+            "algorithm": algorithm,
+            "cwe": cwe,
+            "issue": issue,
+            "snippet": snippet,
+            "fix_code": fix_code,
+        })
+        self.cbom_assets.append({
+            "type": "cryptographic-asset",
+            "name": algorithm,
+            "version": "deprecated" if severity in ("CRITICAL", "HIGH") else "review",
+            "properties": [
+                {"name": "location", "value": f"{self.filename}:{line}"},
+                {"name": "cwe", "value": cwe},
+            ],
+        })
+
+    def _eval_str(self, node: ast.AST, _depth: int = 0) -> str | None:
+        """Bounded constant folding + variable propagation for strings (depth <= 8)."""
+        if _depth > 8:
+            return None
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        if isinstance(node, ast.Name) and node.id in self.constant_vars:
+            val = self.constant_vars[node.id]
+            return val if isinstance(val, str) else None
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            left = self._eval_str(node.left, _depth + 1)
+            right = self._eval_str(node.right, _depth + 1)
+            if left is not None and right is not None:
+                return left + right
+        if isinstance(node, ast.JoinedStr):
+            parts = []
+            for part in node.values:
+                if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                    parts.append(part.value)
+                elif isinstance(part, ast.FormattedValue):
+                    sub = self._eval_str(part.value, _depth + 1)
+                    if sub is None:
+                        return None
+                    parts.append(sub)
+                else:
+                    return None
+            return "".join(parts)
+        return None
+
+    def _resolve_dynamic_ref(self, node: ast.AST) -> str | None:
+        """Resolves getattr(mod, expr) and importlib.import_module(expr)."""
+        if not isinstance(node, ast.Call):
+            return None
+        callee = self._full_name(node.func)
+        if callee == "getattr" and len(node.args) >= 2:
+            base = self._full_name(node.args[0])
+            attr = self._eval_str(node.args[1])
+            if base and attr:
+                return f"{base}.{attr}"
+        if callee in ("importlib.import_module", "import_module", "__import__") and node.args:
+            mod = self._eval_str(node.args[0])
+            if mod:
+                return mod
+        return None
+
+    def _full_name(self, node: ast.AST) -> str:
+        dyn = self._resolve_dynamic_ref(node)
+        if dyn:
+            return dyn
+        if isinstance(node, ast.Name):
+            return self.aliases.get(node.id, node.id)
+        if isinstance(node, ast.Attribute):
+            parent = self._full_name(node.value)
+            return f"{parent}.{node.attr}" if parent else node.attr
+        return ""
+
+    def visit_Import(self, node: ast.Import):
+        for alias in node.names:
+            key = alias.asname or alias.name
+            self.aliases[key] = alias.name
+        self.generic_visit(node)
+
+    def visit_ImportFrom(self, node: ast.ImportFrom):
+        for alias in node.names:
+            key = alias.asname or alias.name
+            self.aliases[key] = f"{node.module}.{alias.name}" if node.module else alias.name
+        self.generic_visit(node)
+
+    def visit_Assign(self, node: ast.Assign):
+        sensitive_names = ("secret", "private_key", "api_key", "password", "passwd", "jwt_secret", "aes_key", "token")
+        eval_s = self._eval_str(node.value)
+        dyn_ref = self._resolve_dynamic_ref(node.value)
+        known_prefixes = ("hashlib.", "Crypto.", "Cryptodome.", "cryptography.", "random.")
+        attr_ref = None
+        if dyn_ref is None and isinstance(node.value, (ast.Name, ast.Attribute)):
+            candidate = self._full_name(node.value)
+            if candidate.startswith(known_prefixes):
+                attr_ref = candidate
+
+        for target in node.targets:
+            if isinstance(target, ast.Name):
+                t_lower = target.id.lower()
+                # تتبع الثوابت النصية والبايتية (بما يشمل دمج السلاسل النصية البسيط)
+                if isinstance(node.value, ast.Constant) and isinstance(node.value.value, bytes):
+                    self.constant_vars[target.id] = node.value.value
+                elif eval_s is not None:
+                    self.constant_vars[target.id] = eval_s
+                else:
+                    self.constant_vars.pop(target.id, None)
+
+                # تتبع الأسماء المستعارة للدوال/الوحدات المحمّلة ديناميكياً
+                resolved_target = dyn_ref or attr_ref
+                if resolved_target:
+                    self.aliases[target.id] = resolved_target
+                else:
+                    self.aliases.pop(target.id, None)
+
+                # أ. كشف المفاتيح السرية المكتوبة مباشرة في الكود (Hardcoded Secrets)
+                if isinstance(node.value, ast.Constant) and isinstance(node.value.value, (str, bytes)):
+                    if any(s in t_lower for s in sensitive_names) and len(node.value.value) >= 6:
+                        self._add(
+                            node.lineno, "CRITICAL", "CR-SEC-001", "Hardcoded Secret", "CWE-798",
+                            f"تضمين قيمة سرية مباشرة داخل المتغير '{target.id}' في الكود المصدري.",
+                            f"import os\n{target.id} = os.environ.get('{target.id.upper()}')"
+                        )
+        self.generic_visit(node)
+
+    def visit_Call(self, node: ast.Call):
+        fn = self._full_name(node.func)
+        fn_lower = fn.lower()
+
+        # ب. كشف دوال الهاش المكسورة (MD5 / SHA-1) بما يشمل الأسماء المستعارة وgetattr وhashlib.new
+        if fn_lower.endswith(".md5") or fn_lower == "md5" or "md5.new" in fn_lower:
+            self._add(
+                node.lineno, "HIGH", "CR-HASH-001", "MD5", "CWE-328",
+                "استخدام خوارزمية MD5 المكسورة والمعرضة لهجمات التصادم (Collision Attacks).",
+                "import hashlib\ndigest = hashlib.sha256(data).hexdigest()  # أو argon2 لكلمات المرور"
+            )
+        elif fn_lower.endswith(".sha1") or fn_lower == "sha1" or "sha1.new" in fn_lower:
+            self._add(
+                node.lineno, "HIGH", "CR-HASH-002", "SHA-1", "CWE-328",
+                "استخدام خوارزمية SHA-1 الضعيفة (معرضة لهجمات التصادم).",
+                "import hashlib\ndigest = hashlib.sha3_256(data).hexdigest()"
+            )
+        elif fn_lower == "hashlib.new" and node.args:
+            alg = self._eval_str(node.args[0])
+            if alg and alg.lower() == "md5":
+                self._add(
+                    node.lineno, "HIGH", "CR-HASH-001", "MD5", "CWE-328",
+                    "استدعاء خوارزمية MD5 المكسورة عبر hashlib.new.",
+                    "import hashlib\ndigest = hashlib.sha256(data).hexdigest()"
+                )
+            elif alg and alg.lower() in ("sha1", "sha-1"):
+                self._add(
+                    node.lineno, "HIGH", "CR-HASH-002", "SHA-1", "CWE-328",
+                    "استدعاء خوارزمية SHA-1 الضعيفة عبر hashlib.new.",
+                    "import hashlib\ndigest = hashlib.sha3_256(data).hexdigest()"
+                )
+
+        # ج. كشف مفاتيح RSA الضعيفة (< 2048 بت)
+        if "generate" in fn_lower:
+            bits = None
+            for kw in node.keywords:
+                if kw.arg in ("key_size", "bits") and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, int):
+                    bits = kw.value.value
+            if bits is None and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, int):
+                if node.args[0].value in (256, 512, 768, 1024, 1536, 2048, 3072, 4096):
+                    bits = node.args[0].value
+            if bits is not None and bits < 2048:
+                self._add(
+                    node.lineno, "CRITICAL", "CR-RSA-001", f"RSA-{bits}", "CWE-326",
+                    f"طول مفتاح RSA ({bits} بت) غير كافٍ وقابل للتحليل الرياضي.",
+                    "from Crypto.PublicKey import RSA\nkey = RSA.generate(3072)  # أو الترقية إلى ML-KEM / Ed25519"
+                )
+
+        # د. كشف التشفير المتماثل الضعيف ووضع ECB
+        if any(bad in fn.upper() for bad in ("DES.NEW", "ARC4.NEW", "RC4", "BLOWFISH.NEW")):
+            self._add(
+                node.lineno, "CRITICAL", "CR-SYM-001", fn, "CWE-327",
+                f"استخدام خوارزمية تشفير قديمة وغير آمنة ({fn}).",
+                "from Crypto.Cipher import AES\ncipher = AES.new(key_32_bytes, AES.MODE_GCM)"
+            )
+
+        for arg in node.args:
+            if "MODE_ECB" in self._full_name(arg) or "ECB" in self._full_name(arg):
+                self._add(
+                    node.lineno, "HIGH", "CR-SYM-002", "AES-ECB", "CWE-327",
+                    "وضع ECB يشفر الكتل المتطابقة بنفس الناتج ويكشف الأنماط (No Semantic Security).",
+                    "cipher = AES.new(key, AES.MODE_GCM)\nciphertext, tag = cipher.encrypt_and_digest(plaintext)"
+                )
+
+        # هـ. كشف تمرير Nonce أو IV ثابت (Static / Reused Nonce - CWE-329)
+        for kw in node.keywords:
+            if kw.arg in ("nonce", "iv"):
+                is_static = False
+                if isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, (bytes, str)):
+                    is_static = True
+                elif isinstance(kw.value, ast.Name) and kw.value.id in self.constant_vars:
+                    is_static = True
+                if is_static:
+                    self._add(
+                        node.lineno, "CRITICAL", "CR-NONCE-001", f"Static {kw.arg.upper()}", "CWE-329",
+                        f"استخدام قيمة ثابتة لمعامل '{kw.arg}' يؤدي إلى كسر سرية التشفير عند إعادة الاستخدام.",
+                        f"import os\n{kw.arg} = os.urandom(12)  # توليد عشوائي فريد لكل عملية تشفير"
+                    )
+
+        # و. كشف التوليد العشوائي غير الآمن (random بدل secrets)
+        if fn_lower.startswith("random."):
+            self._add(
+                node.lineno, "MEDIUM", "CR-RNG-001", fn, "CWE-338",
+                "وحدة random القياسية حتمية ولا تصلح لتوليد المفاتيح أو الرموز الأمنية.",
+                "import secrets\ntoken = secrets.token_urlsafe(32)"
+            )
+
+        self.generic_visit(node)
+
+
+def scan_python_source_ast(source_code: str, filename: str = "code.py") -> Dict[str, Any]:
+    """Run the unified AST visitor on Python source without FastAPI or SQLite side effects."""
+    try:
+        parsed = ast.parse(source_code)
+    except SyntaxError as exc:
+        return {"error": f"SyntaxError: {exc}", "findings": [], "cbom_assets": []}
+    visitor = SemanticCryptoASTVisitor(filename)
+    visitor.visit(parsed)
+    return {
+        "filename": filename,
+        "findings": visitor.findings,
+        "cbom_assets": visitor.cbom_assets,
+    }

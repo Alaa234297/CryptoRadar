@@ -1,0 +1,288 @@
+{
+  "corpus_summary": {
+    "packages_count": 19,
+    "packages": [
+      {
+        "package": "fastapi",
+        "files": 52
+      },
+      {
+        "package": "starlette",
+        "files": 36
+      },
+      {
+        "package": "pydantic",
+        "files": 105
+      },
+      {
+        "package": "uvicorn",
+        "files": 45
+      },
+      {
+        "package": "httpx",
+        "files": 23
+      },
+      {
+        "package": "httpcore",
+        "files": 31
+      },
+      {
+        "package": "requests",
+        "files": 19
+      },
+      {
+        "package": "urllib3",
+        "files": 36
+      },
+      {
+        "package": "anyio",
+        "files": 46
+      },
+      {
+        "package": "h11",
+        "files": 11
+      },
+      {
+        "package": "click",
+        "files": 17
+      },
+      {
+        "package": "packaging",
+        "files": 22
+      },
+      {
+        "package": "idna",
+        "files": 10
+      },
+      {
+        "package": "certifi",
+        "files": 3
+      },
+      {
+        "package": "charset_normalizer",
+        "files": 12
+      },
+      {
+        "package": "pluggy",
+        "files": 13
+      },
+      {
+        "package": "iniconfig",
+        "files": 4
+      },
+      {
+        "package": "jinja2",
+        "files": 25
+      },
+      {
+        "package": "markupsafe",
+        "files": 2
+      }
+    ],
+    "total_files": 512,
+    "total_loc": 207300
+  },
+  "cryptoradar_m1": {
+    "files_scanned": 512,
+    "total_loc": 207300,
+    "elapsed_sec": 3.402,
+    "loc_per_sec": 60934.8,
+    "crashes": 0,
+    "syntax_errors": 0,
+    "findings_count": 19,
+    "findings_per_kloc": 0.0917,
+    "by_cwe": {
+      "CWE-328": 8,
+      "CWE-338": 10,
+      "CWE-798": 1
+    },
+    "findings": [
+      {
+        "file": "starlette/responses.py",
+        "line": 340,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "etag = f'\"{hashlib.md5(etag_base.encode(), usedforsecurity=False).hexdigest()}\"'"
+      },
+      {
+        "file": "uvicorn/protocols/websockets/websockets_sansio_impl.py",
+        "line": 353,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "self.pending_ping_payload = struct.pack(\"!I\", random.getrandbits(32))"
+      },
+      {
+        "file": "uvicorn/protocols/websockets/wsproto_impl.py",
+        "line": 327,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "self.pending_ping_payload = struct.pack(\"!I\", random.getrandbits(32))"
+      },
+      {
+        "file": "uvicorn/server.py",
+        "line": 83,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return self.config.limit_max_requests + random.randint(0, self.config.limit_max_requests_jitter)"
+      },
+      {
+        "file": "httpx/_auth.py",
+        "line": 309,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return hashlib.sha1(s).hexdigest()[:16].encode()"
+      },
+      {
+        "file": "requests/auth.py",
+        "line": 179,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return hashlib.md5(x, usedforsecurity=False).hexdigest()"
+      },
+      {
+        "file": "requests/auth.py",
+        "line": 187,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return hashlib.sha1(x, usedforsecurity=False).hexdigest()"
+      },
+      {
+        "file": "requests/auth.py",
+        "line": 237,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "cnonce = hashlib.sha1(s, usedforsecurity=False).hexdigest()[:16]"
+      },
+      {
+        "file": "urllib3/util/retry.py",
+        "line": 337,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "backoff_value += random.random() * self.backoff_jitter"
+      },
+      {
+        "file": "h11/_abnf.py",
+        "line": 17,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "token = r\"[-!#$%&'*+.^_`|~0-9a-zA-Z]+\""
+      },
+      {
+        "file": "click/_compat.py",
+        "line": 432,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "f\".__atomic-write{random.randrange(1 << 32):08x}\","
+      },
+      {
+        "file": "jinja2/bccache.py",
+        "line": 156,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "hash = sha1(name.encode(\"utf-8\"))"
+      },
+      {
+        "file": "jinja2/bccache.py",
+        "line": 165,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return sha1(source.encode(\"utf-8\")).hexdigest()"
+      },
+      {
+        "file": "jinja2/filters.py",
+        "line": 699,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return random.choice(seq)"
+      },
+      {
+        "file": "jinja2/loaders.py",
+        "line": 661,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return \"tmpl_\" + sha1(name.encode(\"utf-8\")).hexdigest()"
+      },
+      {
+        "file": "jinja2/utils.py",
+        "line": 370,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "for idx, _ in enumerate(range(randrange(min, max))):"
+      },
+      {
+        "file": "jinja2/utils.py",
+        "line": 372,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "word = choice(words)"
+      },
+      {
+        "file": "jinja2/utils.py",
+        "line": 380,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "if idx - randrange(3, 8) > last_comma:"
+      },
+      {
+        "file": "jinja2/utils.py",
+        "line": 385,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "if idx - randrange(10, 20) > last_fullstop:"
+      }
+    ]
+  },
+  "bandit_crypto_single_process": {
+    "available": true,
+    "elapsed_sec": 9.9611,
+    "findings_count": 4,
+    "by_test_id": {
+      "B324": 4
+    },
+    "sample_findings": [
+      {
+        "file": "httpx/_auth.py",
+        "line": 309,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "jinja2/bccache.py",
+        "line": 156,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "jinja2/bccache.py",
+        "line": 165,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "jinja2/loaders.py",
+        "line": 661,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      }
+    ]
+  }
+}

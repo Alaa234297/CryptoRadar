@@ -132,56 +132,136 @@ class PythonCryptoASTVisitor(ast.NodeVisitor):
         return ""
 
 
+from fnmatch import fnmatch
+from m1_discover.ast_engine import SemanticCryptoASTVisitor
+
+REPORT_ARTIFACT_PATTERNS = (
+    "benchmark_*.json",
+    "*_report.json",
+    "*_output.json",
+    "benchmark_*.py",
+    "*.sarif",
+    "cbom*.json",
+    "package-lock.json",
+    "benchmark_vs_bandit.py",
+)
+
+_CWE_TO_CLI_RULE = {
+    "CWE-326": "CR-PQC-001",
+    "CWE-328": "CR-CLS-004",
+    "CWE-327": "CR-CLS-005",
+}
+
+_EXTRA_SKIP_DIRS = {"reports", "outputs", "docs"}
+
+
+def _is_skipped_artifact(fname: str) -> bool:
+    return fname in SKIP_FILES or any(fnmatch(fname, pat) for pat in REPORT_ARTIFACT_PATTERNS)
+
+
 def scan_repository(target_dir: Path) -> List[Dict[str, Any]]:
+    target_path = Path(target_dir)
     all_findings: List[Dict[str, Any]] = []
-    for root, dirs, files in os.walk(target_dir):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
-        for fname in sorted(files):
-            fpath = Path(root) / fname
-            if fname in SKIP_FILES or fpath.suffix.lower() not in SCAN_EXTS:
+    seen = set()
+
+    def _emit(item: Dict[str, Any]) -> None:
+        key = (item["file"], item["line"], item["rule_id"])
+        if key not in seen:
+            seen.add(key)
+            all_findings.append(item)
+
+    if target_path.is_file():
+        file_iter = [(target_path.parent, [target_path.name])]
+        base_root = target_path.parent
+    else:
+        file_iter = []
+        base_root = target_path
+        skip_dirs_all = SKIP_DIRS | _EXTRA_SKIP_DIRS
+        for root, dirs, files in os.walk(target_path):
+            dirs[:] = [d for d in sorted(dirs) if d not in skip_dirs_all]
+            file_iter.append((Path(root), sorted(files)))
+
+    for root_path, files in file_iter:
+        for fname in files:
+            if _is_skipped_artifact(fname):
                 continue
-            rel_path = str(fpath.relative_to(target_dir)).replace("\\", "/")
+            fpath = root_path / fname
+            if fpath.suffix.lower() not in SCAN_EXTS:
+                continue
             try:
                 content = fpath.read_text(encoding="utf-8", errors="ignore")
-            except Exception:
+            except OSError:
                 continue
+            rel_path = str(fpath.relative_to(base_root)) if fpath.is_relative_to(base_root) else fname
             lines = content.splitlines()
-            seen_lines = set()
-            ast_parsed = False
 
             if fpath.suffix.lower() == ".py":
                 try:
-                    tree = ast.parse(content, filename=rel_path)
-                    visitor = PythonCryptoASTVisitor(rel_path, lines)
-                    visitor.visit(tree)
-                    for item in visitor.findings:
-                        seen_lines.add((item["line"], item["rule_id"]))
-                        all_findings.append(item)
-                    ast_parsed = True
+                    parsed = ast.parse(content)
                 except SyntaxError:
-                    ast_parsed = False
-
-            if not ast_parsed:
-                for idx, line in enumerate(lines, start=1):
-                    stripped = line.strip()
-                    if not stripped or stripped.startswith("#"):
-                        continue
-                    for rx, rule_id in REGEX_PATTERNS:
-                        if (idx, rule_id) in seen_lines:
+                    for idx, line in enumerate(lines, 1):
+                        stripped = line.strip()
+                        if not stripped or stripped.startswith("#"):
                             continue
-                        m = rx.search(line)
+                        for pattern, rule_id in REGEX_PATTERNS:
+                            m = pattern.search(line)
+                            if m:
+                                _emit({
+                                    "rule_id": rule_id,
+                                    "file": rel_path,
+                                    "line": idx,
+                                    "engine": "lexical-pattern",
+                                    "detail": f"Detected '{m.group(0)}' ({RULES[rule_id]['short']})",
+                                    "snippet": stripped,
+                                    "remediation": RULES[rule_id]["pqc_fix"],
+                                })
+                    continue
+
+                # Pass 1: PQC-focused AST visitor
+                pqc_visitor = PythonCryptoASTVisitor(rel_path, lines)
+                pqc_visitor.visit(parsed)
+                for item in pqc_visitor.findings:
+                    _emit(item)
+
+                # Pass 2: Unified M1 SemanticCryptoASTVisitor (bounded constant folding + dynamic lookups)
+                sem_visitor = SemanticCryptoASTVisitor(rel_path)
+                sem_visitor.visit(parsed)
+                for finding in sem_visitor.findings:
+                    rule_id = _CWE_TO_CLI_RULE.get(finding.get("cwe", ""))
+                    if not rule_id:
+                        continue
+                    line_no = int(finding.get("line", 1))
+                    snippet = lines[line_no - 1].strip() if 0 < line_no <= len(lines) else ""
+                    _emit({
+                        "rule_id": rule_id,
+                        "file": rel_path,
+                        "line": line_no,
+                        "engine": "python-ast-unified",
+                        "detail": finding.get("description", RULES[rule_id]["short"]),
+                        "snippet": snippet,
+                        "remediation": RULES[rule_id]["pqc_fix"],
+                    })
+            else:
+                for idx, line in enumerate(lines, 1):
+                    stripped = line.strip()
+                    if not stripped or stripped.startswith(("#", "//", "/*", "*")):
+                        continue
+                    for pattern, rule_id in REGEX_PATTERNS:
+                        m = pattern.search(line)
                         if m:
-                            seen_lines.add((idx, rule_id))
-                            all_findings.append({
+                            _emit({
                                 "rule_id": rule_id,
                                 "file": rel_path,
                                 "line": idx,
                                 "engine": "lexical-pattern",
                                 "detail": f"Detected '{m.group(0)}' ({RULES[rule_id]['short']})",
-                                "snippet": stripped[:140],
+                                "snippet": stripped,
                                 "remediation": RULES[rule_id]["pqc_fix"],
                             })
+
     return all_findings
+
+
 
 
 def to_sarif(findings: List[Dict[str, Any]]) -> Dict[str, Any]:

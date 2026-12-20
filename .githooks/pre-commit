@@ -29,7 +29,7 @@ repo_root = sys.argv[1]
 sys.path.insert(0, repo_root)
 
 try:
-    from m6_ui.v2_extensions import SemanticCryptoASTVisitor
+    from m1_discover.ast_engine import SemanticCryptoASTVisitor
 except Exception as exc:
     print(f"[!] Warning: Could not load SemanticCryptoASTVisitor ({exc}); AST hook skipped.")
     sys.exit(0)
