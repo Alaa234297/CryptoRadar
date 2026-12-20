@@ -465,21 +465,38 @@ def check_shared_primes(moduli: List[int]) -> Dict[str, Any]:
     collisions = []
     for i in range(len(moduli)):
         for j in range(i + 1, len(moduli)):
-            g = math.gcd(moduli[i], moduli[j])
-            if 1 < g < moduli[i]:
+            n1, n2 = moduli[i], moduli[j]
+            if n1 <= 1 or n2 <= 1:
+                continue
+            g = math.gcd(n1, n2)
+            if n1 == n2:
                 collisions.append({
                     "key_index_1": i + 1,
                     "key_index_2": j + 1,
+                    "collision_type": "duplicate_modulus",
+                    "shared_factor_bits": g.bit_length(),
+                })
+            elif g > 1:
+                collisions.append({
+                    "key_index_1": i + 1,
+                    "key_index_2": j + 1,
+                    "collision_type": "shared_prime_factor",
                     "shared_factor_bits": g.bit_length(),
                 })
     if collisions:
+        has_dup = any(c["collision_type"] == "duplicate_modulus" for c in collisions)
+        has_shared = any(c["collision_type"] == "shared_prime_factor" for c in collisions)
+        if has_dup and not has_shared:
+            rec = "تم اكتشاف تكرار مطابق لمعامل RSA (Duplicate Modulus)! يجب إلغاء المفاتيح المكررة وتوليد مفتاح فريد لكل جهة."
+        else:
+            rec = "تم اكتشاف عامل أولي مشترك أو معامل مكرر! يجب إلغاء المفاتيح المتأثرة فوراً وإعادة توليدها."
         return {
             "vulnerable": True,
             "check": "Batch GCD Shared-Prime Audit",
             "collisions": collisions,
-            "recommendation": "تم اكتشاف عامل أولي مشترك! يجب إلغاء المفاتيح المتأثرة فوراً وإعادة توليدها.",
+            "recommendation": rec,
         }
-    return {"vulnerable": False, "check": "Batch GCD Shared-Prime Audit", "message": "لا يوجد أي عامل أولي مشترك بين المفاتيح المفحوصة."}
+    return {"vulnerable": False, "check": "Batch GCD Shared-Prime Audit", "message": "لا يوجد أي عامل أولي مشترك أو تكرار بين المفاتيح المفحوصة."}
 
 
 # ==========================================

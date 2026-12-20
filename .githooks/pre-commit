@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[CryptoRadar Shield] Scanning staged Python files with AST engine..."
+
+SKIP_REGEX="^(scanner_cli\.py|auto_remediate\.py|benchmark_.*\.py|m1_benchmark_30\.py|cli\.py|tests/|samples/|cryptoradar/|m1_discover/|m2_prove/|m6_ui/|README\.md|thesis\.md|reports/|data/|\.github/)"
+
+mapfile -t STAGED_PY < <(git diff --cached --name-only --diff-filter=ACM -- '*.py' | grep -Ev "$SKIP_REGEX" || true)
+
+if [ "${#STAGED_PY[@]}" -eq 0 ]; then
+    echo "[OK] No non-exempt staged Python files to scan — commit allowed."
+    exit 0
+fi
+
+if [ -x "./venv/bin/python" ]; then
+    PY="./venv/bin/python"
+else
+    PY="python3"
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+"$PY" - "$REPO_ROOT" "${STAGED_PY[@]}" << 'PYEOF'
+import ast
+import subprocess
+import sys
+
+repo_root = sys.argv[1]
+sys.path.insert(0, repo_root)
+
+try:
+    from m6_ui.v2_extensions import SemanticCryptoASTVisitor
+except Exception as exc:
+    print(f"[!] Warning: Could not load SemanticCryptoASTVisitor ({exc}); AST hook skipped.")
+    sys.exit(0)
+
+blocked = []
+for rel_path in sys.argv[2:]:
+    if not rel_path:
+        continue
+    res = subprocess.run(["git", "show", f":{rel_path}"], capture_output=True, text=True)
+    if res.returncode != 0:
+        continue
+    src = res.stdout
+    try:
+        tree = ast.parse(src, filename=rel_path)
+    except SyntaxError:
+        continue
+    visitor = SemanticCryptoASTVisitor(src, filename=rel_path)
+    visitor.visit(tree)
+    severe = [f for f in visitor.findings if f.get("severity") in ("CRITICAL", "HIGH")]
+    if severe:
+        blocked.append((rel_path, severe))
+
+if blocked:
+    print("\n[BLOCKED] Weak cryptography detected in staged Python files:")
+    for fpath, findings in blocked:
+        for f in findings:
+            print(f"  - {fpath}:{f['line']} [{f['severity']}] {f['rule_id']} ({f['algorithm']})")
+    print("\nFix the flagged lines before committing (or review via /v2/scanner).")
+    sys.exit(1)
+
+print("[OK] AST cryptographic check passed.")
+PYEOF

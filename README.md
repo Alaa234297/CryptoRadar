@@ -57,7 +57,7 @@ Adding `visit_Import` / `visit_ImportFrom` symbol-table resolution and bounded c
 - **Selection bias:** The 14-probe suite targets specific obfuscation patterns alongside clean controls; it demonstrates capability differences, not universal superiority across arbitrary codebases.
 - **Theoretical limit (Rice's Theorem):** Runtime-determined names (`getattr(hashlib, sys.argv[1])`, `L1_runtime_argv_limit`) are excluded from F1; both tools report `CLEAN`.
 - **Timing caveat:** Bandit timings include CLI subprocess startup overhead while M1 runs in-process.
-- **Scanner architecture:** `scanner_cli.py` stays decoupled from FastAPI (with symbol-table alias tracking) for `cryptoradar-ci.yml`; `sarif_exporter.py` and the Web UI invoke `m6_ui/v2_extensions.py` (`cryptoradar.yml`).
+- **Scanner & CI architecture:** Both scanners run in a single unified GitHub Actions pipeline (`.github/workflows/cryptoradar-ci.yml`, Python 3.12) with distinct SARIF categories (`cryptoradar-cli` and `cryptoradar-m1-v2`) and no `continue-on-error`. `scanner_cli.py` remains decoupled from FastAPI for lightweight CLI runs, while `sarif_exporter.py` and the Web UI invoke `m6_ui/v2_extensions.py`. The AST pre-commit hook is version-controlled in `.githooks/pre-commit` (enable via `bash scripts/install_hooks.sh`).
 - **3D Quantum Cyber Range Disclaimer:** `/v2/quantum-arena` is a conceptual educational visualization. Empirical cryptographic results reside in M1 (AST auditing) and M2 (Fermat/Wiener/shared-prime solvers with negative control validation).
 
 ### 4. Reproducibility
