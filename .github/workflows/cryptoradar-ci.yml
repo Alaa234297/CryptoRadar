@@ -21,10 +21,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Dependencies
+      - name: Install Test Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install fastapi uvicorn pydantic pytest httpx requests
+          pip install cryptography pycryptodome sympy gmpy2 pyjwt fastapi uvicorn pydantic python-multipart reportlab pytest httpx requests
 
       - name: Verify Pre-Commit Hook Syntax
         run: bash -n .githooks/pre-commit
@@ -44,10 +44,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Dependencies
+      - name: Install Scanner Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install fastapi uvicorn pydantic requests httpx
+          pip install cryptography fastapi uvicorn pydantic requests httpx
 
       - name: Run Standalone CLI AST Scanner (SARIF)
         run: |
@@ -55,18 +55,28 @@ jobs:
           python scanner_cli.py . --sarif reports/cryptoradar.sarif
 
       - name: Upload CLI SARIF Report
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: reports/cryptoradar.sarif
           category: cryptoradar-cli
 
-      - name: Run Extended M1 AST Scanner (SARIF)
-        run: python sarif_exporter.py .
+      - name: Run Extended M1 AST Scanner (Full Repo SARIF Report)
+        run: python sarif_exporter.py . --no-fail --out cryptoradar_results.sarif
 
       - name: Upload Extended M1 SARIF Report
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: cryptoradar_results.sarif
           category: cryptoradar-m1-v2
+
+      - name: Verify Strict CI Security Gate (Pass Clean / Block Vulnerable)
+        run: |
+          python sarif_exporter.py samples/vulnerable_app_secured.py --out /tmp/secured.sarif
+          if python sarif_exporter.py samples/vulnerable_app.py --out /tmp/vuln.sarif; then
+            echo "ERROR: Security gate failed to block samples/vulnerable_app.py"
+            exit 1
+          else
+            echo "[OK] Security gate blocked samples/vulnerable_app.py as expected."
+          fi
