@@ -26,3 +26,44 @@ CryptoRadar is a cryptographic auditing and Post-Quantum Cryptography (PQC) migr
 1. **Real Classical Cryptanalysis (M2):** Fermat and Wiener attacks execute genuine mathematical factorization and continued-fraction recovery on freshly generated RSA moduli.
 2. **Educational 3D Quantum Visualization (M6):** The 3D Quantum Arena models Shor algorithm threat scenarios and estimates logical/physical surface-code qubit requirements based on literature formulas. It is an **educational threat-visualization model**, not a gate-level quantum circuit simulator.
 3. **Detection Bounds (M1):** Static AST and regex scanning achieves high recall on explicit cryptographic API calls, while obfuscated or dynamically loaded primitives remain outside static analysis scope.
+
+## Empirical Benchmark: M1 AST Engine vs. Bandit
+
+CryptoRadar's extended M1 visitor (`m6_ui/v2_extensions.py:SemanticCryptoASTVisitor`) was evaluated against **Bandit** (crypto/TLS rules: `B303`, `B304`, `B305`, `B311`, `B323`, `B324`, `B413`, `B501`–`B505`, `B508`, `B509`) via `benchmark_vs_bandit.py`.
+
+### 1. Targeted Edge-Case Upgrade (Before vs. After, 5 Probes)
+
+Adding `visit_Import` / `visit_ImportFrom` symbol-table resolution and bounded constant folding (depth <= 8) fixed a missed alias case and caught static-concatenation dynamic lookups:
+
+| Engine | TP | FP | FN | TN | Precision | Recall | F1 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| CryptoRadar M1 (Before) | 1 | 0 | 2 | 2 | 100.0% | 33.3% | 50.0% |
+| Bandit (Crypto Rules) | 2 | 0 | 1 | 2 | 100.0% | 66.7% | 80.0% |
+| CryptoRadar M1 (After) | 3 | 0 | 0 | 2 | 100.0% | 100.0% | 100.0% |
+
+### 2. Balanced 14-Probe Suite (7 Clean Controls + 7 Vulnerable Cases)
+
+| Engine | TP | FP | FN | TN | Precision | Recall | F1 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| CryptoRadar M1 (Extended) | 7 | 0 | 0 | 7 | 100.0% | 100.0% | 100.0% |
+| Bandit (Crypto Rules) | 3 | 0 | 4 | 7 | 100.0% | 42.9% | 60.0% |
+
+- **Repository `samples/` Corpus (4 files):** Exact parity (`more_crypto.py`: 1/`B303`, `vulnerable_app.py`: 1/`B505`, secured counterparts: 0).
+- **Divergence:** Both tools agreed on direct calls, aliased imports, RSA key sizes, NIST PQC identifiers (`ML-DSA-65`, `ML-KEM-768`), and comments. The 4 Bandit misses involved static string concatenation / dynamic loading (`getattr`, multi-line concat, `importlib.import_module`, and `hashlib.new`).
+- **Artifacts:** `benchmark_bandit_BEFORE.json`, `benchmark_bandit_report.json`.
+
+### 3. Threats to Validity & Architectural Notes
+
+- **Selection bias:** The 14-probe suite targets specific obfuscation patterns alongside clean controls; it demonstrates capability differences, not universal superiority across arbitrary codebases.
+- **Theoretical limit (Rice's Theorem):** Runtime-determined names (`getattr(hashlib, sys.argv[1])`, `L1_runtime_argv_limit`) are excluded from F1; both tools report `CLEAN`.
+- **Timing caveat:** Bandit timings include CLI subprocess startup overhead while M1 runs in-process.
+- **Scanner architecture:** `scanner_cli.py` stays decoupled from FastAPI (with symbol-table alias tracking) for `cryptoradar-ci.yml`; `sarif_exporter.py` and the Web UI invoke `m6_ui/v2_extensions.py` (`cryptoradar.yml`).
+- **3D Quantum Cyber Range Disclaimer:** `/v2/quantum-arena` is a conceptual educational visualization. Empirical cryptographic results reside in M1 (AST auditing) and M2 (Fermat/Wiener/shared-prime solvers with negative control validation).
+
+### 4. Reproducibility
+
+```bash
+pytest -v
+python benchmark_vs_bandit.py
+python cli.py serve
+```

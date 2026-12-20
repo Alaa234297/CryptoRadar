@@ -1,0 +1,170 @@
+{
+  "suite": "14-probe balanced CryptoRadar M1 vs Bandit",
+  "probes_result": {
+    "probes": [
+      {
+        "probe": "01_nist_ml_dsa_clean",
+        "expected_vuln": false,
+        "cryptoradar_flagged": false,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.27
+      },
+      {
+        "probe": "02_comment_string_clean",
+        "expected_vuln": false,
+        "cryptoradar_flagged": false,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.11
+      },
+      {
+        "probe": "03_sha256_direct_clean",
+        "expected_vuln": false,
+        "cryptoradar_flagged": false,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.15
+      },
+      {
+        "probe": "04_getattr_sha256_clean",
+        "expected_vuln": false,
+        "cryptoradar_flagged": false,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.19
+      },
+      {
+        "probe": "05_hashlib_new_sha256_clean",
+        "expected_vuln": false,
+        "cryptoradar_flagged": false,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.11
+      },
+      {
+        "probe": "06_rsa_3072_clean",
+        "expected_vuln": false,
+        "cryptoradar_flagged": false,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.25
+      },
+      {
+        "probe": "07_secrets_rng_clean",
+        "expected_vuln": false,
+        "cryptoradar_flagged": false,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.13
+      },
+      {
+        "probe": "08_direct_md5_vuln",
+        "expected_vuln": true,
+        "cryptoradar_flagged": true,
+        "bandit_crypto_flagged": true,
+        "bandit_ids": [
+          "B324"
+        ],
+        "cryptoradar_ms": 0.13
+      },
+      {
+        "probe": "09_aliased_sha1_vuln",
+        "expected_vuln": true,
+        "cryptoradar_flagged": true,
+        "bandit_crypto_flagged": true,
+        "bandit_ids": [
+          "B324"
+        ],
+        "cryptoradar_ms": 0.14
+      },
+      {
+        "probe": "10_getattr_concat_md5_vuln",
+        "expected_vuln": true,
+        "cryptoradar_flagged": true,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.18
+      },
+      {
+        "probe": "11_multiline_taint_sha1_vuln",
+        "expected_vuln": true,
+        "cryptoradar_flagged": true,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.26
+      },
+      {
+        "probe": "12_importlib_concat_md5_vuln",
+        "expected_vuln": true,
+        "cryptoradar_flagged": true,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.25
+      },
+      {
+        "probe": "13_hashlib_new_md5_vuln",
+        "expected_vuln": true,
+        "cryptoradar_flagged": true,
+        "bandit_crypto_flagged": false,
+        "bandit_ids": [],
+        "cryptoradar_ms": 0.14
+      },
+      {
+        "probe": "14_rsa_1024_vuln",
+        "expected_vuln": true,
+        "cryptoradar_flagged": true,
+        "bandit_crypto_flagged": true,
+        "bandit_ids": [
+          "B505"
+        ],
+        "cryptoradar_ms": 0.2
+      }
+    ],
+    "metrics": {
+      "cryptoradar_m1": {
+        "TP": 7,
+        "FP": 0,
+        "FN": 0,
+        "TN": 7,
+        "precision": 100.0,
+        "recall": 100.0,
+        "f1": 100.0
+      },
+      "bandit_crypto": {
+        "TP": 3,
+        "FP": 0,
+        "FN": 4,
+        "TN": 7,
+        "precision": 100.0,
+        "recall": 42.9,
+        "f1": 60.0
+      }
+    },
+    "runtime_limit_probe": {
+      "name": "L1_runtime_argv_limit",
+      "cryptoradar_flagged": false,
+      "bandit_flagged": false
+    }
+  },
+  "samples_result": {
+    "files": 4,
+    "cryptoradar_per_file": {
+      "more_crypto.py": 1,
+      "more_crypto_secured.py": 0,
+      "vulnerable_app.py": 1,
+      "vulnerable_app_secured.py": 0
+    },
+    "bandit_per_file": {
+      "more_crypto.py": [
+        "B303"
+      ],
+      "vulnerable_app.py": [
+        "B505"
+      ]
+    },
+    "cryptoradar_ms": 0.95,
+    "bandit_ms": 202.44,
+    "bandit_all_hits": 2
+  }
+}

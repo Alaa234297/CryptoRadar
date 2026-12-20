@@ -1,0 +1,108 @@
+{
+  "tool_comparison": "CryptoRadar M1 (AST Symbol-Table) vs Bandit (Crypto Rules)",
+  "bandit_crypto_rules": [
+    "B303",
+    "B304",
+    "B305",
+    "B311",
+    "B323",
+    "B324",
+    "B413",
+    "B501",
+    "B502",
+    "B503",
+    "B504",
+    "B505",
+    "B508",
+    "B509"
+  ],
+  "probes": [
+    {
+      "probe": "1_nist_pqc_ml_dsa_clean",
+      "expected_vuln": false,
+      "cryptoradar_flagged": false,
+      "cryptoradar_count": 0,
+      "bandit_crypto_flagged": false,
+      "bandit_ids": [],
+      "cryptoradar_ms": 16.23
+    },
+    {
+      "probe": "2_comment_string_only_clean",
+      "expected_vuln": false,
+      "cryptoradar_flagged": false,
+      "cryptoradar_count": 0,
+      "bandit_crypto_flagged": false,
+      "bandit_ids": [],
+      "cryptoradar_ms": 9.88
+    },
+    {
+      "probe": "3_direct_weak_hash_vuln",
+      "expected_vuln": true,
+      "cryptoradar_flagged": true,
+      "cryptoradar_count": 1,
+      "bandit_crypto_flagged": true,
+      "bandit_ids": [
+        "B324"
+      ],
+      "cryptoradar_ms": 9.0
+    },
+    {
+      "probe": "4_aliased_import_sha1_vuln",
+      "expected_vuln": true,
+      "cryptoradar_flagged": false,
+      "cryptoradar_count": 0,
+      "bandit_crypto_flagged": true,
+      "bandit_ids": [
+        "B324"
+      ],
+      "cryptoradar_ms": 7.76
+    },
+    {
+      "probe": "5_dynamic_getattr_md5_vuln",
+      "expected_vuln": true,
+      "cryptoradar_flagged": false,
+      "cryptoradar_count": 0,
+      "bandit_crypto_flagged": false,
+      "bandit_ids": [],
+      "cryptoradar_ms": 8.39
+    }
+  ],
+  "samples": {
+    "files_scanned": 4,
+    "cryptoradar_total_hits": 2,
+    "cryptoradar_ms": 25.78,
+    "cryptoradar_per_file": {
+      "more_crypto.py": {
+        "count": 1,
+        "rules": [
+          "CR-HASH-002"
+        ]
+      },
+      "more_crypto_secured.py": {
+        "count": 0,
+        "rules": []
+      },
+      "vulnerable_app.py": {
+        "count": 1,
+        "rules": [
+          "CR-RSA-001"
+        ]
+      },
+      "vulnerable_app_secured.py": {
+        "count": 0,
+        "rules": []
+      }
+    },
+    "bandit_crypto_hits": 2,
+    "bandit_all_hits": 2,
+    "bandit_ms": 267.35,
+    "bandit_per_file": {
+      "more_crypto.py": [
+        "B303"
+      ],
+      "vulnerable_app.py": [
+        "B505"
+      ]
+    }
+  }
+}
