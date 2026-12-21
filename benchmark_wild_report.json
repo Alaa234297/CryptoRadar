@@ -85,23 +85,28 @@
   "cryptoradar_m1": {
     "files_scanned": 512,
     "total_loc": 207300,
-    "elapsed_sec": 3.402,
-    "loc_per_sec": 60934.8,
+    "elapsed_sec": 2.415,
+    "loc_per_sec": 85836.8,
     "crashes": 0,
     "syntax_errors": 0,
-    "findings_count": 19,
-    "findings_per_kloc": 0.0917,
+    "findings_count": 18,
+    "findings_per_kloc": 0.0868,
     "by_cwe": {
       "CWE-328": 8,
-      "CWE-338": 10,
-      "CWE-798": 1
+      "CWE-338": 10
     },
+    "by_severity": {
+      "INFO": 4,
+      "MEDIUM": 10,
+      "HIGH": 4
+    },
+    "actionable_findings_count": 14,
     "findings": [
       {
         "file": "starlette/responses.py",
         "line": 340,
         "cwe": "CWE-328",
-        "severity": "HIGH",
+        "severity": "INFO",
         "description": "",
         "snippet": "etag = f'\"{hashlib.md5(etag_base.encode(), usedforsecurity=False).hexdigest()}\"'"
       },
@@ -141,7 +146,7 @@
         "file": "requests/auth.py",
         "line": 179,
         "cwe": "CWE-328",
-        "severity": "HIGH",
+        "severity": "INFO",
         "description": "",
         "snippet": "return hashlib.md5(x, usedforsecurity=False).hexdigest()"
       },
@@ -149,7 +154,7 @@
         "file": "requests/auth.py",
         "line": 187,
         "cwe": "CWE-328",
-        "severity": "HIGH",
+        "severity": "INFO",
         "description": "",
         "snippet": "return hashlib.sha1(x, usedforsecurity=False).hexdigest()"
       },
@@ -157,7 +162,7 @@
         "file": "requests/auth.py",
         "line": 237,
         "cwe": "CWE-328",
-        "severity": "HIGH",
+        "severity": "INFO",
         "description": "",
         "snippet": "cnonce = hashlib.sha1(s, usedforsecurity=False).hexdigest()[:16]"
       },
@@ -168,14 +173,6 @@
         "severity": "MEDIUM",
         "description": "",
         "snippet": "backoff_value += random.random() * self.backoff_jitter"
-      },
-      {
-        "file": "h11/_abnf.py",
-        "line": 17,
-        "cwe": "CWE-798",
-        "severity": "CRITICAL",
-        "description": "",
-        "snippet": "token = r\"[-!#$%&'*+.^_`|~0-9a-zA-Z]+\""
       },
       {
         "file": "click/_compat.py",
@@ -253,7 +250,7 @@
   },
   "bandit_crypto_single_process": {
     "available": true,
-    "elapsed_sec": 9.9611,
+    "elapsed_sec": 10.7257,
     "findings_count": 4,
     "by_test_id": {
       "B324": 4

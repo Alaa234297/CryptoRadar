@@ -112,6 +112,8 @@ def run_cryptoradar(files: List[Path]) -> Dict[str, Any]:
         "findings_count": len(findings_detail),
         "findings_per_kloc": round((len(findings_detail) * 1000.0) / total_loc, 4) if total_loc else 0.0,
         "by_cwe": dict(Counter(x.get("cwe", "ERR") for x in findings_detail)),
+        "by_severity": dict(Counter(x.get("severity", "UNKNOWN") for x in findings_detail)),
+        "actionable_findings_count": sum(1 for x in findings_detail if x.get("severity") != "INFO"),
         "findings": findings_detail,
     }
 
@@ -170,7 +172,7 @@ def main() -> None:
 
     print("=== IN-THE-WILD OPEN-SOURCE CORPUS BENCHMARK ===")
     print(f"Packages: {len(pkg_meta)} | Files: {len(files)} | Total LOC: {cr['total_loc']:,}")
-    print(f"CryptoRadar M1 : {cr['elapsed_sec']}s ({cr['loc_per_sec']:,.0f} LOC/s) | Crashes: {cr['crashes']} | Findings: {cr['findings_count']} ({cr['findings_per_kloc']} / kLOC) | CWEs: {cr['by_cwe']}")
+    print(f"CryptoRadar M1 : {cr['elapsed_sec']}s ({cr['loc_per_sec']:,.0f} LOC/s) | Crashes: {cr['crashes']} | Total Findings: {cr['findings_count']} | Actionable (non-INFO): {cr['actionable_findings_count']} ({cr['findings_per_kloc']} / kLOC) | CWEs: {cr['by_cwe']} | Severity: {cr['by_severity']}")
     if bd.get("available"):
         kloc = (bd["findings_count"] * 1000.0) / cr["total_loc"] if cr["total_loc"] else 0.0
         print(f"Bandit (1-proc): {bd['elapsed_sec']}s | Findings: {bd['findings_count']} ({kloc:.4f} / kLOC) | Tests: {bd['by_test_id']}")

@@ -108,6 +108,19 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
             self.aliases[key] = f"{node.module}.{alias.name}" if node.module else alias.name
         self.generic_visit(node)
 
+    @staticmethod
+    def _looks_like_regex_pattern(value: str) -> bool:
+        """يميّز سلسلة نصية تُستخدم كنمط Regex عن سرّ حقيقي (heuristic محافظ)."""
+        if not value:
+            return False
+        try:
+            re.compile(value)
+        except re.error:
+            return False
+        regex_meta = set(r"[](){}.*+?^$\\|")
+        meta_count = sum(1 for ch in value if ch in regex_meta)
+        return meta_count >= 2
+
     def visit_Assign(self, node: ast.Assign):
         sensitive_names = ("secret", "private_key", "api_key", "password", "passwd", "jwt_secret", "aes_key", "token")
         eval_s = self._eval_str(node.value)
@@ -139,12 +152,16 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
 
                 # أ. كشف المفاتيح السرية المكتوبة مباشرة في الكود (Hardcoded Secrets)
                 if isinstance(node.value, ast.Constant) and isinstance(node.value.value, (str, bytes)):
-                    if any(s in t_lower for s in sensitive_names) and len(node.value.value) >= 6:
-                        self._add(
-                            node.lineno, "CRITICAL", "CR-SEC-001", "Hardcoded Secret", "CWE-798",
-                            f"تضمين قيمة سرية مباشرة داخل المتغير '{target.id}' في الكود المصدري.",
-                            f"import os\n{target.id} = os.environ.get('{target.id.upper()}')"
-                        )
+                    val = node.value.value
+                    if any(s in t_lower for s in sensitive_names) and len(val) >= 6:
+                        if isinstance(val, str) and self._looks_like_regex_pattern(val):
+                            pass  # نمط Regex شرعي (مثل اسم المتغير "token") — ليس سراً، تخطّي بدون إنذار
+                        else:
+                            self._add(
+                                node.lineno, "CRITICAL", "CR-SEC-001", "Hardcoded Secret", "CWE-798",
+                                f"تضمين قيمة سرية مباشرة داخل المتغير '{target.id}' في الكود المصدري.",
+                                f"import os\n{target.id} = os.environ.get('{target.id.upper()}')"
+                            )
         self.generic_visit(node)
 
     def visit_Call(self, node: ast.Call):
@@ -152,18 +169,40 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
         fn_lower = fn.lower()
 
         # ب. كشف دوال الهاش المكسورة (MD5 / SHA-1) بما يشمل الأسماء المستعارة وgetattr وhashlib.new
+        def _is_marked_non_security(call_node: ast.Call) -> bool:
+            """PEP 452 / Python 3.9+: hashlib.md5(data, usedforsecurity=False) غير أمني بشكل صريح."""
+            for kw in call_node.keywords:
+                if kw.arg == "usedforsecurity" and isinstance(kw.value, ast.Constant):
+                    if kw.value.value is False:
+                        return True
+            return False
+
         if fn_lower.endswith(".md5") or fn_lower == "md5" or "md5.new" in fn_lower:
-            self._add(
-                node.lineno, "HIGH", "CR-HASH-001", "MD5", "CWE-328",
-                "استخدام خوارزمية MD5 المكسورة والمعرضة لهجمات التصادم (Collision Attacks).",
-                "import hashlib\ndigest = hashlib.sha256(data).hexdigest()  # أو argon2 لكلمات المرور"
-            )
+            if _is_marked_non_security(node):
+                self._add(
+                    node.lineno, "INFO", "CR-HASH-001", "MD5", "CWE-328",
+                    "استخدام MD5 لغرض غير أمني صريح (usedforsecurity=False وفق PEP 452)، لا يُعد ثغرة.",
+                    "لا حاجة للإصلاح — الاستخدام موسوم صراحةً كغير أمني (مثل ETag أو checksum للبيانات)."
+                )
+            else:
+                self._add(
+                    node.lineno, "HIGH", "CR-HASH-001", "MD5", "CWE-328",
+                    "استخدام خوارزمية MD5 المكسورة والمعرضة لهجمات التصادم (Collision Attacks).",
+                    "import hashlib\ndigest = hashlib.sha256(data).hexdigest()  # أو argon2 لكلمات المرور"
+                )
         elif fn_lower.endswith(".sha1") or fn_lower == "sha1" or "sha1.new" in fn_lower:
-            self._add(
-                node.lineno, "HIGH", "CR-HASH-002", "SHA-1", "CWE-328",
-                "استخدام خوارزمية SHA-1 الضعيفة (معرضة لهجمات التصادم).",
-                "import hashlib\ndigest = hashlib.sha3_256(data).hexdigest()"
-            )
+            if _is_marked_non_security(node):
+                self._add(
+                    node.lineno, "INFO", "CR-HASH-002", "SHA-1", "CWE-328",
+                    "استخدام SHA-1 لغرض غير أمني صريح (usedforsecurity=False وفق PEP 452)، لا يُعد ثغرة.",
+                    "لا حاجة للإصلاح — الاستخدام موسوم صراحةً كغير أمني."
+                )
+            else:
+                self._add(
+                    node.lineno, "HIGH", "CR-HASH-002", "SHA-1", "CWE-328",
+                    "استخدام خوارزمية SHA-1 الضعيفة (معرضة لهجمات التصادم).",
+                    "import hashlib\ndigest = hashlib.sha3_256(data).hexdigest()"
+                )
         elif fn_lower == "hashlib.new" and node.args:
             alg = self._eval_str(node.args[0])
             if alg and alg.lower() == "md5":
