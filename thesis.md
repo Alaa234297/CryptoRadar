@@ -105,6 +105,8 @@ Modern digital infrastructures confront a dual cryptographic crisis: practical i
 
 **أولاً: أثر الترقية على 5 حالات حدّية (قبل الإصلاح vs. بعد الإصلاح):**
 
+*نتيجة تاريخية سُجلت وقت الترقية، ولا يعيد السكربت الحالي إنتاج هذا الجدول.*
+
 | المحرك | TP | FP | FN | TN | Precision | Recall | F1 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | CryptoRadar M1 (قبل الإصلاح) | 1 | 0 | 2 | 2 | 100.0% | 33.3% | 50.0% |
