@@ -110,16 +110,27 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
 
     @staticmethod
     def _looks_like_regex_pattern(value: str) -> bool:
-        """يميّز سلسلة نصية تُستخدم كنمط Regex عن سرّ حقيقي (heuristic محافظ)."""
-        if not value:
+        """Only clear regex syntax: a quantified character class or a (? group."""
+        if not re.search(r"\[[^\]]+\][+*?{]|\(\?[:=!<P]", value):
             return False
         try:
             re.compile(value)
         except re.error:
             return False
-        regex_meta = set(r"[](){}.*+?^$\\|")
-        meta_count = sum(1 for ch in value if ch in regex_meta)
-        return meta_count >= 2
+        return True
+
+    @staticmethod
+    def _is_unlikely_secret(name: str, value) -> bool:
+        """Metadata names and sentinel-like values: report as INFO, not CRITICAL."""
+        if not isinstance(value, str):
+            return False
+        if re.search(r"(_field|_prefix|_header|_param|_name)$|^(reason|error|msg)_", name.lower()):
+            return True
+        if value.lower() in ("default", "none", "null"):
+            return True
+        if re.fullmatch(r"_[a-z]+(_[a-z]+)+", value):
+            return True
+        return len(value) <= 8 and re.fullmatch(r"[a-z]+( [a-z]+)+", value) is not None
 
     def visit_Assign(self, node: ast.Assign):
         sensitive_names = ("secret", "private_key", "api_key", "password", "passwd", "jwt_secret", "aes_key", "token")
@@ -158,7 +169,7 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
                             pass  # نمط Regex شرعي (مثل اسم المتغير "token") — ليس سراً، تخطّي بدون إنذار
                         else:
                             self._add(
-                                node.lineno, "CRITICAL", "CR-SEC-001", "Hardcoded Secret", "CWE-798",
+                                node.lineno, ("INFO" if self._is_unlikely_secret(target.id, val) else "CRITICAL"), "CR-SEC-001", "Hardcoded Secret", "CWE-798",
                                 f"تضمين قيمة سرية مباشرة داخل المتغير '{target.id}' في الكود المصدري.",
                                 f"import os\n{target.id} = os.environ.get('{target.id.upper()}')"
                             )

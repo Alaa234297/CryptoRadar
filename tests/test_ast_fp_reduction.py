@@ -50,3 +50,24 @@ def test_real_hardcoded_password_is_still_flagged():
     result = scan_python_source_ast(code, "test.py")
     secret_findings = [f for f in result["findings"] if f.get("cwe") == "CWE-798"]
     assert len(secret_findings) == 1
+
+
+def _secret_severities(code):
+    result = scan_python_source_ast(code, "test.py")
+    return [f["severity"] for f in result["findings"] if f.get("cwe") == "CWE-798"]
+
+
+def test_password_with_symbols_is_not_mistaken_for_regex():
+    assert _secret_severities('password = "My.Secret+123"\n') == ["CRITICAL"]
+
+
+def test_weak_password_is_still_critical():
+    assert _secret_severities('db_password = "admin123"\n') == ["CRITICAL"]
+
+
+def test_field_name_is_info():
+    assert _secret_severities('PASSWORD_FIELD = "password"\n') == ["INFO"]
+
+
+def test_sentinel_is_info():
+    assert _secret_severities('_DEFAULT_TOKEN = "_sa_default"\n') == ["INFO"]
