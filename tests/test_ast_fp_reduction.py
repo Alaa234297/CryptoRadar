@@ -1,6 +1,6 @@
 """
 اختبارات تقليل الإنذارات الكاذبة (False Positive Reduction) لمحرك m1_discover/ast_engine.py
-Fix 1: usedforsecurity=False (PEP 452) لا يُعد استخدام MD5/SHA-1 ضعيفاً
+Fix 1: usedforsecurity=False (Python 3.9+) لا يُعد استخدام MD5/SHA-1 ضعيفاً
 Fix 2: أنماط Regex الشرعية لا تُعد أسراراً مكتوبة مباشرة (CWE-798)
 """
 from m1_discover.ast_engine import scan_python_source_ast

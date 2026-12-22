@@ -181,7 +181,7 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
 
         # ب. كشف دوال الهاش المكسورة (MD5 / SHA-1) بما يشمل الأسماء المستعارة وgetattr وhashlib.new
         def _is_marked_non_security(call_node: ast.Call) -> bool:
-            """PEP 452 / Python 3.9+: hashlib.md5(data, usedforsecurity=False) غير أمني بشكل صريح."""
+            """Python 3.9+: hashlib.md5(data, usedforsecurity=False) غير أمني بشكل صريح."""
             for kw in call_node.keywords:
                 if kw.arg == "usedforsecurity" and isinstance(kw.value, ast.Constant):
                     if kw.value.value is False:
@@ -192,7 +192,7 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
             if _is_marked_non_security(node):
                 self._add(
                     node.lineno, "INFO", "CR-HASH-001", "MD5", "CWE-328",
-                    "استخدام MD5 لغرض غير أمني صريح (usedforsecurity=False وفق PEP 452)، لا يُعد ثغرة.",
+                    "استخدام MD5 لغرض غير أمني صريح (usedforsecurity=False وفق Python 3.9+)، لا يُعد ثغرة.",
                     "لا حاجة للإصلاح — الاستخدام موسوم صراحةً كغير أمني (مثل ETag أو checksum للبيانات)."
                 )
             else:
@@ -205,7 +205,7 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
             if _is_marked_non_security(node):
                 self._add(
                     node.lineno, "INFO", "CR-HASH-002", "SHA-1", "CWE-328",
-                    "استخدام SHA-1 لغرض غير أمني صريح (usedforsecurity=False وفق PEP 452)، لا يُعد ثغرة.",
+                    "استخدام SHA-1 لغرض غير أمني صريح (usedforsecurity=False وفق Python 3.9+)، لا يُعد ثغرة.",
                     "لا حاجة للإصلاح — الاستخدام موسوم صراحةً كغير أمني."
                 )
             else:
