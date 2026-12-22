@@ -1,0 +1,17 @@
+django/contrib/auth/hashers.py:665 | insecure-hash-algorithm-md5 | hash = hashlib.md5(force_bytes(salt) + force_bytes(password)).hexdigest()
+django/contrib/auth/hashers.py:665 | md5-used-as-password | hash = hashlib.md5(force_bytes(salt) + force_bytes(password)).hexdigest()
+django/db/backends/sqlite3/_functions.py:414 | insecure-hash-algorithm-md5 | return md5(text.encode()).hexdigest()
+django/db/backends/sqlite3/_functions.py:460 | insecure-hash-algorithm-sha1 | return sha1(text.encode()).hexdigest()
+django/db/backends/sqlite3/_functions.py:466 | sha224-hash | return sha224(text.encode()).hexdigest()
+django/template/loaders/cached.py:96 | insecure-hash-algorithm-sha1 | return hashlib.sha1("|".join(values).encode()).hexdigest()
+flask/sessions.py:281 | insecure-hash-algorithm-sha1 | return hashlib.sha1(string)
+httpx/_auth.py:309 | insecure-hash-algorithm-sha1 | return hashlib.sha1(s).hexdigest()[:16].encode()
+jinja2/bccache.py:156 | insecure-hash-algorithm-sha1 | hash = sha1(name.encode("utf-8"))
+jinja2/bccache.py:165 | insecure-hash-algorithm-sha1 | return sha1(source.encode("utf-8")).hexdigest()
+jinja2/loaders.py:661 | insecure-hash-algorithm-sha1 | return "tmpl_" + sha1(name.encode("utf-8")).hexdigest()
+paramiko/config.py:449 | insecure-hash-algorithm-sha1 | "%C": sha1(tohash.encode()).hexdigest(),
+paramiko/hostkeys.py:294 | insecure-hash-algorithm-sha1 | salt = os.urandom(sha1().digest_size)
+paramiko/hostkeys.py:299 | insecure-hash-algorithm-sha1 | assert len(salt) == sha1().digest_size
+paramiko/pkey.py:390 | insecure-hash-algorithm-md5 | return md5(self.asbytes()).digest()
+requests/auth.py:187 | insecure-hash-algorithm-sha1 | return hashlib.sha1(x, usedforsecurity=False).hexdigest()
+requests/auth.py:237 | insecure-hash-algorithm-sha1 | cnonce = hashlib.sha1(s, usedforsecurity=False).hexdigest()[:16]
