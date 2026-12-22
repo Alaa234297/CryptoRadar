@@ -12,11 +12,11 @@
 
 تواجه البنية التحتية الرقمية الحديثة تهديداً تشفيرياً مزدوجاً يتمثل في أخطاء التنفيذ وإساءة استخدام المفاتيح في الأنظمة الحالية من جهة، واقتراب عصر الحوسبة الكمومية القادرة على كسر خوارزميات التشفير غير المتماثل (`RSA` و`ECC` و`DH`) عبر خوارزمية **Shor** من جهة أخرى، مما يجعل البيانات طويلة الأمد عرضة لهجمات «احصد الآن، وفك التشفير لاحقاً» (*Harvest Now, Decrypt Later — HNDL*).
 
-يقدم هذا البحث تصميم وبناء وتقييم منصة **CryptoRadar v2.0**، وهي منظومة أمنية متكاملة مكوّنة من ست وحدات مترابطة (`M1–M6`) تغطي دورة حياة الجاهزية التشفيرية بالكامل. أثبت التقييم التجريبي اجتياز **69 اختباراً آلياً** بنجاح، وقفز دقة محرك `M1` من **50.0%** إلى **100.0% F1** على الحالات الحدّية، وتحقيقه **100.0% F1** مقابل **60.0% F1** لأداة **Bandit** على مجموعة اختبار متوازنة من 14 حالة. وفي اختبار على 40 حزمة (1,405,492 سطراً) لم يحدث أي انهيار، لكن المراجعة اليدوية بينت أن الدقة بين 1.1% و5.5% فقط.
+يقدم هذا البحث تصميم وبناء وتقييم منصة **CryptoRadar v2.0**، وهي منظومة أمنية متكاملة مكوّنة من ست وحدات مترابطة (`M1–M6`) تغطي دورة حياة الجاهزية التشفيرية بالكامل. أثبت التقييم التجريبي اجتياز **73 اختباراً آلياً** بنجاح، وقفز دقة محرك `M1` من **50.0%** إلى **100.0% F1** على الحالات الحدّية، وتحقيقه **100.0% F1** مقابل **60.0% F1** لأداة **Bandit** على مجموعة اختبار متوازنة من 14 حالة. وفي اختبار على 40 حزمة (1,405,492 سطراً) لم يحدث أي انهيار، لكن المراجعة اليدوية بينت أن الدقة بين 1.1% و5.5% فقط.
 
 ## Abstract
 
-Modern digital infrastructures confront a dual cryptographic crisis: practical implementation flaws and key-misuse vulnerabilities today, coupled with the looming threat of Cryptographically Relevant Quantum Computers (CRQCs) capable of breaking classical public-key cryptography via Shor's algorithm. This thesis designs, implements, and empirically evaluates **CryptoRadar v2.0**, an end-to-end six-module (`M1–M6`) post-quantum readiness platform. Empirical validation confirms **69 passing automated tests**, a controlled benchmark improvement from **50.0% to 100.0% F1** on edge obfuscation probes, and **100.0% F1 vs. 60.0% F1** against **Bandit** on a balanced 14-probe suite. A scan of 40 open-source packages (1,405,492 LOC) completed with no crashes, but manual review showed a precision of only 1.1% to 5.5%.
+Modern digital infrastructures confront a dual cryptographic crisis: practical implementation flaws and key-misuse vulnerabilities today, coupled with the looming threat of Cryptographically Relevant Quantum Computers (CRQCs) capable of breaking classical public-key cryptography via Shor's algorithm. This thesis designs, implements, and empirically evaluates **CryptoRadar v2.0**, an end-to-end six-module (`M1–M6`) post-quantum readiness platform. Empirical validation confirms **73 passing automated tests**, a controlled benchmark improvement from **50.0% to 100.0% F1** on edge obfuscation probes, and **100.0% F1 vs. 60.0% F1** against **Bandit** on a balanced 14-probe suite. A scan of 40 open-source packages (1,405,492 LOC) completed with no crashes, but manual review showed a precision of only 1.1% to 5.5%.
 
 ---
 
@@ -96,7 +96,7 @@ Modern digital infrastructures confront a dual cryptographic crisis: practical i
 ## الفصل الخامس: الاختبار والتقييم والقيود العلمية
 
 ### 5.1 ملخص نتائج الاختبارات والتقييم
-اجتازت المنصة **69 اختباراً آلياً** عبر `pytest` دون أخطاء (63 اختباراً أساسياً وحدوياً + 6 اختبارات تقليل الإنذارات الكاذبة المضافة لاحقاً، تفصيلها في §5.1.3)، وسجّلت وحدة `M1` دقة (`Precision` و`Recall`) بنسبة **100%** على مجموعة الفحص الداخلية الأولية (18 عينة).
+اجتازت المنصة **73 اختباراً آلياً** عبر `pytest` دون أخطاء (63 اختباراً أساسياً وحدوياً + 10 اختبارات تقليل الإنذارات الكاذبة المضافة لاحقاً، تفصيلها في §5.1.3)، وسجّلت وحدة `M1` دقة (`Precision` و`Recall`) بنسبة **100%** على مجموعة الفحص الداخلية الأولية (18 عينة).
 
 #### 5.1.1 المقارنة المرجعية لمحرك `M1` مع أداة `Bandit`
 قُيّم المحرك الموسّع مقابل أداة **Bandit** (بعد تصفية قواعد التشفير الرسمية فقط) عبر سكربت `benchmark_vs_bandit.py` القابل لإعادة التشغيل:
@@ -133,6 +133,9 @@ Modern digital infrastructures confront a dual cryptographic crisis: practical i
 #### 5.1.3 تحليل الإنذارات الكاذبة
 أبرز الأسباب: الاعتماد على اسم المتغير دون معنى قيمته، وعدم تمييز غرض استخدام العشوائية أو التجزئة، وعدم مراعاة مسارات التنفيذ. سبق إصلاح حالتي `usedforsecurity=False` ونمط `Regex` في أول 19 حزمة، لكن مرشح `Regex` قد يخفي كلمات سر حقيقية تحتوي رموزاً خاصة.
 
+#### 5.1.4 التحقق على حزم لم تُستخدم في التطوير
+بعد تثبيت قاعدة CWE-798 المعدلة (commit 7c683ba)، قورنت بالقاعدة السابقة على 18 حزمة أخرى (1,659 ملفاً). أصدرت السابقة 13 تنبيهاً حرجاً والمعدلة 16، ولم يظهر أي سر حقيقي، ولم يُفعَّل التخفيض إلى INFO في أي حالة. أي أن التحسين لم يُعمَّم. الزيادة ناتجة عن تضييق مرشح Regex، وهو تضييق يمنع إخفاء كلمات سر تحتوي رموزاً. قدرة الكشف اختُبرت بحالات مصطنعة محدودة فقط.
+
 ### 5.2 القيود وتهديدات الصلاحية (Threats to Validity)
 - **الحدّ النظري (Rice's Theorem):** يغطي طيّ الثوابت المحدود التراكيب الثابتة فقط؛ القيم الديناميكية وقت التشغيل تقع خارج قدرة التحليل الساكن.
 - **انحياز الاختيار:** حالات الـ14 صُمّمت يدوياً لاختبار أنماط تمويه محددة؛ خُفّف هذا التهديد عبر اختبار البرية الواسع (1,405,492 سطراً) الذي يمثّل كوداً إنتاجياً حقيقياً غير معدَّل.
@@ -144,7 +147,7 @@ Modern digital infrastructures confront a dual cryptographic crisis: practical i
 ## الفصل السادس: الخاتمة والأعمال المستقبلية
 
 ### 6.1 الخلاصة
-قدّم مشروع **CryptoRadar v2.0** منصة متكاملة توحّد نواة تحليل `AST` دلالية (67,180 سطر/ثانية، صفر انهيارات)، وإثباتاً عملياً رياضياً لثغرات `RSA`/`JWT`، وتقديراً زمنياً للمخاطر الكمومية، وتحققاً تنفيذياً فعلياً من `NIST PQC` عبر `liboqs`، مع دورة تجريبية موثّقة لقياس وتشخيص وإصلاح الإنذارات الكاذبة وإعادة قياس الأثر (69 اختباراً ناجحاً).
+قدّم مشروع **CryptoRadar v2.0** منصة متكاملة توحّد نواة تحليل `AST` دلالية (67,180 سطر/ثانية، صفر انهيارات)، وإثباتاً عملياً رياضياً لثغرات `RSA`/`JWT`، وتقديراً زمنياً للمخاطر الكمومية، وتحققاً تنفيذياً فعلياً من `NIST PQC` عبر `liboqs`، مع دورة تجريبية موثّقة لقياس وتشخيص وإصلاح الإنذارات الكاذبة وإعادة قياس الأثر (73 اختباراً ناجحاً).
 
 ### 6.2 الأعمال المستقبلية
 - توسيع مجموعة اختبار البرية إلى عشرات الحزم الإضافية ومقارنات مع أدوات تحليل ساكن إضافية (`Semgrep`, `CodeQL`).
