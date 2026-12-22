@@ -8,7 +8,7 @@
         "cryptoradar_flagged": false,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.27
+        "cryptoradar_ms": 0.22
       },
       {
         "probe": "02_comment_string_clean",
@@ -16,7 +16,7 @@
         "cryptoradar_flagged": false,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.11
+        "cryptoradar_ms": 0.07
       },
       {
         "probe": "03_sha256_direct_clean",
@@ -24,7 +24,7 @@
         "cryptoradar_flagged": false,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.15
+        "cryptoradar_ms": 0.12
       },
       {
         "probe": "04_getattr_sha256_clean",
@@ -32,7 +32,7 @@
         "cryptoradar_flagged": false,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.19
+        "cryptoradar_ms": 0.16
       },
       {
         "probe": "05_hashlib_new_sha256_clean",
@@ -40,7 +40,7 @@
         "cryptoradar_flagged": false,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.11
+        "cryptoradar_ms": 0.1
       },
       {
         "probe": "06_rsa_3072_clean",
@@ -48,7 +48,7 @@
         "cryptoradar_flagged": false,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.25
+        "cryptoradar_ms": 0.1
       },
       {
         "probe": "07_secrets_rng_clean",
@@ -56,7 +56,7 @@
         "cryptoradar_flagged": false,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.13
+        "cryptoradar_ms": 0.07
       },
       {
         "probe": "08_direct_md5_vuln",
@@ -66,7 +66,7 @@
         "bandit_ids": [
           "B324"
         ],
-        "cryptoradar_ms": 0.13
+        "cryptoradar_ms": 0.09
       },
       {
         "probe": "09_aliased_sha1_vuln",
@@ -76,7 +76,7 @@
         "bandit_ids": [
           "B324"
         ],
-        "cryptoradar_ms": 0.14
+        "cryptoradar_ms": 0.09
       },
       {
         "probe": "10_getattr_concat_md5_vuln",
@@ -84,7 +84,7 @@
         "cryptoradar_flagged": true,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.18
+        "cryptoradar_ms": 0.13
       },
       {
         "probe": "11_multiline_taint_sha1_vuln",
@@ -92,7 +92,7 @@
         "cryptoradar_flagged": true,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.26
+        "cryptoradar_ms": 0.16
       },
       {
         "probe": "12_importlib_concat_md5_vuln",
@@ -100,7 +100,7 @@
         "cryptoradar_flagged": true,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.25
+        "cryptoradar_ms": 0.12
       },
       {
         "probe": "13_hashlib_new_md5_vuln",
@@ -108,7 +108,7 @@
         "cryptoradar_flagged": true,
         "bandit_crypto_flagged": false,
         "bandit_ids": [],
-        "cryptoradar_ms": 0.14
+        "cryptoradar_ms": 0.08
       },
       {
         "probe": "14_rsa_1024_vuln",
@@ -118,7 +118,7 @@
         "bandit_ids": [
           "B505"
         ],
-        "cryptoradar_ms": 0.2
+        "cryptoradar_ms": 0.09
       }
     ],
     "metrics": {
@@ -163,8 +163,8 @@
         "B505"
       ]
     },
-    "cryptoradar_ms": 0.95,
-    "bandit_ms": 202.44,
+    "cryptoradar_ms": 0.65,
+    "bandit_ms": 194.59,
     "bandit_all_hits": 2
   }
 }
