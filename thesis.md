@@ -12,11 +12,11 @@
 
 تواجه البنية التحتية الرقمية الحديثة تهديداً تشفيرياً مزدوجاً يتمثل في أخطاء التنفيذ وإساءة استخدام المفاتيح في الأنظمة الحالية من جهة، واقتراب عصر الحوسبة الكمومية القادرة على كسر خوارزميات التشفير غير المتماثل (`RSA` و`ECC` و`DH`) عبر خوارزمية **Shor** من جهة أخرى، مما يجعل البيانات طويلة الأمد عرضة لهجمات «احصد الآن، وفك التشفير لاحقاً» (*Harvest Now, Decrypt Later — HNDL*).
 
-يقدم هذا البحث تصميم وبناء وتقييم منصة **CryptoRadar v2.0**، وهي منظومة أمنية متكاملة مكوّنة من ست وحدات مترابطة (`M1–M6`) تغطي دورة حياة الجاهزية التشفيرية بالكامل. أثبت التقييم التجريبي اجتياز **69 اختباراً آلياً** بنجاح، وقفز دقة محرك `M1` من **50.0%** إلى **100.0% F1** على الحالات الحدّية، وتحقيقه **100.0% F1** مقابل **60.0% F1** لأداة **Bandit** على مجموعة اختبار متوازنة من 14 حالة. ولتجاوز انحياز الاختيار، جرى تنفيذ اختبار واسع في البرية (*In-the-Wild Corpus Benchmark*) على **512 ملف بايثون إنتاجياً (207,300 سطر كود)** عبر **19 حزمة مفتوحة المصدر**، حيث حقق `M1` سرعة **60,935 سطر/ثانية** (أسرع بـ **2.93×** من `Bandit`) مع **صفر انهيارات**. وفي دورة قياس-تشخيص-إصلاح-إعادة قياس لاحقة، خُفّضت الإنذارات الكاذبة القابلة للتنفيذ المكتشفة في نفس مجموعة البرية من **5 إلى 0 (تحسّن 100%)** دون أي فقدان في معدل الاستدعاء (Recall ثابت عند 14/14).
+يقدم هذا البحث تصميم وبناء وتقييم منصة **CryptoRadar v2.0**، وهي منظومة أمنية متكاملة مكوّنة من ست وحدات مترابطة (`M1–M6`) تغطي دورة حياة الجاهزية التشفيرية بالكامل. أثبت التقييم التجريبي اجتياز **69 اختباراً آلياً** بنجاح، وقفز دقة محرك `M1` من **50.0%** إلى **100.0% F1** على الحالات الحدّية، وتحقيقه **100.0% F1** مقابل **60.0% F1** لأداة **Bandit** على مجموعة اختبار متوازنة من 14 حالة. وفي اختبار على 40 حزمة (1,405,492 سطراً) لم يحدث أي انهيار، لكن المراجعة اليدوية بينت أن الدقة بين 1.1% و5.5% فقط.
 
 ## Abstract
 
-Modern digital infrastructures confront a dual cryptographic crisis: practical implementation flaws and key-misuse vulnerabilities today, coupled with the looming threat of Cryptographically Relevant Quantum Computers (CRQCs) capable of breaking classical public-key cryptography via Shor's algorithm. This thesis designs, implements, and empirically evaluates **CryptoRadar v2.0**, an end-to-end six-module (`M1–M6`) post-quantum readiness platform. Empirical validation confirms **69 passing automated tests**, a controlled benchmark improvement from **50.0% to 100.0% F1** on edge obfuscation probes, and **100.0% F1 vs. 60.0% F1** against **Bandit** on a balanced 14-probe suite. An unmodified **In-the-Wild Corpus Benchmark** across **19 open-source Python packages (512 files, 207,300 LOC)** demonstrates **60,935 LOC/s throughput (2.93× faster than Bandit)** with **zero crashes**. A subsequent measure-diagnose-fix-remeasure cycle reduced actionable false positives on the same corpus from **5 to 0 (100% improvement)** with zero impact on true-positive recall (held constant at 14/14).
+Modern digital infrastructures confront a dual cryptographic crisis: practical implementation flaws and key-misuse vulnerabilities today, coupled with the looming threat of Cryptographically Relevant Quantum Computers (CRQCs) capable of breaking classical public-key cryptography via Shor's algorithm. This thesis designs, implements, and empirically evaluates **CryptoRadar v2.0**, an end-to-end six-module (`M1–M6`) post-quantum readiness platform. Empirical validation confirms **69 passing automated tests**, a controlled benchmark improvement from **50.0% to 100.0% F1** on edge obfuscation probes, and **100.0% F1 vs. 60.0% F1** against **Bandit** on a balanced 14-probe suite. A scan of 40 open-source packages (1,405,492 LOC) completed with no crashes, but manual review showed a precision of only 1.1% to 5.5%.
 
 ---
 
@@ -118,40 +118,25 @@ Modern digital infrastructures confront a dual cryptographic crisis: practical i
 
 اقتصرت الحالات الأربع التي لم يلتقطها `Bandit` على التمويه النصي الثابت (`getattr(hashlib, "m"+"d5")`، الدمج متعدد الأسطر، `importlib.import_module`، و`hashlib.new("m"+"d5")`).
 
-#### 5.1.2 الاختبار الواسع في البرية على شيفرات مفتوحة المصدر (In-the-Wild Corpus Benchmark)
-نُفّذ `benchmark_wild_corpus.py` على 19 حزمة بايثون مفتوحة المصدر (`fastapi`, `starlette`, `pydantic`, `uvicorn`, `httpx`, `httpcore`, `requests`, `urllib3`, `anyio`, `h11`, `click`, `packaging`, `idna`, `certifi`, `charset_normalizer`, `pluggy`, `iniconfig`, `jinja2`, `markupsafe`) بإجمالي **512 ملفاً و207,300 سطر كود**، مع تشغيل `Bandit` في استدعاء واحد مجمّع لتحييد كلفة إقلاع `subprocess`:
+#### 5.1.2 الاختبار على شيفرات مفتوحة المصدر
+فُحصت 40 حزمة (2,952 ملفاً، 1,405,492 سطراً) دون انهيارات. استغرق `M1` نحو 20.9 ثانية و`Bandit` نحو 63.5 ثانية. أصدر `M1` عدد 104 تنبيهات، منها 13 بدرجة `INFO` و91 قابلة للتنفيذ.
 
-| الأداة | الزمن | السرعة (LOC/s) | الانهيارات | إجمالي التنبيهات |
-| :--- | :---: | :---: | :---: | :---: |
-| CryptoRadar M1 | 3.402 s | 60,935 | 0 | 19 |
-| Bandit (Single-Process) | 9.961 s | 20,811 | 0 | 4 |
-
-كشف التشريح الميداني للتنبيهات الـ19 عن: تطابق تام على 4 استدعاءات `SHA-1` حقيقية مع `Bandit`، و5 إنذارات كاذبة حقيقية (4 بسبب `usedforsecurity=False` و1 بسبب نمط `Regex` مصنَّف خطأً كسرّ)، و10 تنبيهات صحيحة لاستخدامات `random.*` غير أمنية لم تكن ضمن نطاق اختبار `Bandit`.
-
-#### 5.1.3 دورة القياس–التشخيص–الإصلاح–إعادة القياس (Measure–Diagnose–Fix–Remeasure)
-بدلاً من الاكتفاء بتوثيق الإنذارات الكاذبة الخمسة المكتشفة في §5.1.2 كقيد نظري، طُبّقت منهجية تجريبية تكرارية لمعالجتها فعلياً والتحقق الكمّي من الأثر:
-
-**التشخيص الجذري:** الإنذارات الأربعة من فئة `CWE-328` ناتجة عن تجاهل تجاهل محرك `M1` لمعامل `usedforsecurity=False` (المعيار الرسمي **PEP 452**، المعتمد في Python 3.9+، والمستخدم فعلياً من قبل `starlette` و`requests` لتمييز استخدامات `MD5`/`SHA-1` غير الأمنية مثل حساب `ETag`)، بينما نتج الإنذار الخامس (`CWE-798`) عن تصنيف تعبير نمطي (`Regex`) خاص بتحليل `HTTP` (المتغير `token` في `h11/_abnf.py`) كسرٍّ مكتوب مباشرة لمجرد تطابق اسم المتغير مع قائمة الكلمات الحساسة.
-
-**الإصلاح المُنفَّذ:** أُضيفت دالتان مساعدتان لمحرك `m1_discover/ast_engine.py`: (1) `_is_marked_non_security()` تتحقق من `usedforsecurity=False` ضمن `ast.keywords` وتخفض الخطورة من `HIGH` إلى `INFO` دون حذف التنبيه كلياً حفاظاً على الشفافية التدقيقية؛ (2) `_looks_like_regex_pattern()` مقياس احترازي يتحقق من قابلية ترجمة السلسلة كتعبير نمطي صالح (`re.compile`) واحتوائها على عتبة لا تقل عن حرفين من محارف الـ`Regex` الخاصة.
-
-**التحقق بالاختبارات:** أُضيفت 6 اختبارات وحدة (`tests/test_ast_fp_reduction.py`)، أهمها اختباران للتحقق من عدم الإفراط في الإصلاح (`Over-Suppression Guard`): التأكد من أن سرّاً حقيقياً لا يزال يُكتشف رغم التعديل. اجتازت جميع الاختبارات الـ69 دون أي كسر انحداري.
-
-**إعادة القياس على نفس مجموعة البرية (207,300 سطر):**
-
-| المقياس | قبل الإصلاح | بعد الإصلاح | نسبة التحسّن |
+| الفئة | TP | FP | خلافي |
 | :--- | :---: | :---: | :---: |
-| إجمالي التنبيهات | 19 | 18 | -5.3% |
-| الإيجابيات الحقيقية الصحيحة (TP، فئة `MEDIUM`/`HIGH`) | 14 | 14 | **0% (بدون أي فقدان في Recall)** |
-| الإنذارات الكاذبة القابلة للتنفيذ (Actionable FP) | **5** | **0** | **-100%** |
-| التنبيهات المُعاد تصنيفها كمعلومات تدقيقية (`INFO`) | 0 | 4 | — |
+| CWE-798 | 0 | 9 | 0 |
+| CWE-328 | 1 | 11 | 4 |
+| CWE-338 | 0 | 66 | 0 |
+| المجموع | 1 | 86 | 4 |
 
-لم ينخفض إجمالي التنبيهات بشكل كبير ظاهرياً (19 → 18) لأن حالات `usedforsecurity=False` الأربع لم تُحذف، بل أُعيد تصنيفها بدرجة `INFO` حفاظاً على القابلية التدقيقية الكاملة؛ بينما حالة `Regex` الخامسة أُزيلت كلياً. والمقياس العلمي الدقيق هو انخفاض **الإنذارات الكاذبة القابلة للتنفيذ من 5 إلى 0 (تحسّن 100%)** دون أي أثر سلبي على `Recall` (ثابت عند 14/14).
+تتراوح الدقة (Precision) بين 1.1% و5.5% حسب تصنيف الحالات الخلافية. لا يمكن حساب الاستدعاء (Recall) لعدم معرفة جميع الثغرات في هذه الحزم. أجرى المراجعة شخص واحد بمساعدة ذكاء اصطناعي، واعتمد أغلبها على سطر التنبيه.
+
+#### 5.1.3 تحليل الإنذارات الكاذبة
+أبرز الأسباب: الاعتماد على اسم المتغير دون معنى قيمته، وعدم تمييز غرض استخدام العشوائية أو التجزئة، وعدم مراعاة مسارات التنفيذ. سبق إصلاح حالتي `usedforsecurity=False` ونمط `Regex` في أول 19 حزمة، لكن مرشح `Regex` قد يخفي كلمات سر حقيقية تحتوي رموزاً خاصة.
 
 ### 5.2 القيود وتهديدات الصلاحية (Threats to Validity)
 - **الحدّ النظري (Rice's Theorem):** يغطي طيّ الثوابت المحدود التراكيب الثابتة فقط؛ القيم الديناميكية وقت التشغيل تقع خارج قدرة التحليل الساكن.
-- **انحياز الاختيار:** حالات الـ14 صُمّمت يدوياً لاختبار أنماط تمويه محددة؛ خُفّف هذا التهديد عبر اختبار البرية الواسع (207,300 سطر) الذي يمثّل كوداً إنتاجياً حقيقياً غير معدَّل.
-- **مقارنة الزمن:** اعتُمدت مقارنة السرعة الرسمية (2.93×) من تشغيل `Bandit` بعملية واحدة مجمّعة لتفادي تحيّز كلفة إقلاع `subprocess` المتكرر.
+- **انحياز الاختيار:** حالات الـ14 صُمّمت يدوياً لاختبار أنماط تمويه محددة؛ خُفّف هذا التهديد عبر اختبار البرية الواسع (1,405,492 سطراً) الذي يمثّل كوداً إنتاجياً حقيقياً غير معدَّل.
+- **مقارنة الزمن:** اعتُمدت مقارنة السرعة الرسمية (3.03×) من تشغيل `Bandit` بعملية واحدة مجمّعة لتفادي تحيّز كلفة إقلاع `subprocess` المتكرر.
 - **حدود الهجمات الكلاسيكية والمحاكاة الكمومية:** تفكيك `RSA` الكلاسيكي ينجح فقط عند وجود عيب توليد؛ محاكي `Shor` محدود بالنمو الأسّي لمتجه الحالة الكلاسيكي.
 
 ---
@@ -159,7 +144,7 @@ Modern digital infrastructures confront a dual cryptographic crisis: practical i
 ## الفصل السادس: الخاتمة والأعمال المستقبلية
 
 ### 6.1 الخلاصة
-قدّم مشروع **CryptoRadar v2.0** منصة متكاملة توحّد نواة تحليل `AST` دلالية (60,935 سطر/ثانية، صفر انهيارات)، وإثباتاً عملياً رياضياً لثغرات `RSA`/`JWT`، وتقديراً زمنياً للمخاطر الكمومية، وتحققاً تنفيذياً فعلياً من `NIST PQC` عبر `liboqs`، مع دورة تجريبية موثّقة لقياس وتشخيص وإصلاح الإنذارات الكاذبة وإعادة قياس الأثر (69 اختباراً ناجحاً).
+قدّم مشروع **CryptoRadar v2.0** منصة متكاملة توحّد نواة تحليل `AST` دلالية (67,180 سطر/ثانية، صفر انهيارات)، وإثباتاً عملياً رياضياً لثغرات `RSA`/`JWT`، وتقديراً زمنياً للمخاطر الكمومية، وتحققاً تنفيذياً فعلياً من `NIST PQC` عبر `liboqs`، مع دورة تجريبية موثّقة لقياس وتشخيص وإصلاح الإنذارات الكاذبة وإعادة قياس الأثر (69 اختباراً ناجحاً).
 
 ### 6.2 الأعمال المستقبلية
 - توسيع مجموعة اختبار البرية إلى عشرات الحزم الإضافية ومقارنات مع أدوات تحليل ساكن إضافية (`Semgrep`, `CodeQL`).
@@ -182,4 +167,5 @@ National Institute of Standards and Technology (NIST). (2024). *FIPS 203: ML-KEM
 Stebila, D., & Mosca, M. (2016). Post-quantum key exchange and the Open Quantum Safe project (liboqs). *SAC*, Springer LNCS.
 OWASP Foundation. (2024). CycloneDX Cryptography Bill of Materials (CBOM) Specification v1.6.
 OASIS Open. (2020). Static Analysis Results Interchange Format (SARIF) Version 2.1.0.
-Blockaid & Industry Security Reports (October 2026). Security analysis of the Binance signing infrastructure / key misuse incident.
+Cloud Security Alliance. (2026, November 12). The $6.3 Billion Binance Signing Compromise and Agentic AI Threat Analysis. https://cloudsecurityalliance.org/blog/2026/11/12/the-6-3-billion-binance-signing-compromise-and-agentic-ai-threat-analysis
+Cointelegraph. (2026). Binance points to engineer's hacked laptop in $6.3B breach (via TradingView News). https://www.tradingview.com/news/cointelegraph:6770f3dc2094b:0-binance-hack-drained-billions-through-private-key-misuse-blockaid-ceo/

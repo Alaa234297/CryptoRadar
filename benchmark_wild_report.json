@@ -1,6 +1,6 @@
 {
   "corpus_summary": {
-    "packages_count": 19,
+    "packages_count": 40,
     "packages": [
       {
         "package": "fastapi",
@@ -77,30 +77,116 @@
       {
         "package": "markupsafe",
         "files": 2
+      },
+      {
+        "package": "flask",
+        "files": 24
+      },
+      {
+        "package": "sqlalchemy",
+        "files": 218
+      },
+      {
+        "package": "django",
+        "files": 901
+      },
+      {
+        "package": "pandas",
+        "files": 291
+      },
+      {
+        "package": "numpy",
+        "files": 167
+      },
+      {
+        "package": "yaml",
+        "files": 17
+      },
+      {
+        "package": "rich",
+        "files": 100
+      },
+      {
+        "package": "attr",
+        "files": 13
+      },
+      {
+        "package": "PIL",
+        "files": 97
+      },
+      {
+        "package": "pytest_asyncio",
+        "files": 2
+      },
+      {
+        "package": "boto3",
+        "files": 39
+      },
+      {
+        "package": "paramiko",
+        "files": 42
+      },
+      {
+        "package": "typer",
+        "files": 34
+      },
+      {
+        "package": "marshmallow",
+        "files": 14
+      },
+      {
+        "package": "tenacity",
+        "files": 13
+      },
+      {
+        "package": "cachetools",
+        "files": 7
+      },
+      {
+        "package": "more_itertools",
+        "files": 3
+      },
+      {
+        "package": "toolz",
+        "files": 14
+      },
+      {
+        "package": "networkx",
+        "files": 289
+      },
+      {
+        "package": "matplotlib",
+        "files": 140
+      },
+      {
+        "package": "bs4",
+        "files": 15
       }
     ],
-    "total_files": 512,
-    "total_loc": 207300
+    "total_files": 2952,
+    "total_loc": 1405492
   },
   "cryptoradar_m1": {
-    "files_scanned": 512,
-    "total_loc": 207300,
-    "elapsed_sec": 2.415,
-    "loc_per_sec": 85836.8,
+    "files_scanned": 2952,
+    "total_loc": 1405492,
+    "elapsed_sec": 20.9211,
+    "loc_per_sec": 67180.5,
     "crashes": 0,
     "syntax_errors": 0,
-    "findings_count": 18,
-    "findings_per_kloc": 0.0868,
+    "findings_count": 104,
+    "findings_per_kloc": 0.074,
     "by_cwe": {
-      "CWE-328": 8,
-      "CWE-338": 10
+      "CWE-328": 29,
+      "CWE-338": 66,
+      "CWE-798": 9
     },
     "by_severity": {
-      "INFO": 4,
-      "MEDIUM": 10,
-      "HIGH": 4
+      "INFO": 13,
+      "MEDIUM": 66,
+      "HIGH": 16,
+      "CRITICAL": 9
     },
-    "actionable_findings_count": 14,
+    "actionable_findings_count": 91,
     "findings": [
       {
         "file": "starlette/responses.py",
@@ -245,17 +331,735 @@
         "severity": "MEDIUM",
         "description": "",
         "snippet": "if idx - randrange(10, 20) > last_fullstop:"
+      },
+      {
+        "file": "flask/sessions.py",
+        "line": 281,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return hashlib.sha1(string)"
+      },
+      {
+        "file": "sqlalchemy/dialects/oracle/cx_oracle.py",
+        "line": 1677,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "id_ = random.randint(0, 2**128)"
+      },
+      {
+        "file": "sqlalchemy/engine/default.py",
+        "line": 376,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "default_metavalue_token = \"DEFAULT\""
+      },
+      {
+        "file": "sqlalchemy/engine/default.py",
+        "line": 1004,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return \"_sa_%032x\" % random.randint(0, 2**128)"
+      },
+      {
+        "file": "sqlalchemy/orm/path_registry.py",
+        "line": 90,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "_DEFAULT_TOKEN = \"_sa_default\""
+      },
+      {
+        "file": "sqlalchemy/util/compat.py",
+        "line": 143,
+        "cwe": "CWE-328",
+        "severity": "INFO",
+        "description": "",
+        "snippet": "return hashlib.md5(usedforsecurity=False)"
+      },
+      {
+        "file": "django/contrib/auth/hashers.py",
+        "line": 665,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "hash = hashlib.md5(force_bytes(salt) + force_bytes(password)).hexdigest()"
+      },
+      {
+        "file": "django/contrib/auth/management/commands/createsuperuser.py",
+        "line": 23,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "PASSWORD_FIELD = \"password\""
+      },
+      {
+        "file": "django/contrib/auth/views.py",
+        "line": 246,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "INTERNAL_RESET_SESSION_TOKEN = \"_password_reset_token\""
+      },
+      {
+        "file": "django/contrib/auth/views.py",
+        "line": 262,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "reset_url_token = \"set-password\""
+      },
+      {
+        "file": "django/contrib/staticfiles/storage.py",
+        "line": 161,
+        "cwe": "CWE-328",
+        "severity": "INFO",
+        "description": "",
+        "snippet": "hasher = md5(usedforsecurity=False)"
+      },
+      {
+        "file": "django/core/cache/backends/filebased.py",
+        "line": 114,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "filelist = random.sample(filelist, int(num_entries / self._cull_frequency))"
+      },
+      {
+        "file": "django/core/cache/backends/filebased.py",
+        "line": 134,
+        "cwe": "CWE-328",
+        "severity": "INFO",
+        "description": "",
+        "snippet": "md5(key.encode(), usedforsecurity=False).hexdigest(),"
+      },
+      {
+        "file": "django/core/cache/backends/redis.py",
+        "line": 82,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return random.randint(1, len(self._servers) - 1)"
+      },
+      {
+        "file": "django/core/cache/utils.py",
+        "line": 7,
+        "cwe": "CWE-328",
+        "severity": "INFO",
+        "description": "",
+        "snippet": "hasher = md5(usedforsecurity=False)"
+      },
+      {
+        "file": "django/core/checks/security/base.py",
+        "line": 22,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "SECRET_KEY_INSECURE_PREFIX = \"django-insecure-\""
+      },
+      {
+        "file": "django/db/backends/sqlite3/_functions.py",
+        "line": 414,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return md5(text.encode()).hexdigest()"
+      },
+      {
+        "file": "django/db/backends/sqlite3/_functions.py",
+        "line": 460,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return sha1(text.encode()).hexdigest()"
+      },
+      {
+        "file": "django/db/backends/utils.py",
+        "line": 309,
+        "cwe": "CWE-328",
+        "severity": "INFO",
+        "description": "",
+        "snippet": "h = md5(usedforsecurity=False)"
+      },
+      {
+        "file": "django/middleware/csrf.py",
+        "line": 33,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "REASON_CSRF_TOKEN_MISSING = \"CSRF token missing.\""
+      },
+      {
+        "file": "django/template/defaultfilters.py",
+        "line": 646,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return random_module.choice(value)"
+      },
+      {
+        "file": "django/template/loaders/cached.py",
+        "line": 96,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return hashlib.sha1(\"|\".join(values).encode()).hexdigest()"
+      },
+      {
+        "file": "django/template/smartif.py",
+        "line": 172,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "token = \"is not\""
+      },
+      {
+        "file": "django/template/smartif.py",
+        "line": 175,
+        "cwe": "CWE-798",
+        "severity": "CRITICAL",
+        "description": "",
+        "snippet": "token = \"not in\""
+      },
+      {
+        "file": "django/utils/cache.py",
+        "line": 125,
+        "cwe": "CWE-328",
+        "severity": "INFO",
+        "description": "",
+        "snippet": "md5(response.content, usedforsecurity=False).hexdigest(),"
+      },
+      {
+        "file": "django/utils/cache.py",
+        "line": 356,
+        "cwe": "CWE-328",
+        "severity": "INFO",
+        "description": "",
+        "snippet": "ctx = md5(usedforsecurity=False)"
+      },
+      {
+        "file": "django/utils/cache.py",
+        "line": 368,
+        "cwe": "CWE-328",
+        "severity": "INFO",
+        "description": "",
+        "snippet": "url = md5(request.build_absolute_uri().encode(\"ascii\"), usedforsecurity=False)"
+      },
+      {
+        "file": "django/utils/cache.py",
+        "line": 380,
+        "cwe": "CWE-328",
+        "severity": "INFO",
+        "description": "",
+        "snippet": "url = md5(request.build_absolute_uri().encode(\"ascii\"), usedforsecurity=False)"
+      },
+      {
+        "file": "django/utils/crypto.py",
+        "line": 55,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "key = hasher(key_salt + secret).digest()"
+      },
+      {
+        "file": "django/utils/lorem_ipsum.py",
+        "line": 235,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "\" \".join(random.sample(WORDS, random.randint(3, 12)))"
+      },
+      {
+        "file": "django/utils/lorem_ipsum.py",
+        "line": 235,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "\" \".join(random.sample(WORDS, random.randint(3, 12)))"
+      },
+      {
+        "file": "django/utils/lorem_ipsum.py",
+        "line": 236,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "for i in range(random.randint(1, 5))"
+      },
+      {
+        "file": "django/utils/lorem_ipsum.py",
+        "line": 240,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return \"%s%s%s\" % (s[0].upper(), s[1:], random.choice(\"?.\"))"
+      },
+      {
+        "file": "django/utils/lorem_ipsum.py",
+        "line": 249,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return \" \".join(sentence() for i in range(random.randint(1, 4)))"
+      },
+      {
+        "file": "django/utils/lorem_ipsum.py",
+        "line": 283,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "word_list += random.sample(WORDS, c)"
+      },
+      {
+        "file": "pandas/plotting/_matplotlib/misc.py",
+        "line": 301,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "samplings = [random.sample(data, size) for _ in range(samples)]"
+      },
+      {
+        "file": "rich/live.py",
+        "line": 381,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "if random.randint(0, 10) < 1:"
+      },
+      {
+        "file": "rich/live.py",
+        "line": 384,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "(random.random() * 320) + 1"
+      },
+      {
+        "file": "rich/progress.py",
+        "line": 1715,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "if random.randint(0, 100) < 1:"
+      },
+      {
+        "file": "rich/style.py",
+        "line": 22,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "_id_generator = count(getrandbits(24))"
+      },
+      {
+        "file": "PIL/ImagePalette.py",
+        "line": 273,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "palette = [randint(0, 255) for _ in range(256 * len(mode))]"
+      },
+      {
+        "file": "paramiko/config.py",
+        "line": 449,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "\"%C\": sha1(tohash.encode()).hexdigest(),"
+      },
+      {
+        "file": "paramiko/hostkeys.py",
+        "line": 294,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "salt = os.urandom(sha1().digest_size)"
+      },
+      {
+        "file": "paramiko/hostkeys.py",
+        "line": 299,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "assert len(salt) == sha1().digest_size"
+      },
+      {
+        "file": "paramiko/pkey.py",
+        "line": 390,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "return md5(self.asbytes()).digest()"
+      },
+      {
+        "file": "paramiko/transport.py",
+        "line": 1896,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "out = sofar = hash_algo(m.asbytes()).digest()"
+      },
+      {
+        "file": "paramiko/transport.py",
+        "line": 1902,
+        "cwe": "CWE-328",
+        "severity": "HIGH",
+        "description": "",
+        "snippet": "digest = hash_algo(m.asbytes()).digest()"
+      },
+      {
+        "file": "typer/_click/_compat.py",
+        "line": 381,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "f\".__atomic-write{random.randrange(1 << 32):08x}\","
+      },
+      {
+        "file": "tenacity/wait.py",
+        "line": 91,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "random.random() * (self.wait_random_max - self.wait_random_min)"
+      },
+      {
+        "file": "tenacity/wait.py",
+        "line": 276,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return random.uniform(self.min, high)"
+      },
+      {
+        "file": "tenacity/wait.py",
+        "line": 321,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "jitter = random.uniform(0, self.jitter)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 1402,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "idx = randrange(len(iterators))"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3884,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "W *= random() ** (1 / k)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3885,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "skip = floor(log(random()) / log1p(-W))"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3887,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "reservoir[randrange(k)] = element"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3889,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "shuffle(reservoir)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3898,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "weight_keys = (log(random()) / weight for weight in weights)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3911,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "weights_to_skip = log(random()) / smallest_weight_key"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3919,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "r_2 = uniform(t_w, 1)  # generate U(t_w, 1)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3923,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "weights_to_skip = log(random()) / smallest_weight_key"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3928,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "shuffle(ret)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3958,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "W *= random() ** (1 / k)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3959,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "skip = floor(log(random()) / log1p(-W))"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3961,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "reservoir[randrange(k)] = element"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 3963,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "shuffle(reservoir)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 5616,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "a = randrange(5, m, 4) if m > 4 else 1"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 5617,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "c = randrange(1, m, 2) if m > 1 else 1"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 5618,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "x = randrange(m)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 5619,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "flux = randrange(m)"
+      },
+      {
+        "file": "more_itertools/more.py",
+        "line": 5635,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "shuffle(batch)"
+      },
+      {
+        "file": "more_itertools/recipes.py",
+        "line": 623,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return tuple(sample(pool, r))"
+      },
+      {
+        "file": "more_itertools/recipes.py",
+        "line": 638,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "indices = sorted(sample(range(n), r))"
+      },
+      {
+        "file": "more_itertools/recipes.py",
+        "line": 655,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "indices = sorted(randrange(n) for i in range(r))"
+      },
+      {
+        "file": "more_itertools/recipes.py",
+        "line": 1227,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "_private_randrange = random.Random().randrange"
+      },
+      {
+        "file": "more_itertools/recipes.py",
+        "line": 1615,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "shuffle(perm)"
+      },
+      {
+        "file": "toolz/itertoolz.py",
+        "line": 1061,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "random_state = Random(random_state)"
+      },
+      {
+        "file": "networkx/algorithms/community/bipartitions.py",
+        "line": 295,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "some_nodes = set(random.sample(list(G), m1))"
+      },
+      {
+        "file": "networkx/algorithms/community/lukes.py",
+        "line": 84,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "root = choice(list(G.nodes))"
+      },
+      {
+        "file": "networkx/utils/misc.py",
+        "line": 504,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return random.Random(random_state)"
+      },
+      {
+        "file": "matplotlib/backends/backend_webagg.py",
+        "line": 229,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "yield port + random.randint(-2 * n, 2 * n)"
+      },
+      {
+        "file": "bs4/diagnose.py",
+        "line": 182,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "s += random.choice(t)"
+      },
+      {
+        "file": "bs4/diagnose.py",
+        "line": 191,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "return \" \".join(rword(random.randint(4, 9)) for i in range(length))"
+      },
+      {
+        "file": "bs4/diagnose.py",
+        "line": 202,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "choice = random.randint(0, 3)"
+      },
+      {
+        "file": "bs4/diagnose.py",
+        "line": 205,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "tag_name = random.choice(tag_names)"
+      },
+      {
+        "file": "bs4/diagnose.py",
+        "line": 208,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "elements.append(rsentence(random.randint(1, 4)))"
+      },
+      {
+        "file": "bs4/diagnose.py",
+        "line": 211,
+        "cwe": "CWE-338",
+        "severity": "MEDIUM",
+        "description": "",
+        "snippet": "tag_name = random.choice(tag_names)"
       }
     ]
   },
   "bandit_crypto_single_process": {
     "available": true,
-    "elapsed_sec": 10.7257,
-    "findings_count": 4,
+    "elapsed_sec": 63.451,
+    "findings_count": 13,
     "by_test_id": {
-      "B324": 4
+      "B324": 13
     },
     "sample_findings": [
+      {
+        "file": "django/contrib/auth/hashers.py",
+        "line": 665,
+        "test_id": "B324",
+        "text": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "django/db/backends/sqlite3/_functions.py",
+        "line": 414,
+        "test_id": "B324",
+        "text": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "django/db/backends/sqlite3/_functions.py",
+        "line": 460,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "django/template/loaders/cached.py",
+        "line": 96,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "flask/sessions.py",
+        "line": 281,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
       {
         "file": "httpx/_auth.py",
         "line": 309,
@@ -279,6 +1083,30 @@
         "line": 661,
         "test_id": "B324",
         "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "paramiko/config.py",
+        "line": 449,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "paramiko/hostkeys.py",
+        "line": 294,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "paramiko/hostkeys.py",
+        "line": 299,
+        "test_id": "B324",
+        "text": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+      },
+      {
+        "file": "paramiko/pkey.py",
+        "line": 390,
+        "test_id": "B324",
+        "text": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
       }
     ]
   }

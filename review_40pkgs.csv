@@ -1,0 +1,105 @@
+﻿file,line,cwe,severity,description,snippet,verdict,reason
+starlette/responses.py,340,CWE-328,INFO,,"etag = f'""{hashlib.md5(etag_base.encode(), usedforsecurity=False).hexdigest()}""'",,
+uvicorn/protocols/websockets/websockets_sansio_impl.py,353,CWE-338,MEDIUM,,"self.pending_ping_payload = struct.pack(""!I"", random.getrandbits(32))",FP,non-security randomness
+uvicorn/protocols/websockets/wsproto_impl.py,327,CWE-338,MEDIUM,,"self.pending_ping_payload = struct.pack(""!I"", random.getrandbits(32))",FP,non-security randomness
+uvicorn/server.py,83,CWE-338,MEDIUM,,"return self.config.limit_max_requests + random.randint(0, self.config.limit_max_requests_jitter)",FP,non-security randomness
+httpx/_auth.py,309,CWE-328,HIGH,,return hashlib.sha1(s).hexdigest()[:16].encode(),DEBATABLE,"security-related, limited risk"
+requests/auth.py,179,CWE-328,INFO,,"return hashlib.md5(x, usedforsecurity=False).hexdigest()",,
+requests/auth.py,187,CWE-328,INFO,,"return hashlib.sha1(x, usedforsecurity=False).hexdigest()",,
+requests/auth.py,237,CWE-328,INFO,,"cnonce = hashlib.sha1(s, usedforsecurity=False).hexdigest()[:16]",,
+urllib3/util/retry.py,337,CWE-338,MEDIUM,,backoff_value += random.random() * self.backoff_jitter,FP,non-security randomness
+click/_compat.py,432,CWE-338,MEDIUM,,"f"".__atomic-write{random.randrange(1 << 32):08x}"",",FP,non-security randomness
+jinja2/bccache.py,156,CWE-328,HIGH,,"hash = sha1(name.encode(""utf-8""))",FP,"non-security, HMAC or no data hashed"
+jinja2/bccache.py,165,CWE-328,HIGH,,"return sha1(source.encode(""utf-8"")).hexdigest()",FP,"non-security, HMAC or no data hashed"
+jinja2/filters.py,699,CWE-338,MEDIUM,,return random.choice(seq),FP,non-security randomness
+jinja2/loaders.py,661,CWE-328,HIGH,,"return ""tmpl_"" + sha1(name.encode(""utf-8"")).hexdigest()",FP,"non-security, HMAC or no data hashed"
+jinja2/utils.py,370,CWE-338,MEDIUM,,"for idx, _ in enumerate(range(randrange(min, max))):",FP,non-security randomness
+jinja2/utils.py,372,CWE-338,MEDIUM,,word = choice(words),FP,non-security randomness
+jinja2/utils.py,380,CWE-338,MEDIUM,,"if idx - randrange(3, 8) > last_comma:",FP,non-security randomness
+jinja2/utils.py,385,CWE-338,MEDIUM,,"if idx - randrange(10, 20) > last_fullstop:",FP,non-security randomness
+flask/sessions.py,281,CWE-328,HIGH,,return hashlib.sha1(string),FP,"non-security, HMAC or no data hashed"
+sqlalchemy/dialects/oracle/cx_oracle.py,1677,CWE-338,MEDIUM,,"id_ = random.randint(0, 2**128)",FP,non-security randomness
+sqlalchemy/engine/default.py,376,CWE-798,CRITICAL,,"default_metavalue_token = ""DEFAULT""",FP,"sensitive name, non-secret value"
+sqlalchemy/engine/default.py,1004,CWE-338,MEDIUM,,"return ""_sa_%032x"" % random.randint(0, 2**128)",FP,non-security randomness
+sqlalchemy/orm/path_registry.py,90,CWE-798,CRITICAL,,"_DEFAULT_TOKEN = ""_sa_default""",FP,"sensitive name, non-secret value"
+sqlalchemy/util/compat.py,143,CWE-328,INFO,,return hashlib.md5(usedforsecurity=False),,
+django/contrib/auth/hashers.py,665,CWE-328,HIGH,,hash = hashlib.md5(force_bytes(salt) + force_bytes(password)).hexdigest(),TP,MD5 password hashing
+django/contrib/auth/management/commands/createsuperuser.py,23,CWE-798,CRITICAL,,"PASSWORD_FIELD = ""password""",FP,"sensitive name, non-secret value"
+django/contrib/auth/views.py,246,CWE-798,CRITICAL,,"INTERNAL_RESET_SESSION_TOKEN = ""_password_reset_token""",FP,"sensitive name, non-secret value"
+django/contrib/auth/views.py,262,CWE-798,CRITICAL,,"reset_url_token = ""set-password""",FP,"sensitive name, non-secret value"
+django/contrib/staticfiles/storage.py,161,CWE-328,INFO,,hasher = md5(usedforsecurity=False),,
+django/core/cache/backends/filebased.py,114,CWE-338,MEDIUM,,"filelist = random.sample(filelist, int(num_entries / self._cull_frequency))",FP,non-security randomness
+django/core/cache/backends/filebased.py,134,CWE-328,INFO,,"md5(key.encode(), usedforsecurity=False).hexdigest(),",,
+django/core/cache/backends/redis.py,82,CWE-338,MEDIUM,,"return random.randint(1, len(self._servers) - 1)",FP,non-security randomness
+django/core/cache/utils.py,7,CWE-328,INFO,,hasher = md5(usedforsecurity=False),,
+django/core/checks/security/base.py,22,CWE-798,CRITICAL,,"SECRET_KEY_INSECURE_PREFIX = ""django-insecure-""",FP,"sensitive name, non-secret value"
+django/db/backends/sqlite3/_functions.py,414,CWE-328,HIGH,,return md5(text.encode()).hexdigest(),FP,"non-security, HMAC or no data hashed"
+django/db/backends/sqlite3/_functions.py,460,CWE-328,HIGH,,return sha1(text.encode()).hexdigest(),FP,"non-security, HMAC or no data hashed"
+django/db/backends/utils.py,309,CWE-328,INFO,,h = md5(usedforsecurity=False),,
+django/middleware/csrf.py,33,CWE-798,CRITICAL,,"REASON_CSRF_TOKEN_MISSING = ""CSRF token missing.""",FP,"sensitive name, non-secret value"
+django/template/defaultfilters.py,646,CWE-338,MEDIUM,,return random_module.choice(value),FP,non-security randomness
+django/template/loaders/cached.py,96,CWE-328,HIGH,,"return hashlib.sha1(""|"".join(values).encode()).hexdigest()",FP,"non-security, HMAC or no data hashed"
+django/template/smartif.py,172,CWE-798,CRITICAL,,"token = ""is not""",FP,"sensitive name, non-secret value"
+django/template/smartif.py,175,CWE-798,CRITICAL,,"token = ""not in""",FP,"sensitive name, non-secret value"
+django/utils/cache.py,125,CWE-328,INFO,,"md5(response.content, usedforsecurity=False).hexdigest(),",,
+django/utils/cache.py,356,CWE-328,INFO,,ctx = md5(usedforsecurity=False),,
+django/utils/cache.py,368,CWE-328,INFO,,"url = md5(request.build_absolute_uri().encode(""ascii""), usedforsecurity=False)",,
+django/utils/cache.py,380,CWE-328,INFO,,"url = md5(request.build_absolute_uri().encode(""ascii""), usedforsecurity=False)",,
+django/utils/crypto.py,55,CWE-328,HIGH,,key = hasher(key_salt + secret).digest(),FP,"non-security, HMAC or no data hashed"
+django/utils/lorem_ipsum.py,235,CWE-338,MEDIUM,,""" "".join(random.sample(WORDS, random.randint(3, 12)))",FP,non-security randomness
+django/utils/lorem_ipsum.py,235,CWE-338,MEDIUM,,""" "".join(random.sample(WORDS, random.randint(3, 12)))",FP,non-security randomness
+django/utils/lorem_ipsum.py,236,CWE-338,MEDIUM,,"for i in range(random.randint(1, 5))",FP,non-security randomness
+django/utils/lorem_ipsum.py,240,CWE-338,MEDIUM,,"return ""%s%s%s"" % (s[0].upper(), s[1:], random.choice(""?.""))",FP,non-security randomness
+django/utils/lorem_ipsum.py,249,CWE-338,MEDIUM,,"return "" "".join(sentence() for i in range(random.randint(1, 4)))",FP,non-security randomness
+django/utils/lorem_ipsum.py,283,CWE-338,MEDIUM,,"word_list += random.sample(WORDS, c)",FP,non-security randomness
+pandas/plotting/_matplotlib/misc.py,301,CWE-338,MEDIUM,,"samplings = [random.sample(data, size) for _ in range(samples)]",FP,non-security randomness
+rich/live.py,381,CWE-338,MEDIUM,,"if random.randint(0, 10) < 1:",FP,non-security randomness
+rich/live.py,384,CWE-338,MEDIUM,,(random.random() * 320) + 1,FP,non-security randomness
+rich/progress.py,1715,CWE-338,MEDIUM,,"if random.randint(0, 100) < 1:",FP,non-security randomness
+rich/style.py,22,CWE-338,MEDIUM,,_id_generator = count(getrandbits(24)),FP,non-security randomness
+PIL/ImagePalette.py,273,CWE-338,MEDIUM,,"palette = [randint(0, 255) for _ in range(256 * len(mode))]",FP,non-security randomness
+paramiko/config.py,449,CWE-328,HIGH,,"""%C"": sha1(tohash.encode()).hexdigest(),",FP,"non-security, HMAC or no data hashed"
+paramiko/hostkeys.py,294,CWE-328,HIGH,,salt = os.urandom(sha1().digest_size),FP,"non-security, HMAC or no data hashed"
+paramiko/hostkeys.py,299,CWE-328,HIGH,,assert len(salt) == sha1().digest_size,FP,"non-security, HMAC or no data hashed"
+paramiko/pkey.py,390,CWE-328,HIGH,,return md5(self.asbytes()).digest(),DEBATABLE,"security-related, limited risk"
+paramiko/transport.py,1896,CWE-328,HIGH,,out = sofar = hash_algo(m.asbytes()).digest(),DEBATABLE,"SSH key derivation, SHA-1 fallback"
+paramiko/transport.py,1902,CWE-328,HIGH,,digest = hash_algo(m.asbytes()).digest(),DEBATABLE,"SSH key derivation, SHA-1 fallback"
+typer/_click/_compat.py,381,CWE-338,MEDIUM,,"f"".__atomic-write{random.randrange(1 << 32):08x}"",",FP,non-security randomness
+tenacity/wait.py,91,CWE-338,MEDIUM,,random.random() * (self.wait_random_max - self.wait_random_min),FP,non-security randomness
+tenacity/wait.py,276,CWE-338,MEDIUM,,"return random.uniform(self.min, high)",FP,non-security randomness
+tenacity/wait.py,321,CWE-338,MEDIUM,,"jitter = random.uniform(0, self.jitter)",FP,non-security randomness
+more_itertools/more.py,1402,CWE-338,MEDIUM,,idx = randrange(len(iterators)),FP,non-security randomness
+more_itertools/more.py,3884,CWE-338,MEDIUM,,W *= random() ** (1 / k),FP,non-security randomness
+more_itertools/more.py,3885,CWE-338,MEDIUM,,skip = floor(log(random()) / log1p(-W)),FP,non-security randomness
+more_itertools/more.py,3887,CWE-338,MEDIUM,,reservoir[randrange(k)] = element,FP,non-security randomness
+more_itertools/more.py,3889,CWE-338,MEDIUM,,shuffle(reservoir),FP,non-security randomness
+more_itertools/more.py,3898,CWE-338,MEDIUM,,weight_keys = (log(random()) / weight for weight in weights),FP,non-security randomness
+more_itertools/more.py,3911,CWE-338,MEDIUM,,weights_to_skip = log(random()) / smallest_weight_key,FP,non-security randomness
+more_itertools/more.py,3919,CWE-338,MEDIUM,,"r_2 = uniform(t_w, 1)  # generate U(t_w, 1)",FP,non-security randomness
+more_itertools/more.py,3923,CWE-338,MEDIUM,,weights_to_skip = log(random()) / smallest_weight_key,FP,non-security randomness
+more_itertools/more.py,3928,CWE-338,MEDIUM,,shuffle(ret),FP,non-security randomness
+more_itertools/more.py,3958,CWE-338,MEDIUM,,W *= random() ** (1 / k),FP,non-security randomness
+more_itertools/more.py,3959,CWE-338,MEDIUM,,skip = floor(log(random()) / log1p(-W)),FP,non-security randomness
+more_itertools/more.py,3961,CWE-338,MEDIUM,,reservoir[randrange(k)] = element,FP,non-security randomness
+more_itertools/more.py,3963,CWE-338,MEDIUM,,shuffle(reservoir),FP,non-security randomness
+more_itertools/more.py,5616,CWE-338,MEDIUM,,"a = randrange(5, m, 4) if m > 4 else 1",FP,non-security randomness
+more_itertools/more.py,5617,CWE-338,MEDIUM,,"c = randrange(1, m, 2) if m > 1 else 1",FP,non-security randomness
+more_itertools/more.py,5618,CWE-338,MEDIUM,,x = randrange(m),FP,non-security randomness
+more_itertools/more.py,5619,CWE-338,MEDIUM,,flux = randrange(m),FP,non-security randomness
+more_itertools/more.py,5635,CWE-338,MEDIUM,,shuffle(batch),FP,non-security randomness
+more_itertools/recipes.py,623,CWE-338,MEDIUM,,"return tuple(sample(pool, r))",FP,non-security randomness
+more_itertools/recipes.py,638,CWE-338,MEDIUM,,"indices = sorted(sample(range(n), r))",FP,non-security randomness
+more_itertools/recipes.py,655,CWE-338,MEDIUM,,indices = sorted(randrange(n) for i in range(r)),FP,non-security randomness
+more_itertools/recipes.py,1227,CWE-338,MEDIUM,,_private_randrange = random.Random().randrange,FP,non-security randomness
+more_itertools/recipes.py,1615,CWE-338,MEDIUM,,shuffle(perm),FP,non-security randomness
+toolz/itertoolz.py,1061,CWE-338,MEDIUM,,random_state = Random(random_state),FP,non-security randomness
+networkx/algorithms/community/bipartitions.py,295,CWE-338,MEDIUM,,"some_nodes = set(random.sample(list(G), m1))",FP,non-security randomness
+networkx/algorithms/community/lukes.py,84,CWE-338,MEDIUM,,root = choice(list(G.nodes)),FP,non-security randomness
+networkx/utils/misc.py,504,CWE-338,MEDIUM,,return random.Random(random_state),FP,non-security randomness
+matplotlib/backends/backend_webagg.py,229,CWE-338,MEDIUM,,"yield port + random.randint(-2 * n, 2 * n)",FP,non-security randomness
+bs4/diagnose.py,182,CWE-338,MEDIUM,,s += random.choice(t),FP,non-security randomness
+bs4/diagnose.py,191,CWE-338,MEDIUM,,"return "" "".join(rword(random.randint(4, 9)) for i in range(length))",FP,non-security randomness
+bs4/diagnose.py,202,CWE-338,MEDIUM,,"choice = random.randint(0, 3)",FP,non-security randomness
+bs4/diagnose.py,205,CWE-338,MEDIUM,,tag_name = random.choice(tag_names),FP,non-security randomness
+bs4/diagnose.py,208,CWE-338,MEDIUM,,"elements.append(rsentence(random.randint(1, 4)))",FP,non-security randomness
+bs4/diagnose.py,211,CWE-338,MEDIUM,,tag_name = random.choice(tag_names),FP,non-security randomness
