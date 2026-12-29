@@ -132,6 +132,60 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
             return True
         return len(value) <= 8 and re.fullmatch(r"[a-z]+( [a-z]+)+", value) is not None
 
+    SENSITIVE_WORDS = {"password", "passwd", "pwd", "token", "secret", "key", "otp", "pin",
+                       "nonce", "salt", "iv", "session", "csrf", "auth", "reset", "verification"}
+
+    def _is_sensitive_name(self, name: str) -> bool:
+        parts = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower().split("_")
+        return any(x in self.SENSITIVE_WORDS or x.rstrip("s") in self.SENSITIVE_WORDS for x in parts)
+
+    def visit_Module(self, node: ast.Module):
+        """Collect calls whose value reaches a security-sensitive name (same scope, simple flow)."""
+        self.sensitive_calls = set()
+        scopes = [node] + [n for n in ast.walk(node) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+        for scope in scopes:
+            if self._is_sensitive_name(getattr(scope, "name", "")):
+                self.sensitive_calls.update(id(n) for n in ast.walk(scope) if isinstance(n, ast.Call))
+            sources = {}
+            for stmt in ast.walk(scope):
+                names, values = [], []
+                if isinstance(stmt, (ast.Assign, ast.AnnAssign, ast.AugAssign)) and stmt.value:
+                    targets = stmt.targets if isinstance(stmt, ast.Assign) else [stmt.target]
+                    for target in targets:
+                        for n in ast.walk(target):
+                            if isinstance(n, ast.Name):
+                                names.append(n.id)
+                            elif isinstance(n, ast.Attribute):
+                                names.append(n.attr)
+                            elif isinstance(n, ast.Constant) and isinstance(n.value, str):
+                                names.append(n.value)
+                    values = [stmt.value]
+                elif isinstance(stmt, ast.keyword) and stmt.arg:
+                    names, values = [stmt.arg], [stmt.value]
+                elif isinstance(stmt, ast.Dict):
+                    for k, v in zip(stmt.keys, stmt.values):
+                        if isinstance(k, ast.Constant) and self._is_sensitive_name(str(k.value)):
+                            names.append(str(k.value))
+                            values.append(v)
+                if not values:
+                    continue
+                used = [n for v in values for n in ast.walk(v)]
+                for name in names:
+                    sources.setdefault(name, []).extend(used)
+            pending = [n for n in sources if self._is_sensitive_name(n)]
+            seen = set()
+            while pending:
+                name = pending.pop()
+                if name in seen:
+                    continue
+                seen.add(name)
+                for n in sources.get(name, []):
+                    if isinstance(n, ast.Call):
+                        self.sensitive_calls.add(id(n))
+                    elif isinstance(n, ast.Name):
+                        pending.append(n.id)
+        self.generic_visit(node)
+
     def visit_Assign(self, node: ast.Assign):
         sensitive_names = ("secret", "private_key", "api_key", "password", "passwd", "jwt_secret", "aes_key", "token")
         eval_s = self._eval_str(node.value)
@@ -279,7 +333,7 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
         # و. كشف التوليد العشوائي غير الآمن (random بدل secrets)
         if fn_lower.startswith("random."):
             self._add(
-                node.lineno, "MEDIUM", "CR-RNG-001", fn, "CWE-338",
+                node.lineno, ("MEDIUM" if id(node) in getattr(self, "sensitive_calls", set()) else "INFO"), "CR-RNG-001", fn, "CWE-338",
                 "وحدة random القياسية حتمية ولا تصلح لتوليد المفاتيح أو الرموز الأمنية.",
                 "import secrets\ntoken = secrets.token_urlsafe(32)"
             )
