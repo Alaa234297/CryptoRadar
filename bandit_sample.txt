@@ -1,0 +1,20 @@
+1. B311 | more_itertools/recipes.py:655 | indices = sorted(randrange(n) for i in range(r))
+2. B311 | click/_compat.py:432 | f".__atomic-write{random.randrange(1 << 32):08x}",
+3. B311 | bs4/diagnose.py:182 | s += random.choice(t)
+4. B311 | rich/live.py:384 | (random.random() * 320) + 1
+5. B311 | jinja2/filters.py:699 | return random.choice(seq)
+6. B311 | django/utils/lorem_ipsum.py:249 | return " ".join(sentence() for i in range(random.randint(1, 4)))
+7. B311 | django/utils/lorem_ipsum.py:240 | return "%s%s%s" % (s[0].upper(), s[1:], random.choice("?."))
+8. B311 | django/core/cache/backends/filebased.py:114 | filelist = random.sample(filelist, int(num_entries / self._cull_frequency))
+9. B311 | urllib3/util/retry.py:337 | backoff_value += random.random() * self.backoff_jitter
+10. B311 | bs4/diagnose.py:211 | tag_name = random.choice(tag_names)
+11. B105 | rich/_emoji_codes.py:2882 | "secret": "㊙",
+12. B106 | sqlalchemy/dialects/mysql/mysqldb.py:209 | database="db", username="user", password="passwd"
+13. B105 | jinja2/parser.py:797 | if token_type == "pipe":
+14. B105 | django/contrib/auth/hashers.py:25 | UNUSABLE_PASSWORD_PREFIX = "!"  # This will never be a valid encoded hash
+15. B105 | numpy/lib/_format_impl.py:613 | token_string == "L"):
+16. B105 | jinja2/lexer.py:639 | elif token == "keyword":
+17. B107 | django/contrib/auth/forms.py:123 | def validate_password_for_user(self, user, password_field_name="password2"):
+18. B105 | django/conf/global_settings.py:279 | SECRET_KEY = ""
+19. B105 | sqlalchemy/engine/default.py:376 | default_metavalue_token = "DEFAULT"
+20. B105 | django/middleware/csrf.py:343 | if token_source != "POST":
