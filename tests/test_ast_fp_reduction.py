@@ -71,3 +71,19 @@ def test_field_name_is_info():
 
 def test_sentinel_is_info():
     assert _secret_severities('_DEFAULT_TOKEN = "_sa_default"\n') == ["INFO"]
+
+
+def test_secret_keyword_argument():
+    assert _secret_severities('db.connect(password="admin123")\n') == ["CRITICAL"]
+
+
+def test_secret_in_dict():
+    assert _secret_severities('cfg = {"password": "admin123"}\n') == ["CRITICAL"]
+
+
+def test_secret_value_with_metadata_suffix():
+    assert _secret_severities('password_prefix = "Summer2026!"\n') == ["CRITICAL"]
+
+
+def test_parameter_name_mapping_is_not_a_secret():
+    assert _secret_severities('f(password="passwd")\n') == []

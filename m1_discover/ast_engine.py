@@ -125,7 +125,7 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
         if not isinstance(value, str):
             return False
         if re.search(r"(_field|_prefix|_header|_param|_name)$|^(reason|error|msg)_", name.lower()):
-            return True
+            return not (len(value) >= 8 and re.search(r"\d", value) and re.search(r"[A-Za-z]", value))
         if value.lower() in ("default", "none", "null"):
             return True
         if re.fullmatch(r"_[a-z]+(_[a-z]+)+", value):
@@ -214,6 +214,42 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
                         self.sensitive_calls.add(id(n))
                     elif isinstance(n, ast.Name):
                         pending.append(n.id)
+        self.benign_calls = set()
+        for n in ast.walk(node):
+            names = []
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                names = [n.name]
+            elif isinstance(n, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+                for target in (n.targets if isinstance(n, ast.Assign) else [n.target]):
+                    names += [getattr(x, "id", getattr(x, "attr", "")) for x in ast.walk(target)]
+            if any(re.search(r"jitter|backoff|delay|sleep|retry", x.lower()) for x in names):
+                self.benign_calls.update(id(c) for c in ast.walk(n) if isinstance(c, ast.Call))
+        self.generic_visit(node)
+
+    def _rng_severity(self, node):
+        if id(node) in getattr(self, "sensitive_calls", set()):
+            return "MEDIUM"
+        return "INFO" if id(node) in getattr(self, "benign_calls", set()) else "LOW"
+
+    def _check_secret_pair(self, key, value_node):
+        words = ("secret", "private_key", "api_key", "password", "passwd", "jwt_secret", "aes_key", "token")
+        if not (isinstance(value_node, ast.Constant) and isinstance(value_node.value, str)):
+            return
+        val = value_node.value
+        if len(val) < 6 or val.lower() in words + (key.lower(),):
+            return
+        if not any(w in key.lower() for w in words) or self._looks_like_regex_pattern(val):
+            return
+        self._add(value_node.lineno,
+                  "INFO" if self._is_unlikely_secret(key, val) else "CRITICAL",
+                  "CR-SEC-001", "Hardcoded Secret", "CWE-798",
+                  f"قيمة سرية مكتوبة مباشرة للمفتاح '{key}'.",
+                  "استخدم متغيرات البيئة بدل القيمة المكتوبة.")
+
+    def visit_Dict(self, node: ast.Dict):
+        for k, v in zip(node.keys, node.values):
+            if isinstance(k, ast.Constant) and isinstance(k.value, str):
+                self._check_secret_pair(k.value, v)
         self.generic_visit(node)
 
     def visit_Assign(self, node: ast.Assign):
@@ -260,6 +296,9 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_Call(self, node: ast.Call):
+        for kw in node.keywords:
+            if kw.arg:
+                self._check_secret_pair(kw.arg, kw.value)
         fn = self._full_name(node.func)
         fn_lower = fn.lower()
 
@@ -363,7 +402,7 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
         # و. كشف التوليد العشوائي غير الآمن (random بدل secrets)
         if fn_lower.startswith("random."):
             self._add(
-                node.lineno, ("MEDIUM" if id(node) in getattr(self, "sensitive_calls", set()) else "INFO"), "CR-RNG-001", fn, "CWE-338",
+                node.lineno, self._rng_severity(node), "CR-RNG-001", fn, "CWE-338",
                 "وحدة random القياسية حتمية ولا تصلح لتوليد المفاتيح أو الرموز الأمنية.",
                 "import secrets\ntoken = secrets.token_urlsafe(32)"
             )
