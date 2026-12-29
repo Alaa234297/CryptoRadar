@@ -1,0 +1,36 @@
+=== 40 packages | above INFO: 83
+('CWE-328', 'HIGH') 16
+('CWE-328', 'INFO') 13
+('CWE-338', 'INFO') 2
+('CWE-338', 'LOW') 64
+('CWE-798', 'CRITICAL') 3
+('CWE-798', 'INFO') 8
+starlette/datastructures.py:182 | url = str(self.replace(password="********"))
+django/contrib/auth/views.py:262 | reset_url_token = "set-password"
+django/db/backends/oracle/creation.py:292 | set_password = 'ALTER USER %(user)s IDENTIFIED BY "%(password)s"'
+=== 18 packages | above INFO: 55
+('CWE-327', 'HIGH') 4
+('CWE-328', 'HIGH') 17
+('CWE-328', 'INFO') 4
+('CWE-338', 'INFO') 5
+('CWE-338', 'LOW') 15
+('CWE-798', 'CRITICAL') 19
+botocore/credentials.py:1719 | SECRET_KEY = 'AWS_SECRET_ACCESS_KEY'
+botocore/credentials.py:1864 | SECRET_KEY = 'AWSSecretKey'
+botocore/credentials.py:1898 | SECRET_KEY = 'aws_secret_access_key'
+botocore/credentials.py:1956 | SECRET_KEY = 'aws_secret_access_key'
+botocore/credentials.py:2026 | SECRET_KEY = 'aws_secret_access_key'
+botocore/credentials.py:2415 | 'web_identity_token_file': 'AWS_WEB_IDENTITY_TOKEN_FILE',
+botocore/credentials.py:2608 | ENV_VAR_AUTH_TOKEN = 'AWS_CONTAINER_AUTHORIZATION_TOKEN'
+botocore/credentials.py:2609 | ENV_VAR_AUTH_TOKEN_FILE = 'AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE'
+botocore/credentials.py:3123 | _MALFORMED_TOKEN_MESSAGE = (
+botocore/utils.py:181 | "secretsmanager": "secrets-manager",
+botocore/utils.py:439 | _TOKEN_PATH = 'latest/api/token'
+botocore/utils.py:3791 | 'secretsmanager': 'secrets-manager',
+fontTools/misc/psLib.py:112 | tokentype = "do_special"
+fontTools/misc/psLib.py:115 | tokentype = "do_comment"
+fontTools/misc/psLib.py:119 | tokentype = "do_string"
+fontTools/misc/psLib.py:126 | tokentype = "do_hexstring"
+fontTools/misc/psLib.py:136 | tokentype = "do_literal"
+pygments/lexers/jsonnet.py:17 | jsonnet_token = r'[^\W\d]\w*'
+pygments/lexers/parsers.py:334 | _TOKEN_REF = r'[A-Z]\w*'
