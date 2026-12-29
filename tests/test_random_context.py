@@ -25,3 +25,15 @@ def test_sensitive_random_stays_medium(code):
 ])
 def test_other_random_is_info(code):
     assert severities(code) == ["INFO"]
+
+
+@pytest.mark.parametrize("code, expected", [
+    ("def f1():\n    x = random.randint(1, 10)\ndef f2(x):\n    token = x\n", "INFO"),
+    ("h = {'X-CSRF-Token': str(random.randint(1000, 9999))}\n", "MEDIUM"),
+    ("from random import randint\ntoken = randint(1000, 9999)\n", "MEDIUM"),
+    ("rng = random.Random()\ntoken = rng.randint(1000, 9999)\n", "MEDIUM"),
+    ("token = get_user(limit=random.randint(1, 10))\n", "INFO"),
+    ("resp.set_cookie('session', str(random.random()))\n", "MEDIUM"),
+])
+def test_review_cases(code, expected):
+    assert severities(code) == [expected]

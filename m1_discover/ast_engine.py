@@ -136,8 +136,34 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
                        "nonce", "salt", "iv", "session", "csrf", "auth", "reset", "verification"}
 
     def _is_sensitive_name(self, name: str) -> bool:
-        parts = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower().split("_")
+        parts = re.split(r"[_.\s-]+", re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name).lower())
         return any(x in self.SENSITIVE_WORDS or x.rstrip("s") in self.SENSITIVE_WORDS for x in parts)
+
+    TRANSFORMS = {"str", "int", "bytes", "hex", "repr", "join", "format", "encode", "decode", "hexdigest",
+                  "digest", "b64encode", "urlsafe_b64encode", "pack", "sha1", "sha256", "sha512", "md5",
+                  "new", "zfill", "upper", "lower", "to_bytes"}
+
+    @staticmethod
+    def _own_nodes(scope):
+        """Nodes of this scope only; nested functions are separate scopes."""
+        stack = list(ast.iter_child_nodes(scope))
+        while stack:
+            n = stack.pop()
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            yield n
+            stack.extend(ast.iter_child_nodes(n))
+
+    def _value_nodes(self, node):
+        """Follow call arguments only through value-preserving transforms."""
+        yield node
+        children = ast.iter_child_nodes(node)
+        if isinstance(node, ast.Call):
+            name = getattr(node.func, "attr", None) or getattr(node.func, "id", "")
+            args = list(node.args) + [k.value for k in node.keywords]
+            children = [node.func] + (args if name in self.TRANSFORMS else [])
+        for child in children:
+            yield from self._value_nodes(child)
 
     def visit_Module(self, node: ast.Module):
         """Collect calls whose value reaches a security-sensitive name (same scope, simple flow)."""
@@ -147,7 +173,7 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
             if self._is_sensitive_name(getattr(scope, "name", "")):
                 self.sensitive_calls.update(id(n) for n in ast.walk(scope) if isinstance(n, ast.Call))
             sources = {}
-            for stmt in ast.walk(scope):
+            for stmt in self._own_nodes(scope):
                 names, values = [], []
                 if isinstance(stmt, (ast.Assign, ast.AnnAssign, ast.AugAssign)) and stmt.value:
                     targets = stmt.targets if isinstance(stmt, ast.Assign) else [stmt.target]
@@ -162,6 +188,10 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
                     values = [stmt.value]
                 elif isinstance(stmt, ast.keyword) and stmt.arg:
                     names, values = [stmt.arg], [stmt.value]
+                elif (isinstance(stmt, ast.Call) and getattr(stmt.func, "attr", "") == "set_cookie"
+                      and stmt.args and isinstance(stmt.args[0], ast.Constant)):
+                    names = [str(stmt.args[0].value)]
+                    values = stmt.args[1:2] + [k.value for k in stmt.keywords if k.arg == "value"]
                 elif isinstance(stmt, ast.Dict):
                     for k, v in zip(stmt.keys, stmt.values):
                         if isinstance(k, ast.Constant) and self._is_sensitive_name(str(k.value)):
@@ -169,7 +199,7 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
                             values.append(v)
                 if not values:
                     continue
-                used = [n for v in values for n in ast.walk(v)]
+                used = [n for v in values for n in self._value_nodes(v)]
                 for name in names:
                     sources.setdefault(name, []).extend(used)
             pending = [n for n in sources if self._is_sensitive_name(n)]

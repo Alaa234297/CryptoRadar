@@ -1,0 +1,21 @@
+Total: 20 {'INFO': 20}
+INFO | werkzeug/test.py:70 | boundary = f"---------------WerkzeugFormPart_{time()}{random()}"
+INFO | s3transfer/utils.py:54 | return ''.join(random.choice(string.hexdigits) for _ in range(num_digits))
+INFO | s3transfer/__init__.py:159 | return ''.join(random.choice(string.hexdigits) for _ in range(num_digits))
+INFO | pip/_vendor/urllib3/util/retry.py:337 | backoff_value += random.random() * self.backoff_jitter
+INFO | pip/_vendor/rich/style.py:22 | _id_generator = count(getrandbits(24))
+INFO | pip/_vendor/rich/progress.py:1715 | if random.randint(0, 100) < 1:
+INFO | pip/_vendor/rich/live.py:384 | (random.random() * 320) + 1
+INFO | pip/_vendor/rich/live.py:381 | if random.randint(0, 10) < 1:
+INFO | pip/_internal/utils/filesystem.py:100 | name = basename + "".join(random.choice(alphabet) for _ in range(6))
+INFO | fontTools/qu2cu/benchmark.py:55 | random.seed(1)
+INFO | fontTools/qu2cu/benchmark.py:14 | tuple(float(random.randint(0, 2048)) for coord in range(2))
+INFO | fontTools/cu2qu/benchmark.py:53 | random.seed(1)
+INFO | fontTools/cu2qu/benchmark.py:12 | tuple(float(random.randint(0, 2048)) for coord in range(2))
+INFO | cryptography/hazmat/primitives/asymmetric/rsa.py:275 | a = random.randint(2, n - 1)
+INFO | botocore/utils.py:770 | jitter = random.randint(120, 600)  # Between 2 to 10 minutes
+INFO | botocore/utils.py:1319 | return random.choice(shape.enum)
+INFO | botocore/retryhandler.py:61 | base = random.random()
+INFO | botocore/credentials.py:924 | backoff = random.uniform(60, 90)
+INFO | botocore/credentials.py:891 | backoff = random.uniform(60, upper)
+INFO | botocore/credentials.py:307 | return random.uniform(1, 5)
