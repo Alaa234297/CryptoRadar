@@ -1,0 +1,11 @@
+01 plain password        vulnerable=FLAGGED  fixed=clean
+02 password in call      vulnerable=MISSED   fixed=clean
+03 password in dict      vulnerable=MISSED   fixed=clean
+04 secret with suffix    vulnerable=FLAGGED  fixed=clean
+05 md5 password          vulnerable=FLAGGED  fixed=clean
+06 random token          vulnerable=FLAGGED  fixed=clean
+07 activation code       vulnerable=FLAGGED  fixed=clean
+08 via helper            vulnerable=FLAGGED  fixed=clean
+09 self attribute        vulnerable=FLAGGED  fixed=clean
+10 unknown wrapper       vulnerable=FLAGGED  fixed=clean
+Caught 8/10 | False alarms on fixed 0/10
