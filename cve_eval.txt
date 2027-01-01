@@ -1,0 +1,8 @@
+===== passeo==1.0.4
+MEDIUM passeo/__init__.py 24 PasseoPassword = ''.join(random.sample(password, length))
+===== passeo==1.0.5
+===== wsgidav==4.3.5
+MEDIUM wsgidav/http_authenticator.py 308 random.seed()
+MEDIUM wsgidav/http_authenticator.py 309 serverkey = hex(random.getrandbits(32))[2:]
+MEDIUM wsgidav/lock_man/lock_manager.py 63 return "opaquelocktoken:" + util.to_str(hex(random.getrandbits(256)))
+===== wsgidav==4.4.0
