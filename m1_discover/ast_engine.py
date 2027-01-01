@@ -252,6 +252,12 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
                 self._check_secret_pair(k.value, v)
         self.generic_visit(node)
 
+    def visit_Attribute(self, node: ast.Attribute):
+        v = node.value
+        if node.attr in ("digest_size", "block_size") and isinstance(v, ast.Call) and not v.args and not v.keywords:
+            return  # reads a constant, nothing is hashed
+        self.generic_visit(node)
+
     def visit_Assign(self, node: ast.Assign):
         sensitive_names = ("secret", "private_key", "api_key", "password", "passwd", "jwt_secret", "aes_key", "token")
         eval_s = self._eval_str(node.value)
