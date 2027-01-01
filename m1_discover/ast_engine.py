@@ -258,7 +258,26 @@ class SemanticCryptoASTVisitor(ast.NodeVisitor):
             return  # reads a constant, nothing is hashed
         self.generic_visit(node)
 
+    def _check_signing_key(self, node):
+        v = node.value
+        if not (isinstance(v, ast.Constant) and isinstance(v.value, str)):
+            return
+        val = v.value
+        if len(val) < 16 or not val.isascii() or " " in val or "/" in val or self._looks_like_regex_pattern(val):
+            return
+        for t in node.targets:
+            name = getattr(t, "id", getattr(t, "attr", ""))
+            low = name.lower()
+            if any(w in low for w in ("secret", "password", "passwd", "token", "private_key", "api_key", "aes_key")):
+                continue  # already covered by the existing secret rule
+            if "sk" in low.split("_") or low.endswith("signing_key"):
+                self._add(v.lineno, "INFO" if self._is_unlikely_secret(name, val) else "CRITICAL",
+                          "CR-SEC-001", "Hardcoded Secret", "CWE-798",
+                          f"مفتاح توقيع مكتوب مباشرة في '{name}'.",
+                          "استخدم متغيرات البيئة بدل القيمة المكتوبة.")
+
     def visit_Assign(self, node: ast.Assign):
+        self._check_signing_key(node)
         sensitive_names = ("secret", "private_key", "api_key", "password", "passwd", "jwt_secret", "aes_key", "token")
         eval_s = self._eval_str(node.value)
         dyn_ref = self._resolve_dynamic_ref(node.value)
