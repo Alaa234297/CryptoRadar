@@ -1,0 +1,7 @@
+===== vulnerable
+  code 337 random.seed(secret_key)
+  code 338 key = bytes(random.getrandbits(8) for _ in range(32))
+FOUND MEDIUM 337 random.seed(secret_key)
+FOUND MEDIUM 338 key = bytes(random.getrandbits(8) for _ in range(32))
+===== fixed
+  code 336 (``random.seed(secret_key)``) to generate the key bytes. ``random`` is a
